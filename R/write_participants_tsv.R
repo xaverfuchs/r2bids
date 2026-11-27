@@ -1,6 +1,7 @@
-#' Create BIDS-compliant behavioral data files
+#' Create a BIDS-compliant participants file
 #'
-#' This function  generates a participants file (`participants.tsv`) or another kind of tsv with information in tabular format.
+#' This function generates a participants file (`participants.tsv`) or another kind of tsv with information in tabular format.
+#' Repeated identical rows are written only once. Missing values are written as `n/a`, as required by BIDS.
 #'
 #' @param data A data frame containing the participant information.
 #' @param bids_dir The directory where the BIDS data set will be saved.
@@ -16,7 +17,7 @@
 #'                    sex = c('m', 'm', 'f', 'f'))
 #' write_participants_tsv(example_participant_data, bids_dir = "example_bids")
 #' #clean up
-#' unlink("example_bids/", recursive = T)
+#' unlink("example_bids/", recursive = TRUE)
 
 write_participants_tsv <- function(data, bids_dir, data_type = "participants",
                                   exclude_variables = c()) {
@@ -35,9 +36,12 @@ write_participants_tsv <- function(data, bids_dir, data_type = "participants",
 
   # Create participants.tsv
   participants_data <- unique(data[, selected_variables, drop=F])
+  if ("participant_id" %in% names(participants_data)) {
+    warn_conflicting_participants(participants_data)
+  }
 
   participants_file <- file.path(bids_dir, paste0(data_type, ".tsv"))
-  write.table(participants_data, file = participants_file, sep = "\t", row.names = FALSE, quote = FALSE)
+  utils::write.table(participants_data, file = participants_file, sep = "\t", row.names = FALSE, quote = FALSE, na = "n/a")
   message(paste("Participants data saved:", participants_file))
 }
 

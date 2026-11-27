@@ -16,7 +16,8 @@ read_bids(
 \arguments{
 \item{bids_dir}{The root directory of the BIDS data set.}
 
-\item{data_type}{A string defining the data_type for the task files. In BIDS it is usually "events" or "beh" (the default) for "behavior".}
+\item{data_type}{A string defining the data_type for the task files. In BIDS it is usually "events" or "beh" (the default) for "behavior".
+Use "physio" to read physiological recordings written with \code{\link[=write_physio_tsv]{write_physio_tsv()}}.}
 
 \item{filename_prefixes}{A character string defining the variables that are contained in the data file name and that should then appear as columns in the data. Default is c("sub-", "ses-") assuming that the file name will at least contain the participant code and the session.}
 
@@ -27,11 +28,22 @@ read_bids(
 \item{keywords}{A vector of keywords that appear in the file names of the task files to identify them. This can be used when there are multiple sessions or tasks that you want to read separately.}
 }
 \value{
-A list containing the participant data and the task data.
+A list containing the participant data and the task data. With \code{data_type = "physio"}, the second element
+is called \code{physio_data} and contains one row per sample, with a column \code{time} (seconds relative to the start of
+the task, computed from \code{StartTime} and \code{SamplingFrequency}) and the recorded values.
 }
 \description{
 This function searches the BIDS directory for all task-related \code{.tsv} files and reads the data into R.
 It handles cases where session folders are present as well as cases where there are no session folders.
+Missing values written as \code{n/a} (BIDS) or \code{NA} are read as \code{NA}. If files contain different columns,
+they are combined and the missing columns are filled with \code{NA}.
+
+Note that the participant column is called "participant" by default (see \code{filename_variables}).
+
+Physiological recordings (\code{data_type = "physio"}) are read from the compressed \verb{_physio.tsv.gz} files; the column
+names and the timing are taken from the \verb{_physio.json} file next to each data file. To get the recording label as a
+column, add it to the file name variables, for example
+\code{filename_prefixes = c("sub-", "ses-", "recording-")} and \code{filename_variables = c("participant", "session", "recording")}.
 }
 \examples{
 example_task_data <- data.frame(participant_id = c("sub-1", "sub-1", "sub-2", "sub-2"),
@@ -44,7 +56,7 @@ write_task_tsv(example_task_data, bids_dir = "example_bids", filename_prefixes =
 
 read_bids(bids_dir = "example_bids")
 #clean up
-unlink("example_bids/", recursive = T)
+unlink("example_bids/", recursive = TRUE)
 
 
 # it is also possible to write to separate sets of behavioral data
@@ -64,5 +76,5 @@ write_task_tsv(example_task_data, bids_dir = "example_bids", filename_prefixes =
 read_bids(bids_dir = "example_bids", keywords="decisiontask")
 
 #clean up
-unlink("example_bids/", recursive = T)
+unlink("example_bids/", recursive = TRUE)
 }

@@ -1,0 +1,60 @@
+{
+  "participant_id": {
+    "Description": "Unique participant identifier in the format sub-X."
+  },
+  "age": {
+    "Description": "Participant's age at the day of testing.",
+    "Units": "years"
+  },
+  "sex": {
+    "Description": "Participant's biological sex assigned at time of birth by self-report.",
+    "Levels": {
+      "f": "female",
+      "m": "male",
+      "o": "other"
+    }
+  },
+  "handedness": {
+    "Description": "Participant's dominant hand by self-report.",
+    "Levels": {
+      "left": "left-handed",
+      "right": "right-handed",
+      "ambi": "ambidextrous"
+    }
+  },
+  "button_config_behav": {
+    "Description": "The respective participant's response button assignment. Button pairs were 1-9 and  3-7 on the num keypad, so that each button was\n  both <up/down< and <left/right>. Each participant used only one button pair. This variable contains the coding of the 7/9 buttons. For instance,\n  9_same_right means that the participants used keys 1-9 and 9 meant <same limb/space response> in the LA task and <right> response in the TOJ task. The meanings\n  of key 1 are, respectively, the other options (e.g., <different> for LA). Note, that the two key pairs associate <up> with different ´<left-right sides>.",
+    "Levels": {
+      "9_same_right": "numkey 9 => LA: <same> response; TOJ: <right> response",
+      "7_same_left": "numkey 7 => LA: <same> response; TOJ: <left> response"
+    }
+  },
+  "button_config_mr": {
+    "Description": "The response pad comprised 4 buttons in a diamond shape. The particpant held the box slightly tilted, so that the right (red) button was either slightly higher or lower \n  than the left (yellow) button. Therefore, each button press could be instructed either as a right or left button, or as an upper and lower button, with the required movement being identical for both\n  types of instruction.",
+    "Levels": {
+      "red_right_up": "red button was the higher button",
+      "red_right_down": "red button was the lower button"
+    }
+  },
+  "first_posture_mr": {
+    "Description": "Whether the participant started with uncrossed or crossed legs.",
+    "Levels": {
+      "uncrossed": "uncrossed",
+      "crossed": "crossed"
+    }
+  },
+  "first_tasks_mr": {
+    "Description": "The order in which the tasks were presented. One half of the experiment contained TOJ-external and LA-anatomical; the other half contained LA-external and TOJ-anatomical.\n  This variable contains the first task pair; the second task pair is the remaining one in the same task (TOJ/LA) order.",
+    "Levels": {
+      "TOJa_LAe": "first block contained TOJ anatomical and LA external tasks",
+      "LAa-TOJe": "first block contained LA anatomical and TOJ external tasks"
+    }
+  },
+  "included_in_paper": {
+    "Description": "Whether we included this participant in our analyses reported in the paper. Reasons are reported in the README file.\n  When <no>, a reason is stated in the field.",
+    "Levels": {
+      "yes": "yes, we included this participant in our analyses",
+      "no": "no, we did not include this participant in our analyses"
+    }
+  }
+}

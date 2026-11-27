@@ -2,7 +2,7 @@
 % Please edit documentation in R/add_meta_data.R
 \name{add_meta_data}
 \alias{add_meta_data}
-\title{Add variable to decalre to metadata}
+\title{Add a variable to declare to metadata}
 \usage{
 add_meta_data(meta_data, variable_name, ...)
 }
@@ -24,6 +24,6 @@ meta_data <- create_meta_data() #create object
 meta_data <- add_meta_data(meta_data, variable_name = "session") #a self-explanatory variable
 meta_data <- add_meta_data(meta_data, variable_name = "response_time", Description = "Response time in milliseconds", Units = "ms") #provide information for reaction time variable
 meta_data <- add_meta_data(meta_data, variable_name = "age", Description = "Age of the participant", Type = "integer", Units = "years") #provide information for the age variable
-meta_data <- add_meta_data(meta_data = meta_data, variable_name = "condition", labels = list("experimental"="500 ml of pure alcohol", "control"="a sober session")) # note that labels for conditions are provided as a names list.
+meta_data <- add_meta_data(meta_data = meta_data, variable_name = "condition", Levels = list("experimental"="500 ml of pure alcohol", "control"="a sober session")) # note that labels for conditions are provided as a named list called Levels.
 meta_data #show resulting structure
 }

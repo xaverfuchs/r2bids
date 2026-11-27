@@ -1,0 +1,44 @@
+participant_id	age	sex	handedness	button_config_behav	button_config_mr	first_tasks_mr	first_posture_mr	included_in_paper
+sub-01	30	m	right-handed	9_same_right	red_right_up	TOJ-anat_LA-ext	crossed	no - technical problems
+sub-02	22	f	right-handed	7_same_left	red_right_up	TOJ-anat_LA-ext	crossed	no - questionable performance
+sub-03	23	m	right-handed	7_same_left	red_right_up	TOJ-anat_LA-ext	crossed	no - legs fell asleep
+sub-04	22	f	left-handed	7_same_left	NA	NA	NA	no - MR no-show
+sub-05	27	m	left-handed	9_same_right	red_right_down	TOJ-anat_LA-ext	crossed	no - technical problems
+sub-06	22	f	right-handed	9_same_right	red_right_up	LA-anat_TOJ-ext	uncrossed	yes
+sub-07	26	m	right-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	crossed	yes
+sub-08	19	f	right-handed	9_same_right	red_right_up	TOJ-anat_LA-ext	uncrossed	yes
+sub-09	19	m	ambidextrous	9_same_right	red_right_down	TOJ-anat_LA-ext	uncrossed	yes
+sub-10	21	f	left-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	crossed	no - questionable performance
+sub-11	20	f	left-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	uncrossed	yes
+sub-12	21	f	right-handed	7_same_left	red_right_down	TOJ-anat_LA-ext	uncrossed	no - questionable performance
+sub-13	21	m	right-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	crossed	yes
+sub-14	25	f	right-handed	9_same_right	red_right_down	LA-anat_TOJ-ext	uncrossed	yes
+sub-15	25	f	right-handed	9_same_right	red_right_up	LA-anat_TOJ-ext	crossed	no - questionable performance
+sub-16	19	f	right-handed	7_same_left	red_right_down	TOJ-anat_LA-ext	uncrossed	yes
+sub-17	20	f	right-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	uncrossed	no - questionable performance
+sub-18	28	f	left-handed	9_same_right	red_right_down	LA-anat_TOJ-ext	crossed	yes
+sub-19	20	f	right-handed	7_same_left	red_right_up	LA-anat_TOJ-ext	crossed	yes
+sub-20	19	f	ambidextrous	7_same_left	red_right_down	TOJ-anat_LA-ext	uncrossed	yes
+sub-21	19	f	right-handed	7_same_left	red_right_down	TOJ-anat_LA-ext	crossed	no - bad performance
+sub-22	27	m	right-handed	7_same_left	red_right_down	TOJ-anat_LA-ext	uncrossed	no - bad performance
+sub-23	25	f	right-handed	9_same_right	red_right_up	TOJ-anat_LA-ext	crossed	yes
+sub-24	20	m	left-handed	9_same_right	NA	NA	NA	no - MR no-show
+sub-25	22	f	right-handed	9_same_right	red_right_up	TOJ-anat_LA-ext	uncrossed	no - quit before experiment finished
+sub-26	20	m	right-handed	7_same_left	red_right_up	TOJ-anat_LA-ext	crossed	yes
+sub-27	20	f	right-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	uncrossed	yes
+sub-28	22	m	right-handed	7_same_left	red_right_up	LA-anat_TOJ-ext	crossed	no - questionable performance
+sub-29	20	m	right-handed	9_same_right	red_right_up	TOJ-anat_LA-ext	crossed	no - questionable performance
+sub-30	19	f	right-handed	7_same_left	red_right_down	TOJ-anat_LA-ext	crossed	no - stimulator fell off
+sub-31	26	f	right-handed	9_same_right	NA	NA	NA	no - MR no-show
+sub-32	21	f	right-handed	7_same_left	red_right_up	LA-anat_TOJ-ext	uncrossed	yes
+sub-33	19	f	right-handed	9_same_right	red_right_down	LA-anat_TOJ-ext	uncrossed	yes
+sub-34	24	f	right-handed	9_same_right	red_right_up	LA-anat_TOJ-ext	crossed	yes
+sub-35	19	f	right-handed	9_same_right	red_right_up	LA-anat_TOJ-ext	uncrossed	yes
+sub-36	20	f	right-handed	7_same_left	red_right_up	TOJ-anat_LA-ext	uncrossed	yes
+sub-37	21	f	right-handed	9_same_right	red_right_up	LA-anat_TOJ-ext	crossed	yes
+sub-38	20	f	right-handed	9_same_right	NA	NA	NA	no - MR no-show
+sub-39	21	f	right-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	uncrossed	no - bad performance
+sub-40	19	f	right-handed	9_same_right	red_right_down	LA-anat_TOJ-ext	uncrossed	yes
+sub-41	22	f	right-handed	7_same_left	red_right_down	TOJ-anat_LA-ext	uncrossed	yes
+sub-42	25	f	right-handed	7_same_left	red_right_down	LA-anat_TOJ-ext	crossed	yes
+sub-43	20	f	right-handed	9_same_right	red_right_up	TOJ-anat_LA-ext	uncrossed	yes

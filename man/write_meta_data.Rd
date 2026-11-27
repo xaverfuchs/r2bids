@@ -16,9 +16,9 @@ write_meta_data(
 
 \item{bids_dir}{The directory where the BIDS metadata file will be saved.}
 
-\item{task_name}{The name of the task to include in the task JSON filename. Default is NULL, which will not add a "task-task_name" prefix.}
+\item{task_name}{The name of the task to include in the task JSON filename. Default is NULL, which will not add a "task-task_name" prefix. It must be exactly the task label used in the data file names (for example "RTTask" for files named "..._task-RTTask_beh.tsv"); otherwise the JSON file does not apply to these files.}
 
-\item{data_type}{The data type to include in the JSON filename. Can be "beh", "participants" or any other prefix.}
+\item{data_type}{The data type to include in the JSON filename. Can be "beh" (the default), "participants" or any other prefix.}
 }
 \value{
 This function does not return anything but writes a JSON file to the output directory.
@@ -28,9 +28,9 @@ This function creates a BIDS-compliant JSON metadata file for the task data.
 }
 \examples{
 meta_data <- list(response_time = list(Description = "Response time in milliseconds", Units = "ms"))
-write_metadata(bids_dir = "example_bids", task_name = "RTTask", data_type = "beh", meta_data = meta_data)
+write_meta_data(meta_data = meta_data, bids_dir = "example_bids", task_name = "RTTask", data_type = "beh")
 
 #clean up
-unlink("example_bids/", recursive = T)
+unlink("example_bids/", recursive = TRUE)
 
 }

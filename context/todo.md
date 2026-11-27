@@ -1,0 +1,53 @@
+# r2bids to-do list
+
+Tick items off with `[x]`. Newest decisions go in `goals_and_principles.md`.
+
+## Setup
+- [x] Create `context/` folder with BIDS/ANC requirements (`bids_anc_requirements.md`)
+- [x] Write goals and principles (`goals_and_principles.md`)
+- [x] Xaver: tag the last commit `1afe18b` as `v0.0.2` and push the tag (`git tag -a v0.0.2 1afe18b -m "State before overhaul"`, then `git push origin v0.0.2`)
+- [x] Add `testthat` (Suggests) and a first test that runs the README example end to end
+- [x] Add `Testing/`, `TODO/`, `example_bids/`, `scribble.R`, `develop_package.R` to `.Rbuildignore`
+
+## Goal 1: fix obvious bugs
+- [x] Review all files in `R/` and write a numbered bug list (`bug_list.md`, confirmed by running the code)
+- [x] README example: task label mismatch (`task-reaction` data files vs. `task-ReactionTask_beh.json`, so inheritance fails)
+- [x] Check that participant/session labels are cleaned to alphanumeric only (no `_` or `-` inside the label)
+- [x] Old commit says "version 0.2" but `DESCRIPTION` says `0.0.2`: kept `0.0.x` numbering
+- [x] Fix all bugs in `bug_list.md`; version bumped to `0.0.3`
+- [ ] Xaver: review changes, commit, tag `v0.0.3`, push
+- [x] Copyright holder in `LICENSE` set to Xaver Fuchs, 2025
+- [ ] Re-knit `README.Rmd` once (edited by hand for the task label fix; `README.md` was edited to match)
+- [ ] Update the pkgdown website (`docs/`) after the release
+
+## Documentation (vignettes)
+- [x] Vignette A (toy data): rewritten for the current functions (old version used `check_input_data()`, `write_bids()`, `write_metadata()`)
+- [x] Vignette B (real data, `B006Data`): rewritten for the current functions and moved to `vignettes/` (fixed: duplicate index entry, `gender` -> `sex`, `arm_top` levels)
+- [ ] Xaver: remove the old copy `TODO/B_Example_with_real_data.Rmd` (`git rm TODO/B_Example_with_real_data.Rmd`)
+- [x] `check_meta_data()` accepts plain named lists and skips general fields like `TaskName`
+- [x] Vignette C (physiology): first draft, `vignettes/C_Example_with_physiology_data.Rmd`
+- [ ] Decide: shorten README to a minimal example that points to the vignettes, so example code lives in one place
+- [x] Vignettes are built by `R CMD check`, so outdated code shows up as an error instead of going unnoticed
+
+## Goal 2: physiology data (skin temperature)
+- [x] Xaver: temperature example data in `data/B082Data.rda` (`TemperatureData`, `StartTimes`; 4 participants)
+- [x] Document the new data set (`R/B082Data.R`)
+- [ ] Xaver: check/complete the description in `R/B082Data.R` (study description, citation)
+- [x] VP02 start time looked wrong: example data now uses participants VP03-VP05 instead (all loggers start 17-37 min before the task, 0.2 Hz)
+- [ ] Xaver: decide whether to shift the recording dates in the example data (privacy)
+- [x] Get details on the temperature files from Xaver (iButton DS1922L; VP01-02 at 1 Hz, VP03-04 at 0.2 Hz; one file per sensor because loggers start at different times)
+- [x] BIDS physio format checked with the BIDS validator 3.0.2 (current, as used by ANC) and 1.15: no errors
+- [ ] Design: extend the existing write/read functions with a `type` / `data_type` argument (`"physio"`) or add a general `write_bids()`, or dedicated functions: decide while working with the real temperature data
+- [x] `write_physio_tsv()`: `_physio.tsv.gz` (gzipped, no header) + `_physio.json` (`SamplingFrequency` from time stamps, `StartTime` from task start column, `Columns`, metadata)
+- [x] `read_bids(data_type = "physio")` reads physio data back (column `time` relative to task start)
+- [x] Labels with characters other than letters/numbers (e.g. `B082_VP01`) are cleaned with a warning (check functions and writers)
+- [x] Tests (`tests/testthat/test-physio.R`) + vignette C
+- [ ] Xaver: evaluate vignette C and how the functions feel; refine
+- [ ] Bump version to `0.1.0` once the physio design is settled
+
+## Later
+- [ ] Event-based format (`_events.tsv`, root `task-<name>_events.json`)
+- [ ] ANC root files: `dataset_description.json`, `README.md`, `CITATION.cff`
+- [ ] Neurobagel annotations in `participants.json`; age capped at 89
+- [ ] Enforce a `ses-` folder even with only one session (ANC)
+- [ ] Questionnaire data in `phenotype/`

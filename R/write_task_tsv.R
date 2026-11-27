@@ -2,6 +2,8 @@
 #'
 #' This function creates BIDS-compliant (behavioral) data files in `.tsv` format.
 #' It generates individual task-based files for each participant and session.
+#' Missing values are written as `n/a`, as required by BIDS. Labels in folder and file names may only contain
+#' letters and numbers; other characters are removed with a warning (for example "B082_VP01" becomes "B082VP01").
 #'
 #' @param data A data frame containing the participant and other information and (behavioral) data.
 #' @param bids_dir The directory where the BIDS data set will be saved.
@@ -10,8 +12,8 @@
 #' @param filename_variables Character vector containing names of the variables in the data set that provide the information added to the filename_prefixes. Default is c("participant_id", "session", "task", "run"). Note that the lengths of filename_prefixes and filename_variables need to match. filename_variables can also define information that is NOT in the data set. In this case, a named vector can be provided. You can for example use c("participant_id", "session", "RTTask"="task", "run") if there is no variable "task" in the data set and then the task will be called "RTTask".
 #' @param path_prefixes Character vector containing the prefixes for the filepath structure. Default is c("sub-", "ses-") resulting in a folder structure with subject/participants on the top level and folders for the sessions on the secondary level.
 #' @param path_variables Analogous to filename_variables this is the character vector containing names of the variables used for path_prefixes. Default is c("participant_id", "session").
-#' @param ignore_variables=c() A character vector of variables to explicitly exclude from the tsv file. If data contains participant information variables, they can be defined here as a character vector, for example as ignore_variables =  c("age", "sex").
-#' @param include_variables=c() A character vector of variables to explicitly include in the tsv file. This can be useful in case you want to keep one of the variables that end up in the file name in the data.
+#' @param ignore_variables A character vector of variables to explicitly exclude from the tsv file. If data contains participant information variables, they can be defined here as a character vector, for example as ignore_variables =  c("age", "sex").
+#' @param include_variables A character vector of variables to explicitly include in the tsv file. This can be useful in case you want to keep one of the variables that end up in the file name in the data.
 #'
 #' @return This function does not return anything but writes files to the output directory.
 #' @export
@@ -22,10 +24,12 @@
 #'                    run = c("run-1", "run-1", "run-1", "run-1"),
 #'                    response_time = c(100, 200, 150, 180))
 #'
-#' write_task_tsv(example_task_data2, bids_dir = "example_bids", filename_prefixes = c("sub-", "ses-", "task-", "run-"),
-#'                filename_variables = c("participant_id", "session", "RTTask"="task", "run"), ignore_variables =  c("age", "sex"))
+#' write_task_tsv(example_task_data, bids_dir = "example_bids",
+#'                filename_prefixes = c("sub-", "ses-", "task-", "run-"),
+#'                filename_variables = c("participant_id", "session", "RTTask"="task", "run"),
+#'                ignore_variables =  c("age", "sex"))
 #' #clean up
-#' unlink("example_bids/", recursive = T)
+#' unlink("example_bids/", recursive = TRUE)
 
 
 write_task_tsv <- function(data, bids_dir, data_type = "beh",
@@ -39,43 +43,13 @@ write_task_tsv <- function(data, bids_dir, data_type = "beh",
   # Convert data to data frame
   data <- as.data.frame(data)
 
-  # Helper function. For simplicity it is easier to strip prefixes
-  strip_prefixes <- function(x, to_replace = c("sub-", "ses-", "task-", "run-")) {
-    x_stripped <- sapply(x, function(element) {
-      gsub(paste(to_replace, collapse = "|"), "", element)
-    })
-    return(x_stripped)
-  }
-
-  # Remove NA from input variables
-  filename_prefixes <- na.omit(filename_prefixes)
-  filename_variables <- na.omit(filename_variables)
-  path_prefixes <- na.omit(path_prefixes)
-  path_variables <- na.omit(path_variables)
-
-  # Check that path and name prefixes and variables vectors have equal lengths
-
-  if (length(filename_prefixes) != length(filename_variables)) {
-    stop("Error: The numbers of filename prefixes and variables need to match")
-  }
-
-  if (length(path_prefixes) != length(path_variables)) {
-    stop("Error: The numbers of path prefixes and variables need to match")
-  }
-
-  # Check that all variables are actually in the data and impute if they are not (for example for task)
-  for (i in 1:length(c(path_variables, filename_variables))) {
-    var=c(path_variables, filename_variables)[i]
-    if (! var %in% names(data)) {
-      message(sprintf("Variable %s does not exist in the data and will be imputed as %s", var, names(var)))
-      data[, var] <- names(var)
-    }
-  }
-
-  # Strip all prefixes from the data and attach again to handle inconsistencies
-  for (i in c(path_variables, filename_variables)) {
-    data[, i] <- strip_prefixes(data[, i], to_replace = filename_prefixes)
-  }
+  # Work out the folder and file name of each row (see make_bids_names.R).
+  # Labels in file names may only contain letters and numbers; other characters are removed with a warning.
+  bids_names <- make_bids_names(data, filename_prefixes, filename_variables, path_prefixes, path_variables)
+  data_original <- bids_names$data
+  path_identifiers <- bids_names$paths
+  filename_identifiers <- bids_names$names
+  all_variables <- bids_names$variables
 
   # Create the main BIDS directory if it does not exist
   if (!dir.exists(bids_dir)) {
@@ -83,27 +57,18 @@ write_task_tsv <- function(data, bids_dir, data_type = "beh",
     message(paste("Main BIDS directory successfully created:", bids_dir))
   }
 
-  # Create index variables the tsv file and path
-  data_path_variables <- data[, path_variables]
-  for (i in 1:length(path_variables)) {
-    data_path_variables[, path_variables[i]] <- paste0(path_prefixes[i], data_path_variables[, path_variables[i]])
-  }
-
-  data_filename_variables <- data[, filename_variables]
-  for (i in 1:length(filename_variables)) {
-    data_filename_variables[, filename_variables[i]] <- paste0(filename_prefixes[i], data_filename_variables[, filename_variables[i]])
-  }
-
-  path_identifiers <- apply(data_path_variables, MARGIN = 1, FUN = function(x) (paste(x, collapse=.Platform$file.sep)))
-  filename_identifiers <- apply(data_filename_variables, MARGIN = 1, FUN = function(x) (paste(x, collapse="_")))
-
-  # Choose selected variables
-  selected_variables <- names(data)[(! names(data) %in% c(filename_variables, path_variables, include_variables)) & (! names(data) %in% ignore_variables)]
+  # Choose selected variables:
+  # all variables that are not in the file names or paths, plus the ones in include_variables,
+  # minus the ones in ignore_variables
+  in_names <- names(data_original) %in% all_variables
+  included <- names(data_original) %in% include_variables
+  ignored <- names(data_original) %in% ignore_variables
+  selected_variables <- names(data_original)[(!in_names | included) & !ignored]
 
   for (i in unique(filename_identifiers)) {
     # Select indices of data corresponding to the selected file
     selected_rows <- i==filename_identifiers
-    data_selected <- data[selected_rows, selected_variables, drop = FALSE]
+    data_selected <- data_original[selected_rows, selected_variables, drop = FALSE]
 
     # Directory and file names
     dir_name <- paste(bids_dir, c(unique(path_identifiers[selected_rows])), data_type, sep=.Platform$file.sep)
@@ -119,8 +84,8 @@ write_task_tsv <- function(data, bids_dir, data_type = "beh",
       message(paste("Folder successfully created:", dir_name))
     }
 
-    # Write the file
-    write.table(data_selected, file = filename, sep = "\t", row.names = FALSE, quote = FALSE)
+    # Write the file (missing values as "n/a", as required by BIDS)
+    utils::write.table(data_selected, file = filename, sep = "\t", row.names = FALSE, quote = FALSE, na = "n/a")
     message(paste("Task data saved:", filename))
   }
 }

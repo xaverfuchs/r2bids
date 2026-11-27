@@ -1,6 +1,6 @@
 Package: r2bids
 Title: Convert R data frames with behavioral data to the Brain Imaging Data Structure (BIDS) format
-Version: 0.0.2
+Version: 0.0.3
 Authors@R: 
     person(given="Xaver", family="Fuchs", email="xaver.fuchs@plus.ac.at", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-7690-8969"))
@@ -8,14 +8,19 @@ Description: This package provides simple convenience functions to facilitate st
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.1
 Imports:
-    jsonlite
+    dplyr,
+    jsonlite,
+    stats,
+    utils
 Suggests: 
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 VignetteBuilder: knitr
 URL: https://xaverfuchs.github.io/r2bids/
 Depends: 
-    R (>= 2.10)
+    R (>= 3.5.0)
 LazyData: true

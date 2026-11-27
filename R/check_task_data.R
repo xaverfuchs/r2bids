@@ -2,12 +2,13 @@
 #'
 #' @param data A data frame that contains the data set with the (behavioral) task data to be checked.
 #' @param participant_col Name of the column containing participant IDs (default is "participant_id").
-#' @param session_col Name of the column containing session IDs (default is "session").
+#' @param session_col Name of the column containing session IDs (default is "session"). Session labels may only contain letters and numbers (other characters are removed with a warning); numbers are written with a leading zero (1 becomes "ses-01"), text labels are kept ("pre" becomes "ses-pre").
 #' @param ignore_cols Character vector with variable names to ignore. Sometimes the function will not rename the data in a desirable way (for example when special characters DO have a meaning in a factor). In this case you can ignore variables and rename/recode them manually instead.
 #'
 #' @description
 #' This function checks that certain requirements are met by the data set, including variable names in snake_case,
-#' valid participant IDs, and session description. It attempts to convert invalid data and
+#' valid participant IDs, and session description. Participant and session labels may only contain letters and numbers;
+#' other characters (for example the underscore in "B082_VP01") are removed with a warning. It attempts to convert invalid data and
 #' outputs warnings or errors if issues arise.
 #'
 #' @return A checked and possibly adjusted data frame with the appropriate formatting.
@@ -29,19 +30,26 @@ check_task_data <- function(data, participant_col = "participant_id", session_co
 
   for (i in character_cols) {
     message(paste("checking variable", i))
-    orig_labels <- data[[i]]
-    renamed_labels <- to_snake_case(orig_labels)
-    renamed_labels_index <- orig_labels != renamed_labels
-    renamed_labels_df <- unique(data.frame(original = orig_labels, renamed = renamed_labels)[renamed_labels_index, ])
-    if (any(is.na(renamed_labels_df))) {
+    if (anyNA(data[[i]])) {
       warning(paste("the variable", i, "contains missing values"))
-      renamed_labels_df <- na.omit(renamed_labels_df)
     }
 
-    if (nrow(renamed_labels_df) > 0) {
-      for (k in 1:nrow(renamed_labels_df)) {
-        data[data[, i] == renamed_labels_df$original[k], i] <- renamed_labels_df$renamed[k]
-        message(paste("renamed variable label:", renamed_labels_df[k, "original"], "->", renamed_labels_df[k, "renamed"]))
+    # For factors the levels are renamed, for text columns the values themselves.
+    # Missing values (NA) stay missing.
+    if (is.factor(data[[i]])) {
+      orig_labels <- levels(data[[i]])
+      renamed_labels <- to_snake_case(orig_labels)
+      levels(data[[i]]) <- renamed_labels
+    } else {
+      orig_labels <- unique(data[[i]][!is.na(data[[i]])])
+      renamed_labels <- to_snake_case(orig_labels)
+      data[[i]] <- to_snake_case(data[[i]])
+    }
+
+    # Report the renamed labels
+    for (k in seq_along(orig_labels)) {
+      if (orig_labels[k] != renamed_labels[k]) {
+        message(paste("renamed variable label:", orig_labels[k], "->", renamed_labels[k]))
       }
     }
   }
@@ -56,14 +64,13 @@ check_task_data <- function(data, participant_col = "participant_id", session_co
     message(paste("renamed variable:", participant_col, "-> participant_id"))
   }
 
+  # Labels may only contain letters and numbers; other characters are removed with a warning
   ids_stripped <- gsub("^sub-", "", data[["participant_id"]])
-  if (any(!grepl("^[a-zA-Z0-9]+$", ids_stripped))) {
-    stop("The participant identifier column must be alphanumeric (except for 'sub-' prefix).")
-  }
+  ids_cleaned <- clean_bids_label(ids_stripped, "participant")
 
-  if (any(data[["participant_id"]] == ids_stripped)) {
-    renamed_ids <- paste("sub-", ids_stripped, sep = "")
-    message(paste("renamed ids to", paste(head(unique(renamed_ids)), collapse = ", "), "..."))
+  if (any(data[["participant_id"]] != paste0("sub-", ids_cleaned))) {
+    renamed_ids <- paste("sub-", ids_cleaned, sep = "")
+    message(paste("renamed ids to", paste(utils::head(unique(renamed_ids)), collapse = ", "), "..."))
     data[["participant_id"]] <- renamed_ids
   }
 
@@ -72,14 +79,18 @@ check_task_data <- function(data, participant_col = "participant_id", session_co
     message(paste("renamed variable:", session_col, "-> session"))
   }
 
-  ses_stripped <- gsub("^ses-", "", data[["session"]])
-  if (any(!grepl("^[0-9]+$", ses_stripped))) {
-    stop("The session identifier column must be numeric (except for 'ses-' prefix).")
-  }
+  # Labels may only contain letters and numbers; other characters are removed with a warning
+  ses_original <- gsub("^ses-", "", data[["session"]])
+  ses_stripped <- clean_bids_label(ses_original, "session")
 
-  if (any(data[["session"]] == ses_stripped)) {
-    renamed_ses <- paste("ses-", sprintf("%02d", as.numeric(ses_stripped)), sep = "")
-    message(paste("renamed sessions to", paste(head(unique(renamed_ses)), collapse = ", "), "..."))
+  # Rename if some sessions have no "ses-" prefix yet, or if characters were removed
+  if (any(!grepl("^ses-", data[["session"]])) || any(ses_original != ses_stripped)) {
+    # Numbers get a leading zero (1 -> ses-01), text labels are kept (pre -> ses-pre)
+    ses_labels <- ses_stripped
+    is_number <- grepl("^[0-9]+$", ses_stripped)
+    ses_labels[is_number] <- sprintf("%02d", as.numeric(ses_stripped[is_number]))
+    renamed_ses <- paste("ses-", ses_labels, sep = "")
+    message(paste("renamed sessions to", paste(utils::head(unique(renamed_ses)), collapse = ", "), "..."))
     data[["session"]] <- renamed_ses
   }
 

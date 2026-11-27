@@ -4,6 +4,7 @@
 # r2bids - Convert R data with behavioral data to BIDS behavioral format
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
 <img src="man/figures/logo.png" alt="drawing" width="20%" align="right"/>
@@ -122,6 +123,8 @@ example_participant_data_checked <- check_participant_data(data = example_partic
 #> renamed variable: Age -> age
 #> 
 #> Step 3: checking if all variable names are snake_case
+#> 
+#> Step 4: checking that each participant has only one set of values
 ```
 
 Now we have nice data sets for both, except for the “sex” varibale, that
@@ -188,7 +191,7 @@ Then we add variables, one by one…
 ``` r
 #we should provide a TaskName and a TaskDescription variable first. Note that we just provide a name and a string...
 meta_data_task <- add_meta_data(meta_data = meta_data_task, 
-                           variable_name = "TaskName", "ReactionTask")
+                           variable_name = "TaskName", "reaction")
 
 meta_data_task <- add_meta_data(meta_data = meta_data_task, 
                            variable_name = "TaskDescription", 
@@ -223,7 +226,7 @@ Lets, have a look at the object
 ``` r
 meta_data_task
 #> $TaskName
-#> [1] "ReactionTask"
+#> [1] "reaction"
 #> 
 #> $TaskDescription
 #> [1] "Reaction time task in which participants press a button as fast as possible."
@@ -309,8 +312,7 @@ use, i.e., task data and participant data).
 ``` r
 check_meta_data(meta_data = meta_data_task, example_task_data_checked)
 #> 🔍 Validating meta_data against data...
-#> Warning in check_meta_data(meta_data = meta_data_task, example_task_data_checked): ⚠ Variable TaskName declared in meta_data but not found in any dataset.
-#> Warning in check_meta_data(meta_data = meta_data_task, example_task_data_checked): ⚠ Variable TaskDescription declared in meta_data but not found in any dataset.
+#> 
 #> ✔ participant_id ...ok
 #> Warning in check_meta_data(meta_data = meta_data_task, example_task_data_checked): ⚠ Variable percent_correct declared in meta_data but not found in any dataset.
 #> ✔ response_time ...ok
@@ -365,11 +367,13 @@ kinds of tsv files (like sessions.tsv).
 #### Write the meta data
 
 Here we need to define which kind of meta data we want to write. Let’s
-start with the task json.
+start with the task json. Note that `task_name` must be exactly the task
+label used in the data file names (here “reaction”); only then does the
+JSON file apply to these files.
 
 ``` r
-write_meta_data(meta_data = meta_data_task, bids_dir = "example_bids", task_name = "ReactionTask", data_type = "beh")
-#> Metadata JSON saved: example_bids/task-ReactionTask_beh.json
+write_meta_data(meta_data = meta_data_task, bids_dir = "example_bids", task_name = "reaction", data_type = "beh")
+#> Metadata JSON saved: example_bids/task-reaction_beh.json
 ```
 
 Next we will write the participants.json by changging the arguments of
@@ -398,13 +402,21 @@ example_data_imported <- read_bids(bids_dir = "example_bids")
 
 ``` r
 example_data_imported$task_data
-#>   participant session response_time accuracy
-#> 1       sub-1  ses-01           350        1
-#> 2       sub-1  ses-02           415        1
-#> 3       sub-2  ses-01           400        0
-#> 4       sub-2  ses-02           372        1
-#> 5       sub-3  ses-01           375        1
-#> 6       sub-3  ses-02           401        1
+#>    participant session response_time accuracy
+#> 1        sub-1  ses-01           350     1.00
+#> 2        sub-1  ses-02           415     1.00
+#> 3        sub-1   ses-1            NA     0.60
+#> 4        sub-1   ses-1           100       NA
+#> 5        sub-1   ses-2            NA     0.95
+#> 6        sub-1   ses-2           200       NA
+#> 7        sub-2  ses-01           400     0.00
+#> 8        sub-2  ses-02           372     1.00
+#> 9        sub-2   ses-1            NA     0.98
+#> 10       sub-2   ses-1           150       NA
+#> 11       sub-2   ses-2            NA     0.67
+#> 12       sub-2   ses-2           180       NA
+#> 13       sub-3  ses-01           375     1.00
+#> 14       sub-3  ses-02           401     1.00
 ```
 
 ``` r

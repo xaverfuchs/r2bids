@@ -16,7 +16,7 @@ check_task_data(
 
 \item{participant_col}{Name of the column containing participant IDs (default is "participant_id").}
 
-\item{session_col}{Name of the column containing session IDs (default is "session").}
+\item{session_col}{Name of the column containing session IDs (default is "session"). Session labels may only contain letters and numbers (other characters are removed with a warning); numbers are written with a leading zero (1 becomes "ses-01"), text labels are kept ("pre" becomes "ses-pre").}
 
 \item{ignore_cols}{Character vector with variable names to ignore. Sometimes the function will not rename the data in a desirable way (for example when special characters DO have a meaning in a factor). In this case you can ignore variables and rename/recode them manually instead.}
 }
@@ -25,7 +25,8 @@ A checked and possibly adjusted data frame with the appropriate formatting.
 }
 \description{
 This function checks that certain requirements are met by the data set, including variable names in snake_case,
-valid participant IDs, and session description. It attempts to convert invalid data and
+valid participant IDs, and session description. Participant and session labels may only contain letters and numbers;
+other characters (for example the underscore in "B082_VP01") are removed with a warning. It attempts to convert invalid data and
 outputs warnings or errors if issues arise.
 }
 \examples{

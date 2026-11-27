@@ -1,6 +1,7 @@
 #' Print the data structure to facilitate writing metadata
 #'
-#' This function creates a BIDS-compliant JSON meta_data file for the task data.
+#' This function prints the variables of one or more data sets with their type and their values
+#' (unique values for text and factors, the range for numbers). This shows what needs to be declared in the metadata.
 #'
 #' @param ... Any number of data sets provided as data.frames. Usually this would be task data and participant data.
 #'
@@ -37,7 +38,7 @@ print_data_structure <- function(...) {
         unique_values <- unique(var_now)
         n_unique_values <- length(unique_values)
         if (n_unique_values > 10) {
-          cat("Unique values (first 10 of", n_unique_values, "):", paste(head(unique_values, 10), collapse = ", "), ", ...\n")
+          cat("Unique values (first 10 of", n_unique_values, "):", paste(utils::head(unique_values, 10), collapse = ", "), ", ...\n")
         } else {
           cat("Unique values:", paste(unique_values, collapse = ", "), "\n")
         }

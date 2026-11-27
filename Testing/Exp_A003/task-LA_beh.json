@@ -1,0 +1,141 @@
+{
+  "participant_id": {
+    "Description": "Unique participant identifier in the format sub-X."
+  },
+  "block": {
+    "Description": "Block number across the entire experiment."
+  },
+  "trial": {
+    "Description": "Trial number within the given block."
+  },
+  "stim_pos": {
+    "Description": "stimulus locations in words, in the order in which stimuli occurred."
+  },
+  "stim1_bodyside": {
+    "Description": "Whether the first stimulus was on the left\n                            or right leg (not side of space).",
+    "Levels": {
+      "left": "stimulus was on left leg",
+      "right": "stimulus was on right leg"
+    }
+  },
+  "stim1_space": {
+    "Description": "Whether the first stimulus was on the left or right side of space.",
+    "Levels": {
+      "left": "stimulus was on left side of space",
+      "right": "stimulus was on right side of space"
+    }
+  },
+  "stim1_prox_dist": {
+    "Description": "Whether the first stimulus was presented\n                            to a proximal (near knee) or distal (near ankle) location.",
+    "Levels": {
+      "prox": "stimulus was in a proximal location",
+      "dist": "stimulus was in a distal location"
+    }
+  },
+  "stim2_bodyside": {
+    "Description": "Whether the second stimulus was on the left or right leg. All details as for stim1_bodyside.",
+    "Levels": {
+      "left": "stimulus was on left leg",
+      "right": "stimulus was on right leg"
+    }
+  },
+  "stim2_space": {
+    "Description": "Whether the second stimulus was on the left or right side of space. All details as for stim1_space.",
+    "Levels": {
+      "left": "stimulus was on left side of space",
+      "right": "stimulus was on right side of space"
+    }
+  },
+  "stim2_prox_dist": {
+    "Description": "Whether second stimulus was in a proximal or a distal location; otherwise, all details as stim1_prox_dist.",
+    "Levels": {
+      "prox": "stimulus was in a proximal location",
+      "dist": "stimulus was in a distal location"
+    }
+  },
+  "one_two_limbs": {
+    "Description": "Whether the two stimuli where on the same limb (e.g., both on the left leg) or not.",
+    "Levels": {
+      "same": "stimuli presented on same limb",
+      "different": "stimuli presented on two different limbs"
+    }
+  },
+  "one_two_sides": {
+    "Description": "Whether the two stimuli where on the same side of space (e.g., both on the left side of space) or not.",
+    "Levels": {
+      "same": "stimuli presented on same side of space",
+      "different": "stimuli presented on different sides of space"
+    }
+  },
+  "instruction": {
+    "Description": "Task instruction regarding the response mode.",
+    "Levels": {
+      "anatomical": "participants responded regarding the limbs; in LA: whether the two stimuli had occurred\n    on the same limb; in TOJ: whether the left or right leg had been stimulated first.",
+      "external": "participants responded regarding space; in LA: whether the two stimuli had occurred\n    on the same side of space or not; in TOJ: whether the first stimulus had occurred on the left or right side of space."
+    }
+  },
+  "posture": {
+    "Description": "Posture of the participant during the task.",
+    "Levels": {
+      "crossed": "crossed leg posture",
+      "uncrossed": "uncrossed leg posture"
+    }
+  },
+  "resp_corr": {
+    "Description": "Indicates whether the response in the given trial was correct.",
+    "Levels": {
+      "0": "incorrect",
+      "1": "correct"
+    }
+  },
+  "rt": {
+    "Description": "reaction time defined as the time from the onset of the second stimulus\n    to the registration of a button release for the foot response device.",
+    "Units": "ms"
+  },
+  "corr_resp_button": {
+    "Description": "The keyboard response that was correct in the given trial. In the training (outside the MR), each participant used only 2 buttons on the\n  number pad of a keyboard: (1 and 9) or (3 and 7). Each button pair has an upper number (7, 9) and a left number (1, 7). In the MR, \n  participants responded with a button box that featured 4 buttons arranged in a diamond shape. They held this device such that the red button was on the\n  left and the yellow on the right. They then tilted the box so that the red button was either a bit higher or lower than the yellow button, and we \n  recorded whioch option they chose and then coded responses accordingly.\n  Thus, we could instruct to use an upper/lower or left/right button, but physically, this meant the same movements within each testing context.\n  We used upper/lower for the LA task and left/right for the TOJ task.",
+    "Levels": {
+      "P_num_1": "participant should respond with number key 1",
+      "P_num_9": "participant should respond with number key 9",
+      "P_num_3": "participant should respond with number key 3",
+      "P_num_7": "participant should respond with number key 7",
+      "P_r": "participant should respond with the red key of the MR button box",
+      "P_z": "participant should respond with the yellow key of the MR button box"
+    }
+  },
+  "resp_button": {
+    "Description": "The keyboard response given by the participant.",
+    "Levels": {
+      "P_num_1": "participant pressed number key 1",
+      "P_num_9": "participant pressed number key 9",
+      "P_num_3": "participant pressed number key 3",
+      "P_num_7": "participant pressed number key 7",
+      "P_r": "participant pressed the red key of the MR button box",
+      "P_z": "participant pressed the yellow key of the MR button box"
+    }
+  },
+  "corr_resp_meaning": {
+    "Description": "States what the correct response meant according to the instructions. E.g., number key 1\n  could mean mean lower or left.",
+    "Levels": {
+      "up": "participant should respond with the upper button",
+      "down": "participant should respond with the lower button",
+      "left": "participant should respond with the left button",
+      "right": "participant should respond with the right button"
+    }
+  },
+  "resp_meaning": {
+    "Description": "The meaning of the recorded response. The response was correct if this variable matches the previous variable, corr_resp_meaning.",
+    "Levels": {
+      "up": "participant responded with the upper button",
+      "down": "participant responded with the lower button",
+      "left": "participant responded with the left button",
+      "right": "participant responded with the right button"
+    }
+  },
+  "lab_exp_number": {
+    "Description": "A formal identifier used in the lab in which the data were acquired. This code\n    would help finding files related to the experiment on the lab's computers and data storages.",
+    "Levels": {
+      "A017": "lab identifier A017"
+    }
+  }
+}

@@ -117,7 +117,7 @@ Then we add variables, one by one...
 ```{r}
 #we should provide a TaskName and a TaskDescription variable first. Note that we just provide a name and a string...
 meta_data_task <- add_meta_data(meta_data = meta_data_task, 
-                           variable_name = "TaskName", "ReactionTask")
+                           variable_name = "TaskName", "reaction")
 
 meta_data_task <- add_meta_data(meta_data = meta_data_task, 
                            variable_name = "TaskDescription", 
@@ -216,10 +216,10 @@ write_participants_tsv(data = example_participant_data_checked,
 Please note that this function can also be repurposed to write other kinds of tsv files (like sessions.tsv).
 
 #### Write the meta data
-Here we need to define which kind of meta data we want to write. Let's start with the task json. 
+Here we need to define which kind of meta data we want to write. Let's start with the task json. Note that `task_name` must be exactly the task label used in the data file names (here "reaction"); only then does the JSON file apply to these files. 
 
 ```{r}
-write_meta_data(meta_data = meta_data_task, bids_dir = "example_bids", task_name = "ReactionTask", data_type = "beh")
+write_meta_data(meta_data = meta_data_task, bids_dir = "example_bids", task_name = "reaction", data_type = "beh")
 ```
 
 Next we will write the participants.json by changging the arguments of the function. 

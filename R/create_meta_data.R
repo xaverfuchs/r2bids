@@ -14,28 +14,3 @@ create_meta_data <- function() {
   class(meta_data) <- "metadata"
   return(meta_data)
 }
-
-
-
-
-
-#overview of data set: list type and if character or factor: list unique labels
-
-
-
-
-
-
-
-
-
-#next step: a function to show data set variables
-
-
-
-#now the validater function
-
-
-
-
-

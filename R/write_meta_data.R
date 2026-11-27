@@ -4,18 +4,18 @@
 #'
 #' @param meta_data A named list containing metadata about the behavioral task.
 #' @param bids_dir The directory where the BIDS metadata file will be saved.
-#' @param task_name The name of the task to include in the task JSON filename. Default is NULL, which will not add a "task-task_name" prefix.
-#' @param data_type The data type to include in the JSON filename. Can be "beh", "participants" or any other prefix.
+#' @param task_name The name of the task to include in the task JSON filename. Default is NULL, which will not add a "task-task_name" prefix. It must be exactly the task label used in the data file names (for example "RTTask" for files named "..._task-RTTask_beh.tsv"); otherwise the JSON file does not apply to these files.
+#' @param data_type The data type to include in the JSON filename. Can be "beh" (the default), "participants" or any other prefix.
 #'
 #' @return This function does not return anything but writes a JSON file to the output directory.
 #' @export
 #'
 #' @examples
 #' meta_data <- list(response_time = list(Description = "Response time in milliseconds", Units = "ms"))
-#' write_metadata(bids_dir = "example_bids", task_name = "RTTask", data_type = "beh", meta_data = meta_data)
+#' write_meta_data(meta_data = meta_data, bids_dir = "example_bids", task_name = "RTTask", data_type = "beh")
 #'
 #' #clean up
-#' unlink("example_bids/", recursive = T)
+#' unlink("example_bids/", recursive = TRUE)
 #'
 write_meta_data <- function(meta_data, bids_dir, task_name=NULL, data_type = c("beh", "participants")) {
 
@@ -25,6 +25,9 @@ write_meta_data <- function(meta_data, bids_dir, task_name=NULL, data_type = c("
     message(paste("Main BIDS directory successfully created:", bids_dir))
   }
 
+  # Use the first data_type if none was chosen (the default is "beh")
+  data_type <- data_type[1]
+
   if (!is.null(task_name)) {
     json_file <- file.path(bids_dir, sprintf("task-%s_%s.json", task_name, data_type))
   }
@@ -33,7 +36,7 @@ write_meta_data <- function(meta_data, bids_dir, task_name=NULL, data_type = c("
   }
 
   # In case the meta_data is an object of class "meta_data", remove class to make it writable
-  if (class(meta_data)=="metadata") {
+  if (inherits(meta_data, "metadata")) {
     meta_data <- unclass(meta_data)
   }
 

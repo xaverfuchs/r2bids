@@ -31,9 +31,9 @@ write_task_tsv(
 
 \item{path_variables}{Analogous to filename_variables this is the character vector containing names of the variables used for path_prefixes. Default is c("participant_id", "session").}
 
-\item{ignore_variables=c()}{A character vector of variables to explicitly exclude from the tsv file. If data contains participant information variables, they can be defined here as a character vector, for example as ignore_variables =  c("age", "sex").}
+\item{ignore_variables}{A character vector of variables to explicitly exclude from the tsv file. If data contains participant information variables, they can be defined here as a character vector, for example as ignore_variables =  c("age", "sex").}
 
-\item{include_variables=c()}{A character vector of variables to explicitly include in the tsv file. This can be useful in case you want to keep one of the variables that end up in the file name in the data.}
+\item{include_variables}{A character vector of variables to explicitly include in the tsv file. This can be useful in case you want to keep one of the variables that end up in the file name in the data.}
 }
 \value{
 This function does not return anything but writes files to the output directory.
@@ -41,6 +41,8 @@ This function does not return anything but writes files to the output directory.
 \description{
 This function creates BIDS-compliant (behavioral) data files in \code{.tsv} format.
 It generates individual task-based files for each participant and session.
+Missing values are written as \code{n/a}, as required by BIDS. Labels in folder and file names may only contain
+letters and numbers; other characters are removed with a warning (for example "B082_VP01" becomes "B082VP01").
 }
 \examples{
 example_task_data <- data.frame(participant_id = c("sub-1", "sub-1", "sub-2", "sub-2"),
@@ -48,8 +50,10 @@ example_task_data <- data.frame(participant_id = c("sub-1", "sub-1", "sub-2", "s
                    run = c("run-1", "run-1", "run-1", "run-1"),
                    response_time = c(100, 200, 150, 180))
 
-write_task_tsv(example_task_data2, bids_dir = "example_bids", filename_prefixes = c("sub-", "ses-", "task-", "run-"),
-               filename_variables = c("participant_id", "session", "RTTask"="task", "run"), ignore_variables =  c("age", "sex"))
+write_task_tsv(example_task_data, bids_dir = "example_bids",
+               filename_prefixes = c("sub-", "ses-", "task-", "run-"),
+               filename_variables = c("participant_id", "session", "RTTask"="task", "run"),
+               ignore_variables =  c("age", "sex"))
 #clean up
-unlink("example_bids/", recursive = T)
+unlink("example_bids/", recursive = TRUE)
 }

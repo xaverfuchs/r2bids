@@ -1,4 +1,4 @@
-#' Add variable to decalre to metadata
+#' Add a variable to declare to metadata
 #'
 #' This function adds one variable with descriptions to an existing object of the class metadata.
 #'
@@ -14,7 +14,7 @@
 #' meta_data <- add_meta_data(meta_data, variable_name = "session") #a self-explanatory variable
 #' meta_data <- add_meta_data(meta_data, variable_name = "response_time", Description = "Response time in milliseconds", Units = "ms") #provide information for reaction time variable
 #' meta_data <- add_meta_data(meta_data, variable_name = "age", Description = "Age of the participant", Type = "integer", Units = "years") #provide information for the age variable
-#' meta_data <- add_meta_data(meta_data = meta_data, variable_name = "condition", labels = list("experimental"="500 ml of pure alcohol", "control"="a sober session")) # note that labels for conditions are provided as a names list.
+#' meta_data <- add_meta_data(meta_data = meta_data, variable_name = "condition", Levels = list("experimental"="500 ml of pure alcohol", "control"="a sober session")) # note that labels for conditions are provided as a named list called Levels.
 #' meta_data #show resulting structure
 
 add_meta_data <- function(meta_data, variable_name, ...) {

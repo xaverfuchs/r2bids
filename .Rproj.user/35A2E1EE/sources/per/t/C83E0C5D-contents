@@ -1,25 +1,22 @@
 
-#Part 1: package createion and development
+#Part 1: package creation and development (steps only run when setting up)
 library(devtools)
-
-create_package("/Users/b1082752/Nextcloud/GitHub repositories/rabBITS") #done
-
+create_package("/Users/b1082752/Library/Mobile Documents/com~apple~CloudDocs/WORK TEMP/12_openscience/r2bids") #only necessary once
 use_github()
-
-use_r()
-
-load_all()
-
-install()
+usethis::use_pkgdown() # create yml
+#Readme File
+use_readme_rmd()
+devtools::build_readme()
 
 
-# Website creeateion
-usethis::use_pkgdown()
-pkgdown::build_site()
+#Part 2: authoring
+usethis::use_vignette("B_Example_with_real_data") # Authoring vignettes
+usethis::use_r("a function or dataset.R") # Authoring function
+usethis::use_data(B006Data) #associates a data set with the package
 
+usethis::use_r("validate_meta_data.R") # Authoring function
 
-
-# Sticker creation
+#Part 3: Sticker creation
 library(hexSticker)
 imgurl <- "logo/bids_brain_grey.png"
 sticker(imgurl, package="r2bids", s_x=1, s_y=1, s_width=0.75, h_fill="white",
@@ -31,26 +28,36 @@ sticker(imgurl, package="r2bids", s_x=1, s_y=1, s_width=0.75, h_fill="white",
 usethis::use_logo(img = "logo/logoimg.png")
 
 
+
+
+#Part 5: create Namespace
+devtools::document() #load first
+
+
+#Part 6: install and load
+#use_r()
+devtools::load_all() #load functions of package
+devtools::install() #install the package
+
+
+
+#Part 4: Website creation
+pkgdown::build_site()
+
 # Github commands
 usethis::use_github()
 usethis::use_pkgdown_github_pages() #this does not work for me
-usethis::create_from_github("xaverfuchs/rabBITS", fork = FALSE)
+#usethis::create_from_github("xaverfuchs/rabBITS", fork = FALSE)
 
 
 #git setup
 use_git_config(user.name = "xaverfuchs", user.email = "xfuchs@gmx.de")
 
 
-#Readme File
-use_readme_rmd()
-devtools::build_readme()
 
 
-# Authoring vignettes
-usethis::use_vignette("B_two_tap_scenario_unequalVar")
 
-# Authtoring functions
-usethis::use_r("two_tap_model.R")
+
 
 
 

@@ -1,0 +1,211 @@
+---
+title: "BIDS conversion example with toy data"
+author: "Dr. Xaver Fuchs"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A_Example_with_toy_data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(r2bids)
+```
+
+
+In this document, we demonstrate the basic workflow of the package with a small toy data set. We generate a
+BIDS-compliant dataset with a participants file, task data files and the metadata describing them. We will walk
+through the following steps:
+
+1. Create toy data
+2. Validate the input data
+3. Write the BIDS data
+4. Define and write JSON metadata
+5. Read and inspect the generated files
+
+## Step 1: Create toy data
+
+We will create a simple toy dataset with participant information and behavioral data.
+Note that some variables are deliberately not called like they should be called according to BIDS conventions.
+
+```{r}
+# Toy dataset
+example_data <- data.frame(
+  ParticipantID = c(1, 2, 3, 1, 2, 3),
+  Sex = c("M", "F", "O", "M", "F", "O"),
+  Age = c(21, 32, 27, 21, 32, 27),
+  Session = c(1, 1, 1, 2, 2, 2),
+  ResponseTime = c(350, 400, 375, 415, 372, 401),
+  Accuracy = c(1, 0, 1, 1, 1, 1)
+)
+
+# View the data
+print(example_data)
+```
+
+The dataset contains three participants with their response times and accuracy. Each participant completed two
+sessions of a reaction time task.
+
+In BIDS, information about the participants (here sex and age) is stored separately from the task data, in a
+file called `participants.tsv`. We therefore split the toy data into the *task data* and the *participant data*:
+
+```{r}
+task_data <- example_data[, c("ParticipantID", "Session", "ResponseTime", "Accuracy")]
+participant_data <- example_data[, c("ParticipantID", "Sex", "Age")]
+```
+
+
+## Step 2: Validate the input data
+
+Before creating a BIDS dataset, it's important to ensure that the input data complies with naming conventions
+(snake_case) and contains necessary columns like participant IDs and sessions. The functions `check_task_data()`
+and `check_participant_data()` rename variables and labels to snake_case and report that. Note that they create
+new data sets. Please check the resulting sets to ensure that everything is correct.
+
+Here we will apply these functions to the toy data created in the last step.
+
+```{r}
+task_data_checked <- check_task_data(data = task_data,
+                                     participant_col = "ParticipantID",
+                                     session_col = "Session")
+
+print(task_data_checked)
+```
+
+```{r}
+participant_data_checked <- check_participant_data(data = participant_data,
+                                                   participant_col = "ParticipantID",
+                                                   sex_col = "Sex",
+                                                   age_col = "Age")
+```
+
+The function warns that the sex variable is not coded as BIDS requires ("m", "f" or "o"). We fix this by hand:
+
+```{r}
+participant_data_checked$sex <- tolower(participant_data_checked$sex)
+print(participant_data_checked)
+```
+
+Note that the participant data still has one row per participant *and session*. This is fine: repeated identical
+rows are written only once.
+
+If the input data is valid, you can proceed to the next steps.
+
+
+## Step 3: Write the BIDS data
+
+Now, we write the BIDS-compliant directory and files:
+
+1) `write_task_tsv()` writes one task file per participant and session, with the behavioral data (response times,
+   accuracy). The task is not a variable in the data, so we give its label directly (`"reaction" = "task"`).
+2) `write_participants_tsv()` writes the `participants.tsv` file with one row per participant.
+
+Both functions create the output directory if it doesn't already exist.
+
+```{r}
+# Output directory (temporary for this example)
+output_dir <- file.path(tempdir(), "example_bids")
+
+# Task name for BIDS
+task_name <- "reaction"
+
+write_task_tsv(data = task_data_checked, bids_dir = output_dir,
+               filename_prefixes = c("sub-", "ses-", "task-"),
+               filename_variables = c("participant_id", "session", "reaction" = "task"))
+
+write_participants_tsv(data = participant_data_checked, bids_dir = output_dir)
+```
+
+You should find a directory now containing the desired files.
+
+```{r}
+list.files(output_dir, recursive = TRUE)
+```
+
+## Step 4: Define and write JSON metadata
+
+Next, we define the metadata, which describes the variables in the data. There are two pieces of metadata: one for
+the task data (the variables in the task files) and one for the participant data.
+
+The metadata is built with `create_meta_data()` and `add_meta_data()`, one variable at a time. Each variable gets
+a description and, depending on the variable, units or the meaning of its values (`Levels`).
+
+```{r}
+# Metadata for the task data
+meta_data_task <- create_meta_data()
+
+meta_data_task <- add_meta_data(meta_data_task, "TaskName", task_name)
+meta_data_task <- add_meta_data(meta_data_task, "response_time",
+                                Description = "Response time of the participant in the task.",
+                                Units = "milliseconds")
+meta_data_task <- add_meta_data(meta_data_task, "accuracy",
+                                Description = "Task accuracy (1 = correct, 0 = incorrect).",
+                                Levels = list("0" = "Incorrect response",
+                                              "1" = "Correct response"))
+
+# Metadata for the participant data
+meta_data_participants <- create_meta_data()
+
+meta_data_participants <- add_meta_data(meta_data_participants, "participant_id",
+                                        Description = "Unique participant identifier in the format sub-X.")
+meta_data_participants <- add_meta_data(meta_data_participants, "sex",
+                                        Description = "Self-reported sex of the participant.",
+                                        Levels = list("m" = "Male", "f" = "Female", "o" = "Other"))
+meta_data_participants <- add_meta_data(meta_data_participants, "age",
+                                        Description = "Age of the participant in years.",
+                                        Units = "years")
+
+# View the metadata of the task
+print(meta_data_task)
+```
+
+Before writing, we check that the metadata describes all variables in the data, and nothing else:
+
+```{r}
+check_meta_data(meta_data_participants, participant_data_checked)
+```
+
+The JSON files that should be included in the BIDS structure can now easily be written with the function
+`write_meta_data()`. Note that `task_name` must be the same task label as in the file names of the task data;
+only then does the JSON file apply to these files.
+
+```{r}
+write_meta_data(meta_data = meta_data_task, bids_dir = output_dir, task_name = task_name, data_type = "beh")
+write_meta_data(meta_data = meta_data_participants, bids_dir = output_dir, data_type = "participants")
+```
+
+Two JSON files should have been added to the directory.
+
+
+## Step 5: Read and inspect the generated files
+
+Once the files are created, you can load them again with the function `read_bids()`.
+
+```{r}
+data_loaded <- read_bids(bids_dir = output_dir)
+```
+
+The output is a list with the participant data and the task data.
+
+```{r}
+data_loaded$participants
+```
+
+```{r}
+data_loaded$task_data
+```
+
+We can see that it contains the same data as generated in Step 1.
+
+```{r, include = FALSE}
+# clean up
+unlink(output_dir, recursive = TRUE)
+```

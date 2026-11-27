@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Dr. Xaver Fuchs" />
+
+<meta name="date" content="2026-11-27" />
+
+<title>BIDS conversion example with physiological data</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">BIDS conversion example with physiological
+data</h1>
+<h4 class="author">Dr. Xaver Fuchs</h4>
+<h4 class="date">November 27, 2026</h4>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(r2bids)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div>
+<p>This vignette shows how to store continuous physiological recordings
+in BIDS, using skin temperature recordings as an example. The same steps
+work for other recordings that are sampled at a constant rate, for
+example heart rate, skin conductance or respiration.</p>
+<p>We will go through these steps:</p>
+<ol style="list-style-type: decimal">
+<li>Load and inspect the example data</li>
+<li>Add the start of the task</li>
+<li>Check the data</li>
+<li>Describe the recordings (metadata)</li>
+<li>Write the BIDS files</li>
+<li>Read the data back into R</li>
+</ol>
+<div id="how-bids-stores-physiological-data" class="section level2">
+<h2>How BIDS stores physiological data</h2>
+<p>Physiological recordings are stored differently from behavioral data.
+For each recording there are two files:</p>
+<ul>
+<li><code>..._physio.tsv.gz</code>: the samples, one row per sample and
+one column per recorded signal. The file is compressed and has
+<strong>no header row</strong>.</li>
+<li><code>..._physio.json</code>: the description of the file. Three
+fields are required:
+<ul>
+<li><code>SamplingFrequency</code>: the number of samples per second (in
+Hz).</li>
+<li><code>StartTime</code>: the time of the first sample in seconds,
+relative to the start of the task. It is negative if the recording
+started before the task.</li>
+<li><code>Columns</code>: the names of the columns of the
+<code>.tsv.gz</code> file.</li>
+</ul></li>
+</ul>
+<p>The time of each sample is not stored in the data file. It follows
+from <code>StartTime</code> and <code>SamplingFrequency</code>: sample
+number <em>n</em> (counting from 0) was taken at
+<code>StartTime + n / SamplingFrequency</code> seconds. This is why BIDS
+needs the samples within one file to be evenly spaced.</p>
+</div>
+<div id="step-1-load-and-inspect-the-example-data" class="section level2">
+<h2>Step 1: Load and inspect the example data</h2>
+<p>The package contains skin temperature recordings of four participants
+(see <code>?B082Data</code>). Loading <code>B082Data</code> gives two
+data sets: <code>TemperatureData</code> with the recordings and
+<code>StartTimes</code> with the start of the experiment for each
+participant.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">data</span>(B082Data)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">head</span>(TemperatureData)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 x 4</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;   participant bodypart   temp timestamp          </span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;     &lt;dbl&gt; &lt;dttm&gt;             </span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 1 B082_VP01   left hand  26.6 2021-02-10 11:21:16</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 2 B082_VP01   left hand  26.6 2021-02-10 11:21:17</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 3 B082_VP01   left hand  26.6 2021-02-10 11:21:18</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 4 B082_VP01   left hand  23.3 2021-02-10 11:21:19</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 5 B082_VP01   left hand  23.3 2021-02-10 11:21:20</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 6 B082_VP01   left hand  23.3 2021-02-10 11:21:21</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>StartTimes</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;   participant           starttime</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 1   B082_VP01 2021-02-10 11:33:10</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 2   B082_VP02 2021-02-11 15:16:28</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; 3   B082_VP03 2021-02-18 15:18:48</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt; 4   B082_VP04 2021-02-19 15:19:03</span></span></code></pre></div>
+<p>The recordings are in long format: one row per sample and sensor.
+This is the usual format when data come from a recording device, and it
+is the format <code>write_physio_tsv()</code> expects.</p>
+<p>Before converting, it is worth looking at how the sensors were
+sampled. For each participant and sensor, we compute the number of
+samples, the start of the recording and the interval between
+samples:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>TemperatureData <span class="sc">%&gt;%</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="fu">group_by</span>(participant, bodypart) <span class="sc">%&gt;%</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">samples =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>            <span class="at">first_sample =</span> <span class="fu">min</span>(timestamp),</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>            <span class="at">interval_s =</span> <span class="fu">median</span>(<span class="fu">diff</span>(<span class="fu">as.numeric</span>(<span class="fu">sort</span>(timestamp)))),</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; # A tibble: 12 x 5</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;    participant bodypart   samples first_sample        interval_s</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;       &lt;chr&gt;        &lt;int&gt; &lt;dttm&gt;                   &lt;dbl&gt;</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  1 B082_VP01   left hand     4096 2021-02-10 11:21:16          1</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  2 B082_VP01   neck          4096 2021-02-10 11:27:13          1</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;  3 B082_VP01   right hand    4096 2021-02-10 11:30:03          1</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;  4 B082_VP02   left hand     4096 2021-02-11 15:27:31          1</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  5 B082_VP02   neck          4096 2021-02-11 15:31:08          1</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;  6 B082_VP02   right hand    4096 2021-02-11 15:35:52          1</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;  7 B082_VP03   left hand     1138 2021-02-18 14:58:59          5</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;  8 B082_VP03   neck          1102 2021-02-18 15:00:00          5</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;  9 B082_VP03   right hand    1065 2021-02-18 15:00:32          5</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt; 10 B082_VP04   left hand      910 2021-02-19 15:01:25          5</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; 11 B082_VP04   neck           928 2021-02-19 15:01:54          5</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt; 12 B082_VP04   right hand    2091 2021-02-19 15:02:21          5</span></span></code></pre></div>
+<p>This shows two things that are typical for real recordings:</p>
+<ul>
+<li><strong>Each sensor has its own start time.</strong> The loggers
+were started by hand one after the other, so their samples do not line
+up. We therefore store each sensor in its own file. BIDS uses the
+<code>recording-&lt;label&gt;</code> part of the file name for this, for
+example <code>recording-lefthand</code>.</li>
+<li><strong>Not all participants were sampled at the same rate.</strong>
+Participants 1 and 2 were recorded every second (1 Hz), participants 3
+and 4 every 5 seconds (0.2 Hz). This is no problem: the sampling
+frequency is stored separately for every file, and
+<code>write_physio_tsv()</code> computes it from the time stamps.</li>
+</ul>
+</div>
+<div id="step-2-add-the-start-of-the-task" class="section level2">
+<h2>Step 2: Add the start of the task</h2>
+<p>To compute <code>StartTime</code>, we need to know when the task
+started. The start times come from the program that ran the experiment
+(PsychoPy), so they are in a separate data set. We add them to the
+recordings with a join, so that every row carries the start time of its
+participant:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>physio_data <span class="ot">&lt;-</span> <span class="fu">left_join</span>(TemperatureData, StartTimes, <span class="at">by =</span> <span class="st">&quot;participant&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">head</span>(physio_data)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 x 5</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;   participant bodypart   temp timestamp           starttime          </span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;     &lt;dbl&gt; &lt;dttm&gt;              &lt;dttm&gt;             </span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 1 B082_VP01   left hand  26.6 2021-02-10 11:21:16 2021-02-10 11:33:10</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; 2 B082_VP01   left hand  26.6 2021-02-10 11:21:17 2021-02-10 11:33:10</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 3 B082_VP01   left hand  26.6 2021-02-10 11:21:18 2021-02-10 11:33:10</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; 4 B082_VP01   left hand  23.3 2021-02-10 11:21:19 2021-02-10 11:33:10</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; 5 B082_VP01   left hand  23.3 2021-02-10 11:21:20 2021-02-10 11:33:10</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; 6 B082_VP01   left hand  23.3 2021-02-10 11:21:21 2021-02-10 11:33:10</span></span></code></pre></div>
+<p>If you do not know when the task started, you can skip this step.
+<code>StartTime</code> is then set to 0, which means that the time is
+counted from the first sample of each recording.</p>
+</div>
+<div id="step-3-check-the-data" class="section level2">
+<h2>Step 3: Check the data</h2>
+<p>The file names are built from the labels of the participant, the
+session, the task and the recording. In BIDS, these labels may only
+contain letters and numbers.</p>
+<p>We first add two columns:</p>
+<ul>
+<li><code>session</code>: every subject needs a session folder for the
+Austrian NeuroCloud (ANC), even if there is only one session. Our
+participants have one session each.</li>
+<li><code>recording</code>: the label of each sensor in the file name.
+We create it from <code>bodypart</code>, without the space.</li>
+</ul>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>physio_data <span class="ot">&lt;-</span> physio_data <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">session =</span> <span class="dv">1</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>         <span class="at">recording =</span> <span class="fu">recode</span>(bodypart,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>                            <span class="st">&quot;left hand&quot;</span> <span class="ot">=</span> <span class="st">&quot;lefthand&quot;</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>                            <span class="st">&quot;right hand&quot;</span> <span class="ot">=</span> <span class="st">&quot;righthand&quot;</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>                            <span class="st">&quot;neck&quot;</span> <span class="ot">=</span> <span class="st">&quot;neck&quot;</span>))</span></code></pre></div>
+<p>Then we check the data with <code>check_task_data()</code>, as for
+behavioral data. The participant identifiers (for example “B082_VP01”)
+contain an underscore, which is not allowed in BIDS labels. The function
+removes it and warns about it:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>physio_data <span class="ot">&lt;-</span> <span class="fu">check_task_data</span>(physio_data, <span class="at">participant_col =</span> <span class="st">&quot;participant&quot;</span>, <span class="at">session_col =</span> <span class="st">&quot;session&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; Step 1: checking variable labels in task data</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; checking variable bodypart</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; renamed variable label: left hand -&gt; left_hand</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; renamed variable label: right hand -&gt; right_hand</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; checking variable recording</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; Step 2: checking participant and session identifiers</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; renamed variable: participant -&gt; participant_id</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; Warning: BIDS labels may only contain letters and numbers. Other characters</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; were removed from the participant labels: B082_VP01 -&gt; B082VP01, B082_VP02 -&gt;</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; B082VP02, B082_VP03 -&gt; B082VP03, ...</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; renamed ids to sub-B082VP01, sub-B082VP02, sub-B082VP03, sub-B082VP04 ...</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; renamed sessions to ses-01 ...</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; Step 3: checking if all variable names are snake_case</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="fu">head</span>(physio_data)</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt;   participant_id  bodypart   temp           timestamp           starttime</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; 1   sub-B082VP01 left_hand 26.640 2021-02-10 11:21:16 2021-02-10 11:33:10</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; 2   sub-B082VP01 left_hand 26.640 2021-02-10 11:21:17 2021-02-10 11:33:10</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt; 3   sub-B082VP01 left_hand 26.640 2021-02-10 11:21:18 2021-02-10 11:33:10</span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; 4   sub-B082VP01 left_hand 23.265 2021-02-10 11:21:19 2021-02-10 11:33:10</span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; 5   sub-B082VP01 left_hand 23.265 2021-02-10 11:21:20 2021-02-10 11:33:10</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; 6   sub-B082VP01 left_hand 23.265 2021-02-10 11:21:21 2021-02-10 11:33:10</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt;   session recording</span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; 1  ses-01  lefthand</span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; 2  ses-01  lefthand</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; 3  ses-01  lefthand</span></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co">#&gt; 4  ses-01  lefthand</span></span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="co">#&gt; 5  ses-01  lefthand</span></span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co">#&gt; 6  ses-01  lefthand</span></span></code></pre></div>
+</div>
+<div id="step-4-describe-the-recordings-metadata" class="section level2">
+<h2>Step 4: Describe the recordings (metadata)</h2>
+<p>The metadata describes the recorded values. It is added to every
+<code>_physio.json</code> file. Besides the description and units of the
+temperature column, we add the name of the task, the type of recording
+(<code>&quot;generic&quot;</code> for all physiological recordings except eye
+tracking) and a description of the device. The BIDS validator recommends
+<code>TaskName</code> and <code>PhysioType</code>; the other fields are
+optional.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>meta_data_physio <span class="ot">&lt;-</span> <span class="fu">create_meta_data</span>()</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>meta_data_physio <span class="ot">&lt;-</span> <span class="fu">add_meta_data</span>(meta_data_physio, <span class="st">&quot;TaskName&quot;</span>, <span class="st">&quot;tactile&quot;</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>meta_data_physio <span class="ot">&lt;-</span> <span class="fu">add_meta_data</span>(meta_data_physio, <span class="st">&quot;PhysioType&quot;</span>, <span class="st">&quot;generic&quot;</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>meta_data_physio <span class="ot">&lt;-</span> <span class="fu">add_meta_data</span>(meta_data_physio, <span class="st">&quot;temp&quot;</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>                                  <span class="at">Description =</span> <span class="st">&quot;Skin temperature&quot;</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>                                  <span class="at">Units =</span> <span class="st">&quot;degC&quot;</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>meta_data_physio <span class="ot">&lt;-</span> <span class="fu">add_meta_data</span>(meta_data_physio, <span class="st">&quot;Manufacturer&quot;</span>, <span class="st">&quot;Maxim Integrated Products&quot;</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>meta_data_physio <span class="ot">&lt;-</span> <span class="fu">add_meta_data</span>(meta_data_physio, <span class="st">&quot;ManufacturersModelName&quot;</span>, <span class="st">&quot;iButton DS1922L&quot;</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>meta_data_physio <span class="ot">&lt;-</span> <span class="fu">add_meta_data</span>(meta_data_physio, <span class="st">&quot;Description&quot;</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="st">&quot;Skin temperature recorded with cableless loggers at a resolution of 0.0625 degC.&quot;</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>        <span class="st">&quot;The loggers were attached during the instruction phase, before the experiment began.&quot;</span>))</span></code></pre></div>
+</div>
+<div id="step-5-write-the-bids-files" class="section level2">
+<h2>Step 5: Write the BIDS files</h2>
+<p><code>write_physio_tsv()</code> works like
+<code>write_task_tsv()</code>: the file name variables decide which rows
+go into which file. Here, one file is written per participant, session
+and recording. The task is not a column in the data, so we give its
+label directly (<code>&quot;tactile&quot; = &quot;task&quot;</code>).</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>bids_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;example_bids_physio&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="fu">write_physio_tsv</span>(physio_data, <span class="at">bids_dir =</span> bids_dir,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>                 <span class="at">value_cols =</span> <span class="st">&quot;temp&quot;</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>                 <span class="at">time_col =</span> <span class="st">&quot;timestamp&quot;</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>                 <span class="at">task_start_col =</span> <span class="st">&quot;starttime&quot;</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>                 <span class="at">meta_data =</span> meta_data_physio,</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>                 <span class="at">filename_variables =</span> <span class="fu">c</span>(<span class="st">&quot;participant_id&quot;</span>, <span class="st">&quot;session&quot;</span>, <span class="st">&quot;tactile&quot;</span> <span class="ot">=</span> <span class="st">&quot;task&quot;</span>, <span class="st">&quot;recording&quot;</span>))</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; Variable task does not exist in the data and will be imputed as tactile</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; Folder successfully created: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP01/ses-01/beh</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP01/ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-lefthand_physio.tsv.gz</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP01/ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-neck_physio.tsv.gz</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP01/ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-righthand_physio.tsv.gz</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; Folder successfully created: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP02/ses-01/beh</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP02/ses-01/beh/sub-B082VP02_ses-01_task-tactile_recording-lefthand_physio.tsv.gz</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP02/ses-01/beh/sub-B082VP02_ses-01_task-tactile_recording-neck_physio.tsv.gz</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP02/ses-01/beh/sub-B082VP02_ses-01_task-tactile_recording-righthand_physio.tsv.gz</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; Folder successfully created: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP03/ses-01/beh</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-lefthand_physio.tsv.gz</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-neck_physio.tsv.gz</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-righthand_physio.tsv.gz</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; Folder successfully created: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP04/ses-01/beh</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-lefthand_physio.tsv.gz</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-neck_physio.tsv.gz</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co">#&gt; Physio data saved: /tmp/RtmpGDWL6I/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-righthand_physio.tsv.gz</span></span></code></pre></div>
+<p>For participant 1, we now have three pairs of files, one per
+sensor:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">list.files</span>(<span class="fu">file.path</span>(bids_dir, <span class="st">&quot;sub-B082VP01&quot;</span>), <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-lefthand_physio.json&quot;   </span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; [2] &quot;ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-lefthand_physio.tsv.gz&quot; </span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; [3] &quot;ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-neck_physio.json&quot;       </span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; [4] &quot;ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-neck_physio.tsv.gz&quot;     </span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; [5] &quot;ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-righthand_physio.json&quot;  </span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; [6] &quot;ses-01/beh/sub-B082VP01_ses-01_task-tactile_recording-righthand_physio.tsv.gz&quot;</span></span></code></pre></div>
+<p>The JSON file of the left hand shows the sampling frequency, the
+start time and the description:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>json_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(bids_dir, <span class="st">&quot;sub-B082VP01&quot;</span>, <span class="st">&quot;ses-01&quot;</span>, <span class="st">&quot;beh&quot;</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>                       <span class="st">&quot;sub-B082VP01_ses-01_task-tactile_recording-lefthand_physio.json&quot;</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">readLines</span>(json_file), <span class="at">sep =</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt; {</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;   &quot;SamplingFrequency&quot;: 1,</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt;   &quot;StartTime&quot;: -714,</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;   &quot;Columns&quot;: [&quot;temp&quot;],</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;   &quot;TaskName&quot;: &quot;tactile&quot;,</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;   &quot;PhysioType&quot;: &quot;generic&quot;,</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt;   &quot;temp&quot;: {</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;     &quot;Description&quot;: &quot;Skin temperature&quot;,</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;     &quot;Units&quot;: &quot;degC&quot;</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt;   },</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt;   &quot;Manufacturer&quot;: &quot;Maxim Integrated Products&quot;,</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;   &quot;ManufacturersModelName&quot;: &quot;iButton DS1922L&quot;,</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt;   &quot;Description&quot;: &quot;Skin temperature recorded with cableless loggers at a resolution of 0.0625 degC. The loggers were attached during the instruction phase, before the experiment began.&quot;</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt; }</span></span></code></pre></div>
+<p>The left-hand logger of participant 1 was started 714 seconds (about
+12 minutes) before the task began, so <code>StartTime</code> is
+-714.</p>
+<p>Before uploading a data set, check it with the <a href="https://bids-standard.github.io/bids-validator/">BIDS
+validator</a>. A complete data set also needs the files at the top
+level, such as <code>dataset_description.json</code>,
+<code>README.md</code> and <code>participants.tsv</code> (see vignette
+A).</p>
+</div>
+<div id="step-6-read-the-data-back-into-r" class="section level2">
+<h2>Step 6: Read the data back into R</h2>
+<p><code>read_bids()</code> reads physiological data with
+<code>data_type = &quot;physio&quot;</code>. To get the recording label as a
+column, we add the <code>recording-</code> prefix to the file name
+variables:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>imported <span class="ot">&lt;-</span> <span class="fu">read_bids</span>(bids_dir, <span class="at">data_type =</span> <span class="st">&quot;physio&quot;</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>                      <span class="at">filename_prefixes =</span> <span class="fu">c</span>(<span class="st">&quot;sub-&quot;</span>, <span class="st">&quot;ses-&quot;</span>, <span class="st">&quot;recording-&quot;</span>),</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>                      <span class="at">filename_variables =</span> <span class="fu">c</span>(<span class="st">&quot;participant&quot;</span>, <span class="st">&quot;session&quot;</span>, <span class="st">&quot;recording&quot;</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; Task data loaded from all task files.</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; Warning in read_bids(bids_dir, data_type = &quot;physio&quot;, filename_prefixes =</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; c(&quot;sub-&quot;, : No participants.tsv file found in the BIDS directory.</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="fu">head</span>(imported<span class="sc">$</span>physio_data)</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;    participant session          recording time   temp</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; 1 sub-B082VP01  ses-01 recording-lefthand -714 26.640</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; 2 sub-B082VP01  ses-01 recording-lefthand -713 26.640</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt; 3 sub-B082VP01  ses-01 recording-lefthand -712 26.640</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt; 4 sub-B082VP01  ses-01 recording-lefthand -711 23.265</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; 5 sub-B082VP01  ses-01 recording-lefthand -710 23.265</span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt; 6 sub-B082VP01  ses-01 recording-lefthand -709 23.265</span></span></code></pre></div>
+<p>The warning about the missing <code>participants.tsv</code> file is
+expected here, because we have only written the physiological data in
+this example.</p>
+<p>The column <code>time</code> is the time of each sample in seconds,
+relative to the start of the task. This makes it easy to compare the
+recordings of different participants, for example the left hand of all
+participants:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>left_hand <span class="ot">&lt;-</span> imported<span class="sc">$</span>physio_data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(recording <span class="sc">==</span> <span class="st">&quot;recording-lefthand&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NULL</span>, <span class="at">xlim =</span> <span class="fu">range</span>(left_hand<span class="sc">$</span>time) <span class="sc">/</span> <span class="dv">60</span>, <span class="at">ylim =</span> <span class="fu">range</span>(left_hand<span class="sc">$</span>temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Time relative to the start of the task (minutes)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Skin temperature (degC)&quot;</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Left hand&quot;</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>participants <span class="ot">&lt;-</span> <span class="fu">unique</span>(left_hand<span class="sc">$</span>participant)</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(participants)) {</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  one <span class="ot">&lt;-</span> left_hand <span class="sc">%&gt;%</span> <span class="fu">filter</span>(participant <span class="sc">==</span> participants[i])</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>  <span class="fu">lines</span>(one<span class="sc">$</span>time <span class="sc">/</span> <span class="dv">60</span>, one<span class="sc">$</span>temp, <span class="at">col =</span> i)</span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>}</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topleft&quot;</span>, <span class="at">legend =</span> participants, <span class="at">col =</span> <span class="fu">seq_along</span>(participants), <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>)</span></code></pre></div>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqAAAAGACAIAAAD9Gkc5AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAgAElEQVR4nOzdZ1xTVxsA8JMdEhIgrIQ9HThQQRELVcQF7lGVYa3iqBX3rMVZRVEcdddtHTiwbq0oLqriYCjKDnsTVva+74frG1OWqEAgnP/PDzf3nnvPY0Se5N5znoNBEARAEARBEKRdsJoOAIIgCIKg5gcTPARBEARpIZjgIQiCIEgLwQQPQRAEQVoIJngIgiAI0kIwwUMQBEGQFoIJHoIgCIK0EEzwEARBEKSFYIKHIAiCIC0EEzwEQRAEaSGY4CEIgiBIC8EED0EQBEFaCCZ4CIIgCNJCMMFDEARBkBaCCR6CIAiCtBBM8BAEQRCkhWCChyAIgiAtBBM8BEEQBGkhmOAhCIIgSAvBBA9BEARBWggmeAiCIAjSQjDBQxAEQZAWggkegiAIgrQQTPAQBEEQpIVggocgCIIgLQQTPARBEARpIZjgIQiCIEgLwQQPQRAEQVoIJngIgiAI0kIwwUMQBEGQFoIJHoIgCIK0EEzwENQOpKSkeHl5eXl5bdiw4Vuuw+FwVqxYMWLECF9f37y8vKacEhERgXadkpLyLV1/neHDh3t5ea1atar1u4ag9g6v6QAgCPo8Lpf7+PFjAICRkdG3XOfHH3+8e/cuus3j8QAAhYWFwcHBAIAJEyZMmzat7il5eXlo11wu91u6/jpPnz4Vi8VkMrn1u4ag9g4meAjqQNBUbWNjs2fPHktLSwAAn8+/du0aAKBLly6ajQ2CoOYFEzwEaZv8/PysrKzOnTszmUz1/QqFQiQSAQBcXFzGjh371RfPycnp2rVr3XsJQqGQzWaXlpaampra29tTKBTVoaqqKvQGgLm5OR6Pz83Nzc3N7dq1q7Gxcd0u2Gw2h8Pp3bs3kUj8uiAhCALwGTwEaZMnT57Y2tpaWVkNGjSIxWI5OTnFx8ejh/bs2WNubo5u37p1i8VixcTE7Nmzx8PDA925b98+FoslkUgaunhFRcWAAQOsrKy+//57MzOzrVu3qh/duHEjk8ns2bPn0KFDe/bsyWKxNm3apDoaGhpqY2NjY2Pz/Pnznj172tjYDBw4kMlkrlixQv0i796969y5s4ODQ//+/Q0MDG7cuNEsbwsEdUwwwUOQloiJiRk8eHBOTo6urm6vXr3IZHJKSsqAAQMSExMBAHg8XvUkG4fDkclkLBaLx+NJJBK6E22AwWAauv60adNevHiBbstksjVr1vz777/oy/3792/YsIHH4xGJRBMTEwAAl8tdv359RERErYuMHz8+KSkJ3VYqleHh4X///Tf6Mjc3d8CAAenp6QAALBYrFAonTpzYyAcOCIIaBxM8BGmJ5cuXK5VKc3PzjIyMhISE9+/f6+vrSySSkJAQAEBwcDCbzUZb+vr6Zmdnf/fdd8HBwdHR0ejOefPmZWdnN3JX3MTEJD4+vqioaN68eeieqKgodOPUqVMAADs7u+Li4tLS0vj4eCwWq95Axc7OLikpqbi4eNGiRege1aC/devWCQQCAMCmTZv4fH5KSoqjoyOCIN/+zkBQxwQTPARpg7KyslevXgEApk2bZmxsrFAobGxspk6dCgC4fft2swyA37x5c+/evVksFvqJAQCQk5OjOnTr1q0rV64wGAylUikQCNDEzOFwal0kPDy8e/fuTCYzJCQE/RCQm5uLHrp69SoAoE+fPmvXrtXR0enSpcuePXu+PWwI6rBggocgbZCZmYlubNu2Df9/hw8fRneqvrt/C9UjfD09PXRD9fV6xIgROjo6R44ccXV11dXV9fT0bOibt+oiRkZG6Cg8tGVxcTE6bU81JgAAMGDAgG8PG4I6LDiKHoK0AZodAQD29vZ1h6bz+fxv76KRx/OrV68OCwsDABCJRDc3Nzc3twMHDqAj9pt4EdWzdjz+0y8lAoGAwWDgXXoI+jowwUOQNnB0dEQ3Zs+e3cp13yorK3fs2AEA8PT0vH79uoGBgVAo3Llz5xddxNLSkkgkSqXSuLg41c7ExESY3SHoq8Fb9BDUnnC53LQ6uFyutbU1i8UCAFy+fFkul6ONN27c+MMPP0ydOrUp3+C/+lt+YWGhUqkEAFhaWhoYGAAAwsPDvzQx43C4wYMHAwCePHly7tw5AACXy601iQ6CoC8Cv8FDUHsSFRVVt+TcqVOnpk+fHhoaOmPGjLi4OCcnp169eqWmpqIT0ubOnaurq9vQBRkMBrpx4cIFoVD4559/qt8kbwoHBwcSiSSRSM6fP//q1SsMBpORkYEeUigUTb/Ohg0b7t27hyBIYGDgihUrKisr4Rw5CPoW8Bs8BGmJ6dOn79mzR0dHJyMj4/Lly0lJSWQyecmSJQcOHGjkLGNj44kTJwIAOBzOiRMnviglo3R0dP744w/0Y0FmZmZRUdHJkyfd3NwAAHFxceXl5U28jpub299//02lUgEAxcXFEolk7dq1qmn6EAR9KTiABYLaAR6Pp6pJV1eXLl1MTU3R7YqKisTExJycHCaT2b9/f0NDQ/WWT548AQAYGxs7OTmp74+LiysoKCCTyUOHDkVnr6mghW8BAH369KHRaAAApVIZExMDADA1NVXdTsjOzn7+/Lm+vr67uzuDwUhNTS0tLQUAdO/e3dDQMCsrKz8/HwDg5uamqrfz77//KhQKAwODnj17qv9NX758yeFw+vXrZ2dnFxMTo1QqGQxGjx49vuqdg6COCyZ4CIIgCNJC8BY9BEEQBGkhmOAhCIIgSAvBBA9BEARBWggmeAiCIAjSQjDBQxAEQZAWggkegiAIgrQQTPAQBEEQpIVggocgCIIgLQQTPARBEARpIZjgIQiCIEgLwQQPQRAEQVoIJngIgiAI0kIwwUMQBEGQFoIJHoIgCIK0EEzwEARBEKSFYIKHIAiCIC0EEzwEQRAEaSGY4CEIgiBIC8EED0EQBEFaCCZ4CIIgCNJCMMFDEARBkBaCCR6CIAiCtBBM8BAEQRCkhWCChyAIgiAtBBM8BEEQBGkhmOAhCIIgSAvBBA9BEARBWggmeAiCIAjSQjDBQxAEQZAWggkegiAIgrQQXtMBtJ5ly5Y9efJE01FAEARBHYiOjk5kZKSpqWnrd92BEvzz58+Dg4N79Oih6UAgCIKgjsLPz6+0tBQm+BbXpUsXFxcXTUcBQRAEdRQ6Ojqa6ho+g4dayp07dxAE0XQUEARBHRRM8FBLCQwMrK6u1nQUEARBHRRM8BAEQRCkhWCChyAIgiAt1LEG2UEQBH0jpVCEKBQ4mm5DDRCFQsGp+vgCg8Hp0TAkYisFB0FqYIKHWsrGjRvpdLqmo4C0FiKRitOyv+JEnJ4u0docACDLL8bq0xpJ1dKcQgWXX2snZ/9fiiqu8cLpJEcbPNMIUSglyRnqw0kFT16J4j9gKGQAgJLLx+pSDOcFfEWc6jAYDLmbA8DCe67QF2i7CT4/Px+DwVhYWGg6EOgrLViwQNMhQFpCkpkrSWUjcoX6TlleEf/pa1IXOyyRAABQVPPknCqSg1Xjl0LkCllBCX2MNwCAe+cJ0dpMd1B/6nd90KPC1+9khaWqxjXX7mOpFIKpofoVSHZWAIvh3nqolEh1B7nJOVX86OfkrvafWmCxJr/NIzlYAwAELxL4j19yr0V9y18fACDJytcd1N8gYDSGQPjGS0EdR5tI8LGxscePHz906BAejwcA3Lx585dffikoKAAAMJnM8PDwgIBv/fwLQVD7Ii+rqDpzDd2WZhfISspxdF2cPl0pkVLdewMAcAx9g8Cx9NGDMTgcAEBRWS1h51H69vzMdRGk5u8oJV8IAKB5uyuFoopD58TJGUouHwAgSkqjuvfBUj9OXKb7DqL070W0Mqt7GaVQxL0RreQLsWSS4Vw/3UFu9fZGde+NRvuNhG+SKo5clBUU402NDGdP+fYLQh1Bm0jwbDb72LFj+/fvx+Px79+/nzhxooeHR3h4OI1Gi4qKmj59uoGBga+vr6bDhL7MnTt3fHx8MBiMpgOB2gGlSCzLLy7fexr8/143IpESLJi04Z4AAOp3LgCHxZsYYnXIiFxBMDOpewUcQ5/C0P98TxiM3sTh/9mDINw7T/Qn+RCszaiD3Ch9uoEm/NBiKTr6U0d9vrtmQnHtgTdmyIrKKg6eEyWmEC1ZxstnYfC4VgsAao/aRIJXd/LkSUdHx3v37hEIBACAr6+vQqHYunUrTPDtTmBgIJvNNjAw0HQgUFskKyiR5hej20qeoOL4JSyZTPVw1RszWNUGx9BrhTvSBtMn0scMwRu19R9UorU50dqc3M1RyeWXbNhbFvan7mB3DJGASGVYMkmnt5OmA4TanDaX4HNycgYNGkRQ+1/t5eV17tw5DYYEQVAzkqRmiVPZ/IexOEM9nC4V3WngN1pv3FCNxIPBYdt+dlfB0XVxdF3mpsXVETe5N6Ml6TkUN2fxuzSaz0AshdzgWTRdXW/31owTagvaXILv1KnThw8f1PckJibCwdhNNH/+/FGjRvn4+Hy25dWrVy9duqR6SaVSnZycZs6cqa//n5ucHA4nLi7Ozs7O0dGx1hXYbHZKSgqLxXJ2dkYHT6gfSktLk8vlYrEY3VNSUrJkyZJp06bVuhPD4XAWLFgQGBg4cuTIhISE7du3qw7h8XhbW9tJkyb17Nmz1ikNhQQAqK6ufvXq1bBhwz77DkCtTykQVhy5KMnIIdpaUr/rQx/jjdVpMCdBjSCYmRgvC1JU1giex9FHDRbEvJbmFqEDC+pVffG2KDGZPnowqZNta8YJaRjSBpw9exYA0KNHj0mTJs2YMQODwVy9ehU9FBERYWxs/Msvv3x7L/3793/x4sW3X6cts7Cw2LNnT1Nabt68GQAQGBgYGBgYEBAwYsQICoXCZDILCwtVbbZt2wYAIJPJAIBhw4YJBAJ0v1QqnTp1KgCASCQCALp165aWlqY6NGXKFAAA+pmMyWRGRUWhhzp16jR06NBaYRw5cgQAkJycjCDIrVu3AAC+vr5oVBMmTGCxWDgcLiIi4rMhqezatcvV1fUL3jKohSmEoqqLt/N/WZ//y/r8Ob8VLgsVxCYqxRJNx9WxiN6nl+05Wbx2j1ImV/CFmg6nY+nZs+fbt2810nWbSPDFxcVnzpxZt26dn5+fq6urnp5ecHAwgiCpqakAgMGDB1dWVn57LzDBq0MTvPoeNptNJpOXL1+Ovnzw4AEAYP/+/XK5PC4uTl9ff/Hixeihbdu2kUiky5cvSySSuLi4Hj16eHh4oIfCwsLwePzdu3fRZiNHjjQwMCgrK0MQZNOmTTgcrrS0VL3TYcOG9erVC91GE3xiYqLqqEAgcHZ2Njc3/2xIcrk8Pj5+165durq6MMG3KDmXJ87IEb5NFX1IR5RKhUAoepcmSkpDlMraLatq+E9f50xemDdjleBFgqykXFZSrhCJNRI2pBAI82asyvtpVfbE+TV3HiuEIk1H1FFoMMG3iVv0TCYzMDBQfY9EIgEAmJqavnz5sl+/fk28TlFR0blz55RKZb1Hs7Ozq6qq6j3UZsXExPzzzz81NTXdu3efPn06uuxgVFQUmUz+/vvv0TZsNjsmJuann35SnRUXF3fz5k2JROLt7T1kyJAm9mVnZ+fg4FBeXo6+PHr0qIuLy/z58wEAffr0WbRo0YEDB8LCwohEYkxMzIABAyZNmoQemjVr1rJly+RyOR6Pv3bt2oQJE0aMGAEAWLVq1ZQpU2xtbWNiYiZMmBAQELBu3brLly+j1wQAVFZWPnz4cMuWLQ2FRKFQJk6cuG7dusrKSgaD0UhIRUVF6G15mUz2Re8wVJesoET4JgkAQOnn/Gm8OoJw7z5BpDLxhwxRQjLR2lxeyqH5DJQVlwljEwEA9NGDCWamRFsLpUCk49xFws6r+uuqopqrP9m39qh17VIhLVcCJQBAD69PxJI0HU6DsBQdkzXzqiNuYSlk7vUHkvRso18CMYQ2kQKgFtLYv65MJnv16tWbN29KSkokEgmLxXJycho4cKCuboOFn5oLiUQCABCJxKZndwAAn8+vqKho6GhVVVV6enpTnk+3EeHh4atWrXJxcTE2Nj558uSZM2diYmKwWOy+ffuMjIxUCT42NnbevHmqBH/79u3NmzcPGDAgPz9/27Ztq1ev3rp1a1O6y8rKYrPZK1euRF++ePHCz89PddTb23vjxo0ZGRndunXr3LnzpUuXhEIhhUIBALx9+9be3h59DO/p6enp6ak6SyAQgP8nXTs7uwEDBkRERKgS/PXr1xUKBXpLvyEZGRkkEgm94d9ISJaWluhHk9mzZycmJjbl7wt9giCcg+cQsQR9hVZ6wepSBTFvCGYmeGOGvLwSkSvEyZm0od8RbS1J9la04Z7i9+nS3CICy0R/ykgsmaSo4VWeiMQZ6iESGbmLnTS7gGDFMpoXgGcaafTv1gxECqFAwTcimhSIc4vFBeqHMgQpsVVPdHAUJVBScbSRJhNVh4xJTBsd+zoX0ySSg7Xp2vkAAEl6dln48bIdR40WTGukkB/U3tWf4FNTU/fu3Xv27FmpVOro6GhoaEggEB4/fpyVlSUQCEaOHLlo0SIvL69mjKOoqGj79u0ZGRnu7u4rVqy4cePGxo0bP3z4YG5uHhIS8vPPPzflIp06dUKf0dbrwIEDVCq1KddJS0vbvXs30txrmeNwuHnz5vXo0aOJ7cPDw2fPnn348GEAwPnz5+fOnZuWlta1a9fGz4qJiYmLi3NycgIArFy5cvv27QEBAd27d6+38bRp0wAACIJUVlY+ffp04cKF6B4AQGlpKZPJVLVEt0tLS7t167ZixYpHjx7Z2dn5+PgkJCTk5+dfvHgRbRYWFqY65fr166dPn6bT6aohb4GBgfPnz8/Ly7OysgIAREZGuru7W1tbq4f05s0bdJFZoVAYHR199uzZ6dOno58eGgnpc+8l9AkiVyASieplWdhROacSkcoYQT+gezAYDNHOEkMkilMy5aWcqrPXCRZM/Skj9SYOR6uzoaiefame/7myTh8nJU8IAIIoEaqHK7ln5/Y7ho4v593n3FQgcgBAljCdIy3rp+/xtPJBV93//P/FAuzaTuHGRFMEIJeLTr+pea46lMJ7N9NqQS/6F3xFaTWkTrama37mHDxfumk/c8NCDImETqlHFAr0cx6WooMolOo/Jxg8HlEqgVKJweNVpfWVQlHZ1sPyyhrDoB90+sD/hm1O7QQvEAhCQkIiIyOnTp0aFRXVp08fdCAVCkGQ1NTUW7duLVq0yNLS8tChQ+hv6m/E4/H69u0rEolcXV0PHTqUkZFx5cqVyZMnL1my5NWrV/Pnz2cwGJMnT/72jpqITqf36dOnJa5ca4x64zAYTGpqan5+vqWlpb+/v7+/f1POmjhxIprdAQDr16/fv3//P//801CCV41yJ5PJZmZmp06d8vb2Hjp0qFAolEgk6rdqaDQaAAC9QYLH4xkMRklJCYfDQRCEQqHUnebw+vXrSZMmEQiEK1euqKbCT548edGiRRcuXFi5cmVNTc2DBw927txZ68RZs2aptul0+qxZs9A2jYcENYUkM1cpFHNvRovfpWHIH28m4/RozHULsDQKlkqp1R4twUb1cMXRqE1ZLoXsVM+8hnZHgShO5O/NEbGZJHN7SmcAQC96PzJOhy/nzbRc0Ivet96zMAAz2ewn9T3veQlHcndt6vyHPoHRCmF/KaKNBXPTouLVOwrmriV1sqGPGwYA4N15LH6fjigUeuOHSdKyJWlZAIcDACByOUAQoFRiSEQMgWC0cDoAQF7GqTx6CatHIzs5VBy5YP7HWrimTltTO8FHRUU5OjpmZWUR6qsvgcFgunbt2rVr1xUrVty5cwf9Tf3tQZw7d04qlaakpJiamlZUVFhYWHh5eZ04cQIAEBQURCaTd+/e3ZoJnsVizZkzp9W6a8jBgwdnzpxpa2vbp08fb2/vGTNmdOrU6bNnqX/Fp1Kp9vb22dnZCoUCHXkOAHBxcYmNjUW3L1++rGqsVCr9/f2nTp2an59PoVB0dHR4PJ7qKJfLBQAYGhoCACZMmIDH49lsNjomYMuWLZ6enkVFRehRPp+/atWqw4cP43C4f//9V/2jkqGhoY+PT0RExMqVK2/evKlQKH744Yda8cfExKhucujp6an2Nx4S1BBFZQ3/6St0u/rCLbKTA8DhGDMm0kZ838QrtKM54l9NqpTUyKurZBVHcneJlEJ7SudA8zmOVCc85usfUXen9fZgeEeV36iV+NsOLJlkvidEzqmq+DPiY7V8HI61fZU0p4D/4BnA4812rcGbGAIApFn5VRE3idZmBgFjy/ecVJXWN5g+nu47CCiVhUtDuXefaKqSAdSQ2j++48ePb+KZvr6+zVVdLiMjw9PT09TUFABgaGjYs2dP9UfvgwcP/uuvv5qlo/Zl/PjxI0aMuH///qNHj86ePbtr167o6GgPD49azdDn3A295HK5hoaGOBzu/fv36B5Vpq8Fi8VOnTr14sWLbDa7R48eTCazqKhIdbS4uBgAwGKxKisrnz17du7cOTS7AwAWLlwYEhJy7949f3//6urqgQMHisXiJ0+ejBkzxta29qTbwMDAyZMnp6amRkZGDh48GP1HV0ej0dTzurqGQqq3cQdXc/2BlJ0HEETOqZJk5AAAKP17MX76grzepiAASeLGS5RiAIAh0diO8vlPuk2Xyn9/vvCYWCnEAMxI00n99D10sBQsphnWbetn4Hk0b/dk8NO3X6rl4I0MTH/7RX0PwcyEOuA/tzCJdpaqNsZLZta+BBZr4Deq4vhluu8gDBGuhdOGNPb5VKFQ4HAfax3HxcX17t0b2zKLFRoZGT19+lT1csmSJTY2NqqXJSUlX3RnWzuUl5eHhobOnTt3zJgxY8aMCQsLs7S0vH79Oprg1acDvHnzRv3EBw8ehIaGotvJycn5+fno/fnOnTt/ttP09HQAALqCn5eXFzotDRUdHc1isRwdHeVyORaLVQ22BwCUlZUBANDxDcuWLeNyuQkJCQ39k40ePZpOpx85cuTevXsHDx5s4ruBaiikL7qIVlKKJUChEL1Lqzp7Hd2jqKwmdbJF0zmWQgYYLLmzbfu6g1oiKfy38iEACACgWlaZKUi1ptgDAFJ47zwY3jS83nDjsd+YhhO5rz/wEt9UP/+O4TWJ9WPzxK3GWseOJ+dWySoMCFp+n4nSt2fV+Zu86Od0n4GajgX6pJ4EL5fLt27deurUqUuXLrm4uKA70enpK1euXLVqlSrrNxdfX9+1a9cGBwf7+/v3798fLaICAEAQ5PXr11u3bm3eAX3tgp6e3rFjx3Jzc8PCwkxNTaOjo2tqatDRZObm5qdPn37+/Hn//v1v3Lhx5coV9RMTExNXrVq1dOnSoqKiGTNm2NnZTZgwoaFerl//fz5QKN69e7djxw5/f3/0kfmcOXPc3d337NkTHBwcHx+/d+/exYsX4/F4PB4/adKk33//3d7e3sPDIycnJzg42MLCYtCgQTKZ7Pz5897e3mhII0aMiIyMxGKxXl5ednZ2aEdkMnnSpEl79+7F4/FNv12EaiikL7qI1lDU8KS5H+9nlG8/gj4r1Rs75OPKp1gsTp/W7pYWzRNlXyk+owAKAECJuLAn3dWIaAIAoOB0x5hOMSGxAACp/PdZwvTX1f/mibLmWC/FgK9ZzSiZ9/Zu+dUcYeYIk3GLbH+zoTg0718EhQEYJ92e77hxAw21vbQiFmvgP7rq7HWY4NuWulPjhw4disPhJk+eXFJSotp58eJF9HFpUFBQS8zHP3nyJJpXqqurVTvRTO/i4lJUVPTtXejq6h49evTbr9NqIiMjVQ+YCQTC/PnzFQoFgiBsNtvBwQHd6ezsfOnSJTKZjJ5iYWGxb98+1ZC67t27q2rM1YIWulFnbW29dOlSPp+vanPmzBkqlUogELBYbFBQkFwuR/dXV1dPmzZNtUyci4tLQkICgiCZmZn1/oxduHBBveuHDx8CAMaNG1crpLqFbupqKCSVWbNmdYRCN6KUzOINewsWbCrZuLdk417OwXOajugTnoxbJikpEuWHpC4ITgpQ/Qlnry+TlKB/sgUZG9KWhrPXqzcITgqY++6HW6WXP3ATP3AT0/nJSqR28Rz1XkIzVi96P/0dN051WdUfvpyn3pgjKVMdOldwNDgp4Od3U55W3C8S5bf0u5HKe78yeY5Yof1VZZRyeW7AUnkN7/NNOxgNFrrBIP+dDHblypVJkybdunVr5MiRdX9THzhwYMGCBUlJSS0xMUkmk2VmZnbq1El1h+DevXskEsnT07NZ7hnQaLTdu3erD9Ju+yQSSVZWlkQisbOzUx+pLpfL09LSaDRaQ7MYcnJyMBhMrRloX0Eul6emplpbW6ND1tXxeLzMzEwmk9nKT8EbCalDQBDO4fPid2mkTjb6U0cTWMaaDugjBCDveQk8OTei8BgFRwUAuOgPUJ8Xfir/QJ4oS/VSn8Cg4mhBVgvVL4IFWB1c7cH8DVEiilfVz66VnEdA7RmtQoUgwHw2DoMHAGQKUl9UPVZdVhdPD7ZZTcFRSdhWmsJ3Mn9/ljB9Y6fdWIyWr+5asu4P+lhvikv9c3Y6LGdn5zNnztRaU6N11E7wCxcujIuLe/bsWb2tEQQxMjIKDw+fMWNGq4TXnNpjgm/X4HrwzQhRKBGxuOrsDdHbFEQkMfzFX6dnl0aeqT+rfFgs+ViShYbXG2Y85utuZddL/em4SrWsKkOQbENx6EXv624wqLn6+jrPKh++48Wh21iAHc8KMCEyGz+lRe1gr3Mz8PyeoeWDzCv/uorTo+mNbWr1zA5Cgwm+9vPL8vLyRr72YTAYFotVWFjYwlFB2gCuB98MlErxh0wEQQRPXwleJGApOsZLZxKtzLDUj1MYKmWcswV/ShGp+kkIgpRICr2NPt6Ee1716E3Nc/QL63DjsT1oX1bjIYkXf6/8uvqeYnFBL3pfQ6KJ+k4KTneU6Q9MktmX/hVbwneMwbJ/PuQAACAASURBVN8xBn++XWuZxJq2O2uTIcG4G62XpmNpQXiGvrwM1qVoQ2oneGdn5wsXLjTUWiqVZmRkqOqoQJC24st5IqXwLff19ZL//HdwpDr5mQeh22SsDg3fggsZS/OK+A+e8Z++JtlZ1lBl1HX+RFtLHgAvq27dy/6YcWWIbCBjmDPdtda5JiSW0f8TsCdjSL4oGwBQKeMcyAmj4KhBlguZJHNDYv239+WIrEpW+ao65p+yawAAOSIPNJ+jPg6cgCU6ULs04y0BrWdLcZxu+cvpgkO/OoRq8Yh6grmp8NVbTUcBfVI7wXt4eKxZs+bmzZujR4+u23rnzp1yufyL6sNDULsgVUoKxXkcaRm6HVF0nIrTxWMJy+w2GJM+3d09mrcnnL0O3eYreHOtlvWkuzR/NEol5+A5SWYu3lCftGDiS4ucqPIbVGUaYAMAAAlL/tVhqx7h460RKu4ztcRpeLoTzRnd7qv/XVzNi78KDokUwv4GA9G6bA7ULugqKWit9QecWxXSch0cZbVDqD6BgcfgW+1xtRZz0XN/z0sISVswyuQHI6KJOdnKjGyp6aCaGYFlIq+o1nQU0Cf1JPh58+b5+fmFhITMmzdPVXKkoqJi+/btO3fuXL9+PTpPGoK0QLWs8iHnjhIo80TZ73kJnajd9Aj6AIDpFr/01f+ubvvFtiGq7UTu62P5fwSYz3bT90RkckSqdp8ci/3SMuzoU3b+w1juP08BgiByhWHQpHfWnLvcCLpAf4X9JuvmWLmEhCUPMPAaYOBVLi39u/js8fy9NfLqLtRu6DwxtNa6lY7dKvstzVLpBVI33eKX7wwG3+fczBZmnBMcCe1yEB2NqDVwhnqKyhqAIACOvGkb6plDvGfPHjwev2HDhpCQEEtLSyaTWVxcnJ+fTyAQlixZEhISUvcUCKpr48aNdWvUtxE5IvbfxWeVQMmRltnqOFjq2DrRnPvqf9ff4HsC5jPVYOQlHFlZBQCgM6DPBv5Hcg+zcnGES7GyvCLw/0pQSpHYZFkQpoEcjzdmIBKJgisAABDMTdHV2wT/vhE8i8OSiAY/jid3tU/EJl/kXS2oyBljOnWQ4fBmT7fGRNO51svyRFkSpSRLmK5AFACARmqtQ83CgdrFgdoFAHAq/8D+nK2LbENull7KEbEBAPaUzuOZTVpvos3CEAg4OlVWXP5plWFIo+pJ8AQC4Y8//lixYsWlS5cyMzPz8/N79uzp6Og4efLkZllaBmo58+fPHzVqVFOWxL169eqlS5dUL6lUqpOT08yZM2tVoONwOHFxcXZ2dnULxrHZ7JSUFBaL5ezsXKvaDJvNTktL69u3r1QqRSvalpSULFmyZNq0abXKG3M4nAULFgQGBo4cOTIhIWH79u2qQ3g83tbWdtKkSbVGnzYeUlpaGoPBcHZ2VlXSVeHJuQIF/8/cnRxpqQyRjjP1s9Kxw2KwnahOTZy/JEnPFidn8h+/xJKI6DA3EwC+d2Bt6bJzaHeH8SvW4/Q/ztwr33WCd+9pvRdRCsVKvlBWXoHVIWOpFCCXAwwG/YXIXBtM6GxTISs/lL83S5j+k+V8Wx0HtLpLC7HSsQMAOFI/s0Qh1Oz8zWcdz9+75MMMA4JhgPlsAMBfhYcFCl6g+VxNh/ZNCBZMeXkFTPBthUZm32tEuyt08xUsLCz27NnTlJZooZvAwMDAwMCAgIARI0ZQKBQmk1lYWKhqg669i9auHzZsmEAgQPdLpVK0BhG60mC3bt1U5XSkUim6vjudTsdisWZmZlFRUeihTp06DR06tFYYR44cAQAkJycj/y904+vri0Y1YcIEFouFw+EiIiKaElJD/SIIki/KecS5+0uS38rkOWcKDvPlPKFc8EVvrDS/uCz8WP68daXbj1Seu6EQCNWPFonzF7yfVi2rbMqlFCJx5fkblWeuCV6+lWTnV565Jk5ho4dyhVl7sn5f8mHGwZztHaE0SgenRJR8OU+mlKEvhXLB/CR/noyr2ai+Ufn+M7yHLzQdRduiwUI3DSZ4Pp8fWZ8HDx68f/9eKBQ2dGKbBRO8OjTBq+9hs9lkMnn58uXoS7Tq+/79++VyeVxcnL6+/uLFi9FD27ZtI5FIly9flkgkcXFxPXr08PDwQA+FhYXh8fi7d+8iCHLx4sVRo0YZGBiUlZUhCLJp0yYcDldaWqre6bBhw3r16oVu161kJxAInJ2dzc3NPxuSer+VlZWqfmVK2e3SyAXvpx3M2Z5Q86rp76RSLFHwBeif8j9O5c1cXbLloODlW6VYUm/7i0WnTucfbPr1a5EqJTdKLi5ICjyRt0+iEH/1daB2bX3a4lwhW9NRfJOqi7crz1zVdBRtS1tM8NnZ2XVX+gIAGBkZYTAYBoOxdevW1gz027XHBP/06dM1a9bMnz//0KFDqg9V9+7de/LkiapNZmbmyZMn0W00wb9582b9+vWrV6++f/9+Q1eum+ARBOnevfv06dPR7SlTpri4uKgOrV+/3sjISCKRIAgycuRILy8v1aE//vgDj8fLZDIEQdzd3SdPnozuNzAwSExMBABcuXIFQRA2m42mZ9WJFRUVeDw+LCwMfVlvqdpNmzYBACoqKhoPSb1fBEGys7MBADMP+W1KX745fWUTU7usvFL4NhX9kxe0OvfHFeifvNlreA9fNJTaUXw5b+H7aTvY68LZ6zMFqU3pTuVC4YkNaUu3Zvz6jhv3RSdCWmZ31u+JNa81HcU3EcQmlG4/ouko2hYNJvgGR+7Y2Nj8/PPP3bt3v3btWmFhYXl5+aNHjwYNGjR37lyxWLx///5NmzapliqBWkJ4ePigQYPu37+fnZ29bNmyIUOGKJVKAMC+fftOnjypahYbGztv3jzVy9u3b48YMSIhIeHevXtDhw799ddfm9hdVlYWm8329vZGX7548WLIkE8Vqby9vTkcTkZGBgCgc+fOGRkZQqEQPfT27Vt7e3v0Mbynp+e0adNUZ6FtZDIZAMDOzm7AgAERERGqo9evX1coFOit9YZkZGSQSCR0sF4jIan65cqrn1REhSQuAADoYRgTmYGL7dZ+duCYoqqm5tr98h1Hy3ce516L4l6LIvfobHUqzOr0dqvT2y2PbNH16t/4UmxUnO6vDtt8jSf0pLvsYK9d8D5wwfvAxR9+Sqh5yZGW1q2lKlVKCsS5v6UGB78P+MB7+wPrx0W2IV9aggbSMgyCYZWMo+kovgmOoS8vr9R0FNBHDa7ElZWV9fvvvxcUFKgqjQ8aNKhfv37W1tbjx4/38/OLi4u7c+fO2LFjWyvU1qPg8oWv3tb5nfytMFisTh8nnEH9i53XFR4ePnv27MOHDwMAzp8/P3fu3LS0tK5dPzMeKiYmJi4uDi1GtHLlyu3btwcEBKiWn6kFTYoIglRWVj59+nThwoWq9FxaWspkfpr/jW6XlpZ269ZtxYoVjx49srOz8/HxSUhIyM/Pv3jxItosLCxM/fqhoaF0On3YsI9LaQUGBs6fPz8vLw8drRkZGenu7l6rcuKbN2+qq6sBAEKhMDo6+uzZs9OnT0c/PTQSUlhYWL4o5wHn9tWSczSlXvlJCY1OWzv5dwNak+roiVPY/EexlL499cYPo/T/ylpjTJIZk2TmRHP2ZAxBB6Wn8pMuFp0UKYW96P2603qrN75ZekmsFPU3GDjceCwJS8ZjOuiaeJA6A4Jhlax9Z0eilZksvxjOlGsjGvy18vbtWwaDUWsdEQqFYm1tHRsb6+LiYmlpGR0d3fIRaoCyhidl57XElYm2Fk1P8BgMJjU1NT8/39LS0t/f39+/SVNoJk6cqCo1uH79+v379//zzz8NJXixWIxukMlkMzOzU6dOeXt7Dx06VCgUSiQSXd1PFVTQlV0qKioAAHg8nsFglJSUcDgcBEEoFErd6XCvX7/m8XjR0dFXrlxRVaudPHnyokWLLly4sHLlypqamgcPHuzcubPWieqLBdDp9FmzZqFtGglJhkjvlV2PKr/Rldbz+4qRO1f88eHDh8jIyC+qkku0NjcIbJ5Pq2TsxwH8LnruLnru1bLKS8Wn39Q8V2/Tk+7SEguQQ+2aPoGRIUjRdBTfBEMiYmlUeWkFnmmk6VighhN89+7dORzOvXv3hg8frtqZlJSUlJTk6OiIIMijR48sLbWtEhOKYMkynOun6SjAwYMHZ86caWtr26dPH29v7xkzZnTq1OmzZ6l/xadSqfb29tnZ2QqFAh15DgBwcXGJjY1Fty9fvqxqrFQq/f39p06dmp+fT6FQdHR0eDye6iiXywUAoMvXTpgwAY/Hs9lsdCrali1bPD09i4qK0KN8Pn/VqlWHDx/u1q1bZGSkesyGhoY+Pj4RERErV668efOmQqFA1yBWFxMT06NHD3RbVWcJANBQSB9AApudAAAIMJr71+8Rhw+vHj16dEREhL39l5SFQUDL1V3VJzDmWC1pqatDWoRBMKqStfta7kQrM1lxGUzwbUGDCd7R0fGXX34ZM2bM1KlT+/bti8fjk5KSzpw5M2jQoCFDhkyZMuXWrVsvX75szVg7mvHjx48YMeL+/fuPHj06e/bsrl27oqOjPTw8ajUTCASNvORyuYaGhjgc7v379+geVaavBYvFTp069eLFi2w2u0ePHkwms6ioSHW0uLgYAMBisSorK589e3bu3DnVRPOFCxeGhITcu3fP39+/urp64MCBYrH4yZMndUMFAAQGBk6ePDk1NTUyMnLw4MF1B3LSaDT1vK4ODYkv56bwk84VHsl7XQwAKKPmzzSeZyG3HT54RCP9QlDbp09gaEGCJ1iwpNn5Or3hkiWa19iTv7179/br1+/AgQPXrl2TSCQODg6//fbbwoULsViso6NjVFSUi0sLVOGGAAAAlJeXh4aGzp07d8yYMWPGjAkLC7O0tLx+/TqavaqqqlQt37x5o37igwcPQkND0e3k5OT8/Hz0/nznzp0/22l6ejoAAC1F7OXlhU5LQ0VHR7NYLEdHR7lcjsViy8vLVYfKysoAAFQqFQCwbNkyLpebkJBQq2COyujRo+l0+pEjR+7du3fw4MEmvhuo/t+7Xb93VTS9SBdPn2m5IOJCJJOVtGvoUTKBHBQU1Hi/ENT2GRAMq9v5M3gAAIFlLMnM1XQUEACNJ3gcDjd9+vTp06cDABAEUV/Ye8uWLS0eWsemp6d37Nix3NzcsLAwU1PT6Ojompqabt26AQDMzc1Pnz79/Pnz/v3737hx48qVK+onJiYmrlq1aunSpUVFRTNmzLCzs5swYUJDvajmQSgUinfv3u3YscPf3x99dD1nzhx3d/c9e/YEBwfHx8fv3bt38eLFeDwej8dPmjTp999/t7e39/DwyMnJCQ4OtrCwGDRokEwmO3/+vLe3NxpSUlJS9+7dMRiMl5eXnZ0d2hGZTJ40adLevXvxePz48eOb+G4gAIkqv4EM52X+lTXqpu/mFbvi4+MP7Tu8ePFiMoFcq18V9X4hqO2j4KgypUyGSD9bL7ktI9qY85/Am7ttQ+Oz6FJTU1evXj116tQbN25kZGQ8e/as5WfutZR2Nw8+MjISfaoNACAQCPPnz1coFAiCsNlsBwcHdKezs/OlS5fIZDJ6ioWFxb59+1RD6rp3766qMVcLOg9enbW19dKlS/l8vqrNmTNnqFQqgUDAYrFBQUFyuRzdX11dPW3aNNUHPhcXl4SEBARBMjMz6/0Zu3DhgnrXDx8+BACMGzeuVkj1zoOvklb8mbsrnL1+XdqiV1X/1htSE/ttBP/fN2W7TjSxMQS1nOXJsziSMk1H8U3k1dzcwGWIUqnpQNoKDc6DxyBIg7PBbt26FRAQoK+vL5FIfv31Vycnp2HDhq1duxatPdLu0Gi03bt3qw/SbvskEklWVpZEIrGzs1MfqS6Xy9PS0mg0WkOrA+Tk5GAwmFoz0L6CXC5PTU21trZGh6yr4/F4mZmZTCaz1lQLFQaDwWazv2goOwoBCEdapkQUJ/P3F0sKetPdutF6ddJ10sMbNB7SVxM8ixO+eme8ZEZzXRCCvs7vGSsCzefYUmqvs9C+FPyy3nTNPIIF8/NNOwBnZ+czZ87UWlOjdTR4i57D4UyePDk4OHjbtm3oXfqhQ4ceO3Zszpw5fn5+n52NDTULEolU71uNx+PR2/UNsbGxaZYA8Hh8Q1PsaDRa79696z301djCNIlC/KzqYTLvHRFL7KLbY5bVYiPifxauaCQkCGrv6Hg9nrxG01F8KwLLRFZcDhO8xjWY4J8/f47FYkNDQ7HYT9XugoKCtmzZEhMTAxM81LwSal6mC5Jjq56a61hRsNTNXfZRcbqfPw2CtAsdr18tr/p8u7aNaG8pycyh9O2h6UA6ugYTPIlEwuFwOFztZTTRwdIQ9FlNXA8+kfvqAed2nij7e8aQpfbrLck2LR9aHbDwFtQ2MAhGVdJ2P1OO5GjD+6f+5ZKh1tRggnd1dZVKpbt37166dKlq582bNz98+NC/f/9WiQ1q3xYsWNDI0UJx3uHccKlSwlfwppnPtTF3ZJLMWi02CGqb9AmMbGGGpqP4ViQHa05GLvzcrHENJnhDQ8P9+/fPnj378uXLHA4nNzf3zp079+/fX7x4sUYGC0BaQ4koLhf/9bji3mjTH/rqe5CxOjT857/oQ1BHYEAwjJfFajqKb4Uz0MNSyLLCUvgYXrMaXE0OABAUFBQfH+/k5GRiYiIQCPT19W/cuLFr165WCw5q1+7cuVN3joYckf9VcPgDL3Fz532+JhONiaYwu0OQCoNoVCEr/3y7No/kaCPJyNF0FB3dZ9aw6tWr1/Hjx1snFOjbnT171tnZWVXLvRHx8fGvX79WvaRSqU5OTn361LNcqUgkUlWlrYXP51OpVEx9d+EEAkFgYKBqmhyHw7ly5cr3339fYJxZKM5bYrfOgGAIABCLxadPn+7bt2+fPn3y8vLu3r2rugIej7e1tXV3d6/beyMh8Xi8r5k+15K16CGo6YyJphxpGQIQTDv/iSR1spVk5Oh6wee5mlQ7wX/48OHx48eNnzN+/HgzM/i4tC369ddfly9f3pQEf/fu3ZCQELQqLYIglZWVIpFo+PDh169fJ5FIaJsnT54EBwd/+PCByWQGBwevWbNGdfqff/65efPmgoICXV1df3//8PBwVVo9fPjwli1bCgoKMBjMtGnTDh48aGVlhdfF/Rbym62HRb/fndY4bEOzOwDgn3/++fnnn588eQIASEpK+vnnn01MTIhEIgBAKBRWVlZaWVldu3ZNNR+voZBkMtmGDRsOHTpUVVWlq6sbEBAQHh6uvvQcBLULJCxZB0upllWq/o+0U0RHa/6TV5qOosOrVfjm9OnTzP8zNjZG2xCJRAqFgm67urqiZcvanXZXye4rWFhY7Nmzpykt0Up26nsiIiKwWGxYWBj6Mjk5mUwm+/n5/fvvvzt37sRisfv27UMPXbp0CQAwf/78R48e7dy5k8FgTJs2DT2EFotdtWpVfHy8rq6uvb19566dT7D3//xuSg+/TiQKsZRbot5pQECAubk5WqGvbiW7+Ph4Y2NjFxeXz4a0bds2Mpl8+PDht2/fnjp1SldXd/bs2U1/3/hPX5ftOdn09hDUcrZkrErnJ2s6im+llEhzpi6SV3M1HYjmabCSXWOlamfNmuXm5vbq1Sv0929qaurIkSNHjx4tk8laK7zm1B4TfE1NTVRU1OXLl1NSUlQ7i4qKSktLVS95PB6bzUa30QQvEAgePXr0zz//VFRUNHTlugkeQZCuXbv6+/uj24sXL7a2tlb9W8+ZM6dTp07o9sSJE93c3FRnhYaGUigUtGrskCFDBg4ciO43MDA4e+cvAMC8v36qkla8ePECAHDp0iXViWKxmE6nL126FH1Zb6naNWvWYDAYtIBuIyE5OTnNnTtXddbSpUuNjY0b+rvXxX/6qmzPqaa3h6CWczBn+8uqGE1H0QxKNu4VvGiX3wablwYTfIOD7FJTU0+cOHHjxo2+ffuitW46d+4cGRn577//fvYePtQsHjx4YGNj4+vrGxQU1LVr1yVLPq4pPmfOnFWrVqmaXb9+Xb2qXVpaWpcuXcaNG+fr62tjY/P33383sTuhUFhaWurq6oq+vH379siRI/H4jw9xxo4dm56ejlZ9p9PpIpFIdaJIJKLRaGjJBLlcPnbsWHT/ht83PNe5BwDoj3jpExj9+/e3t7ePiIhQnXj//n0ul+vn59dIVBKJRPWMv5GQRo0apX4dKpXa0EN6CGrjDAiGWrBoLACA1MVekpmj6Sg6tAYH2SUnJ9NoNBOT/1QJJZPJLBYrJSVlyJAhLR+bxigQRYE4p8Ea/V8LC7BmZAs8htDE9sHBwa6urpGRkVQqdd26daGhoehX2MbPOnTo0JkzZwIDA6uqqvz8/KZPn+7p6al62lILOoISQZDKyspLly716dNn5syZ6KHi4mJbW1tVS7T2bXFxsYODw7x587y9vceMGTNx4sSEhIRjx45t2LABbfbo0SPVKd2m2N/5/SoOhxswYAC6JzAwcNu2bTU1NeiK75GRkQ4ODqqPFLWIRKLo6OgjR454eHig5ZUaCSksLAwAwOfzX758+eHDh4MHD65du7bxNwqC2ibtSfD2VjXXH3y+HdRiGkzwXbp0qampuXr1qvqanrGxsampqVpfpzZLmB5ReKwlrjyJ9aMTzbmJjYuKijw9PdFicL/99tuECRNUi8s1YtiwYYGBgQAAAwODY8eO2draXr58+Zdffqm38erVq9ENhUJRVVXl6+vL5XL19PREIhGfz1dfWx0dDI8u/e7q6urv7//nn38+fvyYz+f36NEjKCio1pUruJzli1cknkvZtGkTuvYdACAgIGDjxo1Xr1796aefZDLZjRs3goODa53Yq1cv9ZdOTk7Hjh0DADQeEio5OdnHx0cmk/Xp02fUqFGffa8gqA1iEIzYgjRNR9EMiI42EnaeUijCUuDtNM1oMME7OTlNmTJl6tSp06ZNGzBgAB6Pj4uLO378+MCBA728vFozxNbnSO26rtNOTUcBFixYEBoa+vTp07Fjx3p7ew8ePJhA+Py3f/U6gxYWFjY2NhkZGUqlcvjw4ejOTp06HThwAN0uL/804zY/P3/s2LHDhw9PSkoik8l4PF4sFquOovfk0bGWs2bNevToUWJiorOzc0VFxaxZs1xcXNARcGjjy5cvz10wRyaXnT9/Xv3OuaOjo5ubW0RExE8//RQdHY3eY6gV/+7du1Vf0y0tLXv27Inek288JFS/fv2kUml2dvbcuXM9PT3z8/Pr1lquF6y41daI5IhU8ekmGleKLIiqqpYo67ak4DE7vfXNdJv0D60iV4KFD6oKeYpa+00ouBO+DF2iJn8ajIgm5dJSDQbQXHB0XaIlS5KRq+PcRdOxdFCNzYM/depU7969jxw5curUKQRBLC0tly5dunz58ib+0oS+0ZYtW0aNGnX58uX79+/v2LHD0dHxwYMHddeHlclk6i9r/evgcDg8Ho/BYCZNmoTuaeh2vaWl5cqVK/38/NLT07t27Wpqaqqe/isqKgAAZmZmIpEoIiJi7969zs7OAABDQ8ODBw+amZk9evTIx8cHQZCgoKCIiPO9ZnXJu186YsSIWr0EBgYuXry4vLz8ypUrzs7Ode8GeXl5oVeuBYPBNBJSVlaWvb09+gnD1tY2PDzc2dn5zZs3bm5u9f5lodaXVC6jEDAl/No5FQCAw2BcWUQ8FiSVy7gSZbVEueZJDe6/n7kmd9EJ6FbPQhh3s0QBNyq/Ih4va9K2gfq1dh5O5I+OLL872ZiM11iONyYyy6Ulmuq9eZG62EvZMMFrTO0EL5PJVF8TyWTyqlWrVq1ahaaQul8fpVIpOmUZanY8Hu/hw4ceHh5o6cDk5OR+/fodPnw4NDQUACCVSlUt09PT1U+Mi4tTbXM4nOzsbEdHRwwGM3fu3M92in4/Rme0Ozs7P3v2THXo+fPnFArF3t5eLBaLRCLVXHkAAJpW0XS7devWyMjItddW2PawmX9uRd0upkyZsmTJkoiIiGvXri1fvryJ7waqoZCqq6u7d+9+69atkSNHoocQBAF1PvpALU2iQC6mCEWyeoavlAiUZ94LCDhMX1Y9vzFKBQpbfbw1HXctXdTZkAAACB2oP9Ke3JRO5/TSndOr2QoebPleb35U1V/vBc14zS+li6cBAAQKvhYsqEhytOY/fKE3YbimA+mgaif4v//++/Lly+vWrVMvOF83tRcXF4eHh2MwmPDw8BaPsUNCEGT8+PG//fbb77//DgAwMjIik8kMBgMAoKend+/ePaFQSKFQ8vLyapUavHXr1p07d3x9fWUy2cKFC3V0dFTf3euqqfm48rRCoXj37t2mTZtcXV3R6jdBQUFTpkyJjY3t378/l8s9dOiQn58fWjqmb9++u3fv9vHxMTIyksvl69atI5PJ33//PYIgf/zxx5hxo5OVb0fxJymVyuzs7MrKSlNTU1XNGWNj4+HDh2/YsKGqqmrKlClf9J40FJKurm7Xrl137tw5cOBAXV1dsVi8ZcsWY2PjWo/zO4jnhZKIZGFzXS2wG9XN7GNKTqmQHYoXIKDB4aelAiUCQL0pXIeAOe7L4EqVox3qeRxbKVKeShLIEXDUh9HTpKmjUFvIsn60KdcrpnSl6JEaq+TdooyJzHJJCZXioKkAmgu5eyfO/rOITIZpwuNFqNnVTvBTpkyhUChjx45lMBgTJkwYMGBAt27dGAwGDoerrq7OzMyMjY29ffv2q1evQkJCFi1apJGgOwI6nb5ixYrNmzefOHHC1NQ0KSnJyclp1qxZAICZM2devHjRzMzM1dU1NTV10aJF6IcA1Pz586dMmWJhYVFeXi4Sic6cOYN+LKiX+pg1AICLi8v58+fR7XHjxs2YMWPw4MFubm4pKSlMJnPLli3oob/++mv06NHW1tadO3cuLCwUCARHjx61srIqIutKswAAIABJREFUKioqKys7d+Y8OAPOgZvoBQEAFy5cUM/lgYGBt2/fdnd3R4fBN10jIR09enTMmDGWlpZ2dnY5OTkYDObcuXNfUMmuHT6EVyCAL/34TPp5oXTHSx5LF8sgY5/kSZa70Yx0muE5WqlAMftuJUPnY56rFit/6kHtxGjsN/V3FsSvyIsMHezSfl9eYLhl2Onjh9mSD8bzf3XX2CoJxkTTcmmpTftP8Dg9GoFlLP6QqdNLy4dmt00YpM5yIAAAhUJx9erVkydPPn36lM/nAwCwWKxSqcTj8f369ZsyZcqMGTO+puK3RtFotN27d6M5sr148+bN69evJRJJly5dhg4dqnq+npGRERUVRaPRvLy89PT03r596+npCQCIjY11dHTk8/mPHj3CYDBeXl51n9mj8vLysrOz1fdYW1tbW1vXKiwfGxv75s0bOzu7gQMHonPVUFKpNCoqKiMjg8lkenl5MZlMAIBAIHjz5s3FohPddHt1p/f5+++/x40bh8VinZyc1B/8SySS2NhYCwsLe3t79b4qKyuTkpJcXV3VO6qroZAqKyujoqKKioqsra0HDx6MjrFvIv6TV+J3qUYLfmz6Ka2pkKdgUnGFfEUBT676/3ognp/MkWExGAAAHgu2DtK7wxaXCBR7vA2MKc321bNMqJTIP3aJxwLWF45la6dKBYrxf1eMtCfPcqaaUnEAgJwauUiOdDVspa+hl4tPU3DUkSYN3ntrR6rO38BgsfpTO+6sFmdn5zNnzmhkFdb6E7yKTCZLTU0tKSmRyWSmpqadO3duv/W922OCb3f4ct6q1Ll/dPsLj/nMOkZtisYTPAJAZKqwUlTPKHGRHDkQz/eyIkfnirsYEgz//32apYvbOlAP287uO7QbRXzFb09q2NXyACcKAsDRtwIAwEnfVnqC8KzyYTL/7WyrJa3QV0sTvnrHvRnN/F0b/i5fR4MJ/jO/hQkEQo8ePZqyeAkEAQBS+O8cqU7tK7u3ghKBIvwlT6Jo8MM0X4oU8RXeNvUPK1vtTq8SKfuy6FOdKDSNzuDqOMx0cSdHMs4nCwt4CgDA5u/18mrkV9NFrZPgLXSs75XfaIWOWgG5m0P57hNKsQRLJn2+NdSs4C9iqDkl89920/04ye3OnTs+Pj71Libb9jTberESBSKWI1IFWPGoukr88Rt5hUg50JI02LqxYeG9TQkd5AZ4O+Lv9KnKwgeObNnD6tbp14xsWSYtliNyLfisjKVSiFZm4vfpFFf4RbG1tfufHqhNSea9HWL08WGb+nrw7RdfiigQ5LMDx7gSZVK5TKIAqx5XK5QAAOBtQ1r+/4FjWAzoakRoF590oIY4GODzahQKBOBa/h+SgCEaEo2LJQWWZJsW76zl6bh0F3/IgAm+9cEEDzWbMmmJDJGZkS01Hcg3SSqXPS+QqF4+zpNIFMhoB53JXSnU+nL0mxJpXLH0TpYYjwFUInaRKy2wG6VuM6i9I+EwDB1sCV9hTmuNGy2WZJtCUa52JHhyd8eKQ+fB9AmaDqTDgQkeajbJvEQnXWdMM93rbiEfOLI/E2pP5paXGynwJNL9KgBAbJF0jIMO6f+FzNzNSTgMeJgruZEpsqjvN/uLQumkzjoj7Mhzeum2wnc7SIOs6Lg8bisleFOSWZnW1LPrbCevrJFzqvBG7ft+XrvzmQSflpZ26tSpnJwcf3//rl27lpWVqVYGg9ogNpvNYDCacle8oqKCw+GoXlKpVHNz8298Xv6B97a3Xv2lYUUiUV5eHovFQtfOUUEQJD09ncFgGBsbCwSCgoIC1SE8Hm9pafntpRJPvBNcz/i0uG0RXzG9O9VO/z8/+WKRUFZVRrPrAv5b2kVlRk/kSb6k3hknM3tSe5vCeo4dgiUdn8eVu5u3xj+3MdE0lf++FTpqBRgcTqdHZ+Hrd3SfgZqOpWNpLMHfunUrICBAX19fIpH079+fTCYPGzZs7dq1mzZtarX4oC8yaNCg5cuXN6UA0eHDh0NCQtT30On0X3/9VbW+HACguLg4NDQUnXQ+a9Ys9UWG3r17t2PHjpSUFBaL5e/v7+fnp0SUqfykQPM5SUlJ27dvT0tLYzKZp06dWrBgAR6Pl0qlzs7O8+fP37nzP6v4PH/+3MPD49KlSz/88MPjx49rLQGHw+GGjRo/f+MefUMjdE9FWclf+8Kexr42t7adOXNWnwEDAQB3ssT/sMWqlUh4zyJ4LyPNll5BXxrpYPcONVDdXdchYOz1a//Y8/OFYqTUqOHaqBQCxseuSZVTIS1mRcPlc+uppd8SjInMGKn2rLVKcXMWxX8AMMG3rgYTPIfDmTx5cnBw8LZt26ZPnw4AGDp06LFjx+bMmePn56f1K8Z2EJmZmQAABEEqKipOnTr166+/Wltboyu8cTgcDw8PHR0dPz+/V69ejRgx4tatW0OHDgUAxMfHu7u7d+3addy4cfHx8dOmTcvJyZm6aJIBwTA3Jd/V1dXNzc3Pzy8/P/+33357+vTp1atX9fT0Ro8effHixR07dmCxnwasRUZG6urqquf1GzduODk5KZTgTlrVq6fRF3at/VAuGfjrKQCAhFtxZ9kwPJHcZfDEopS4xQGjB6+PYPUaRMZhBlqRtg3SI+IwKSkpLktDjAwN2T+zWvnNhLSeJR33IEfy+XbNwYxsWSTOb52+WgHZyaHi2CVEKsMQYc3a1tNggn/+/DkWiw0NDVX/dRwUFLRly5aYmJiWSPDJyclnzpxJTk4uLS3l8/lMJtPCwmL8+PEjR45EFwztmMRiMZ/PNzIy+qKzJBKJQqFQX0q1Xqpacg4ODm5ubnfv3r179y6a4I8fP15ZWZmWlmZiYoIgiI+Pz+bNm9EEv3fvXisrqzdv3qD/LosWLdq1a1ePIEcnmvOm3zbZ2to+evQIPeTu7j558uSXL1+6ubkFBgZGRkbGxMQMHPjxUzyCIFeuXBk3bpyOjg4AQIkAAMCNckZsoVG5QJknpLuM+nlUYeY/l0+fGEHH4/FhYUejxNVpbz+FJLr/x18hn0buSCQSPz8/1aq1X6AdlqqFWp8lHZ/PE7ROXzQ8HY8hVMkqDAiGrdNji8KbGhFYxqLEFEo/DdR76bAanPxDIpFwOFzdlWEbLyP61dasWdOtW7fjx48rFIouXboMGDDAwMDg/fv348eP7927N7pSWUeTk5Pj7e1NoVCMjY1ZLNalS5fQ/T/99NPSpUtVza5everg8KlmtUAgmDhxIp1Op9PpHh4e6Hf0plPVh7948aKPj4+JiQkAAIPB/Pjjj0+fPi0uLgYA8Hg8c3Nz1acuGxsbkUj0vjrBSdf57du3o0aNQg/duXNn0KBBAICUlBQAgI+PD4PBiIiIUPX16tWr/Px8tvXIsVf+x959xjV1tQEAP9mbkDDDVmQjDkBAUVRQFLe4RXFrrdZVX/euVq2j7lq17q1VEXHXjYqboiii7B0gJGSP+35Im0YgECCDwPl/6I/ce3Pu0yvkydnsQRfZqx9XAADaMLBtLXE9XQjH+lus70bv6GYvlUp5PF7tISktWrQIj8dPnTq1Xv/LEKQlZzNMtqGa6AEAzuTWXwVpdV9nIshB7SvvPTN2FC2LxgQfEBAgkUi2b9+ufvDq1avv378PDg7WbRDK/c4PHTpUWFgYHx9/5MiR33///fz58y9fvszKyiKRSD/88INu72gSYmNjc3Nz4+Pjk5KSAgMDx48fX1ZWBgAoLS0tLy9XXSYQCPLy8lQv161bx2Qynz179ueff+bm5kZERKjvLVvFly9fvnz5kp6enpSUNHPmTJlMNn78P8u1ZmVlqa9g6OvrCwB4+ykzpUTaue+wR48e/W/tL7fefNl57OKW7Tt6Rg3+u1QiFbofirs/6ocVXziyDI5swqKf9568DAA4XGjr+lvB8ieCAUOHX7hwQSqVfi6TbX7Oi1xxFENhzBzRd303+vpu9Ml+FABAn9bEUd7kUV5kazK6qKjo5MmTrq6uymGDNYaUnZ2tfHn9+vU//vjj1KlTcAtjSE+YJLRUjvAktS3vrUNeVL8PvHeGuZcB0CI6i1LSELnhviFBGpu+LSwsdu/ePXXq1PPnz7PZ7KysrISEhNu3b8+dO1fna+o+fPiwc+fOkyZNqn7K0dFx3bp1NZ7Sn+f5kjFxum8zwKDA/j7MHs7artf46tWrH374ISoqCgCwe/fu8+fPi8V19/+1adPmwIEDAIAOHTqwWKxOnTqdP39+7Nixmi5Wf7lgwQLl5jQSiaSsrEx9NP67SgoAYPalzz6lboDRq1XUtF9W/e+XVf8DAJi5+EiGrP/0lb02XwwAAQBZLrdUAQDiGb5u8VzbwD6dg0OWdTabfbv8mXW/0tL903df/ZvZxY2BpafdGBUzIsaPrrxFFh0LAJgyZYpyvwOBQJCSkoIgyJ9//lljSMpd8oqKipT/nTBhws6dO6v8H0GQbjmZYbO5Mh9LQ3Qku5I9kjiPDXAjw8Aw6FgbC/7jl9SwmufaQDpXW9/25MmT/f39d+3a9fHjRz6fz2Kx4uLiqoxz1gkmk1lSUoIgSI3TtIqLiw28GlqQHb4pDNEKCwv79ddf2Wz24MGDQ0NDFyxYoM27lF8IlAIDA+3t7T98+IAgyIYNG5QHWSyW6gtTSso/83Dkcvm7d+8WLFiQkZFx8eJFNBqNQqHyePJlDysAAAIpkvieCwAY5kHcGG25d+/e+w9P/frrr6GhoVlZWcuWLROfGh+7M3J2q6XK0q4mpW1eNo99J2HChAl79+5VdrEf7sf8s0345MPOL2+cP3dqAD8z+XRWhrK/X52Hh4dq67mRI0cOGjRIOVBAGZL6lQqFQvlfBEEmTJgQFhY2YcIEbR8uBDWIciq8YRK8A8k5X5SDAKSJry2hPWr3YMGzdzDBG4zGBP/06dO9e/fu27fv0KFD+g4iKipq+fLlw4YNW7hwYadOnVTD+goLCy9fvrxo0SL1LueW48KFCzt27Dh37tzBgwfxePzo0aP37NlTfdycMs+pVNninclkcrlcBEFUuVwgEKjO+vj4qH728/Pj8Xjff/99VlbWnQpLHI35x7PcBWFoOyoGANCbiEQBEB3YSqFQrF69etGiRcrJeP7+/q6uru3bt4+ePQi0AgCAI0eOzJo1KyQkxMzMbNu2bcrsrjTUg/xm8rgdO3Y4k2XrLl60s7NT7nKrbuHChe3atav+NLBYrKWlpfpoDGU/hb29/V9//XXjxo0FCxYot4d/9OgRl8tdv359p06dlKMCIUhXnMww2RUyw9yLiCbRsPQicYEtwc4wd9Q3cnD78tNX5WUcDNO87quhRtOY4BkMxokTJ2bMmNGlSxd9B+Hh4XHlypXp06eHhIRgMBgGg4HH4zkcjkAgIJPJM2bMWLlypb5jaGrkcrlEIlm4cOHixYvLy8vPnDkza9Ysb2/vhQsXAgDUN/lV74AH/858U5JIJBkZGZMmTUKj0eqj2zShW1gDAEZcyAeWRHe3Nk7Il/n/rqZ+/Ph7NBrt4uJSXFxcUlLi5uamepfyZ/FXOQDg0qVLU6dO3blz53fffbdr164qy9oAAMaOHfvTTz9du3btwoULI0eOVJ+jUSdXV9fk5GTVy+TkZGVIaWlpwcHBT548UR7PyckRiUTx8fEUCgUmeEi3nOjY92ypwW7nSHLJFWU2mwSPtWQQfd0FL1NovUONHUuLoDHBe3p6rlu3bt68eQcPHvT19a3XB3EDREREpKenP378+MOHD4WFhUKh0NbW1t7ePjIysnqS0EQgECQmJmo6K5fLkRqXImuSSkpKWCzWH3/8MXHiRAaDMX369A0bNigHkxMIhOfPnysvk0qlJ0+eVH/j2bNnV65c6ezsDADYsWOHUCjs27evNne8kVo6d/1Ogrn18C7ePwbT91SOW7p0aWFhoa2tLYIgx44di4yMVDae29vbX7hwYfjw4co3Hjp9EADQMygCALBixYrhw4d/9913AIDZs2dXv4unp2dAQMCqVas+f/5cvX2+djExMTWGZGVl9fTpU9VlK1asOHLkiPoRCNIVRxrm+heR4W5HdMkWZgTQm8/6oZSgdpWPXsAEbxgaE3x2dvbJkydzcnLatWuHxWLV5xZfv349NFT3/zwoFKpr167V22y1l5KSsmnTJk1nJRIJl8ttcOEGZmtrGxERMWfOnDt37tjY2Ny7d6+iomLMmDEAgN69e1+8eLF3797dunWLi4vz9PRUr7V36tSpU6dOQ4cOzc/Pj4uLW7JkiYeHh6a7dOjQQflDqUCal5WBw6D/PH8uKpgOABg/fvzhw4d79OgxatSopKSkFy9e3L59W3nxvn37oqOjg4KCunTpkpmZeeXKlW7jQzp06FBWVvb+/fu8vDxHx2/2m9mzZ8/AgQNVL2NiYubOnevq6hoYGFivZ1JLSI0F58FD2nEyw+RwDdREDwBwp3hfLqq77c2EkALblh44KysuxVo3h/n9TVxtTfTqq5aqU2+e1RWFQhEXF/f58+eQkJDQ0NCPHz/u3r37xYsXbm5umjplq+vUqVMtn/g0Go1Op+suZL27dOnSb7/99uLFi69fv0ZGRk6bNq1169YAgGnTpuHx+GvXrn39+nXp0qX+/v7t27dXvmX+/PlRUVF///13fHw8k8m8cOFCdHR0jYV369Zt9erVyp9fFkhKiiRrZ3tOHNrXzu6fxkAajfbXX3/t3bv35cuXPj4+mzdvVnXYDxgwIDk5+eDBg58/f7a1tV18eH5A7w4AALlcrioTAPD58+c2bdqgUCjVcjpKY8aM4XA4/v7+VUJyd3dfvXq1ra2tpgdSS0jqevbsqRxgD0E6Z0/DFgkUMgXA6rdN8x9uVK/szAwZIsWimskCcBgaldTRh5/4mj4Ydp/pH9IEyOXy8PBwAIByBvPevXudnZ09PDxiYmK8vb3xePzLly8bfxcqlXrgwIHGl9PM/PqCG3y0MJsra3AJezM3Pyt/WP04g8EoKytrRGiGw7ubWLLnhLGjgExDtxNFWRUN/3upr+UfZ2cJvhrsdgbAT3qXM3MVolAYOxAD8fPze/funVFurbEGLxaL3759W+Mpb29vGo2mwy8ZFy9efPjw4a1bt3r16vX06dPQ0FBfX98XL17g8Xi5XD5w4MBVq1bFx8fr8I6QUiFffixFkDDc0obS8B0wSyRFVngbHUYFQU2Zciq8k5khNo0FADiSXHKEGU6kVoa5nQGQ/X3LDp0XvvlA6lhDCxykQxoTfG5ubo0r1mGx2Lt373br1k2HQbx+/ToiIkI54DkkJMTX17dfv37K2jwGg4mNjdVmezSovspFivl3OaO9yI3J7gCAEnGhNV5ju7ppQEBzmWkM6Z2TmeH2lAMAuFO8Uyv/7sLsabA76h0aTQnrxH/+FiZ4fdPYj+Ti4pKrJiMj4+bNm2FhYZs3b9ZtdgcAYLFYmey/cSt9+/ZVdSqDf1cy0e0dIY5YMe5qmQ0F870/tTHlVMq4AAAqVtuZDhBk6hwNuyK9N639h8p3CGhWn4GUoPaCZ+8UQsPNR2iZNNbgMRiMvb29+hEXF5euXbu6u7uHh4frdrXakJCQn3/++cKFC0OHDkWj0Rs3blSd4vP5+/btU8/3UOMpELA9iedtif25uzmmcTXXXFGWPdG5xlNr1qzRfoojBJkKRzPs31+EBrudNd4Wi8Lli3LsiU4Gu6m+4Vs74uxt+I9ewvlyelW/kaAkEsnV1VW1ooiuREVFxcbGDh8+nEwmq89kW7dunYuLy5s3b3766Sfd3rGF+/UF73mBZGGQWSOzOwAgV5TlQKr5c2f27NnVdyOEIFPnZNgaPADAh9auOe06o0SLDK28DzeX06/6JfgXL148efKkzl3GG+DQoUMvXrzYvn07gfDfXiwUCuX7779///59QECAzu/YYpUIFCc/CA5HMa3IOpjoUywusDH9Zbaa03LfkL61omOzKmQKAzaZ+9Dav6+seciz6SL7t5XmFom/ZBs7kOZMYxN9VlaWcjNvFYlEkp+fz2KxBg0apI9QAgICqiTylrkEvb7tesUb5kFiUXVTty6WFHrTau5ASUhI6Nu3b40bCEGQ6aLiUQwiOocrc6bXtlmXDnlR/Q7n7G5Os+EBAGgqmdI1gHfjIeH7GGPH0mxp/AWl0+mzZs2qfnDgwIFVtjOBTEgGR3b9q+j2KCtdFVjLHLmYmJgvX74YeCdACDIATwvcpzLDJXgKhmpDsPsqSHOnNKth52ZR3fP/t4kZOxRN1X2rMARqSfAymay4uLj6yq8bNmyIjo6uZfVTqCnb/oI32Y9iTtDNKlwIQEolxc1hEjxcqhaqDw8mNrVU2rsVse5LdcSb2u49710zS/A4exuCeyv+k1e0yIavUA7VooYEz2az8/LysrOzd+3apVz8XEUgEGzfvt3HxwcmeFPEkyD3s8WbeuisAaZcWkrGUPFoQt2XQlAz4mGBi0833EB6AIA3rd2lwpNDwJi6LzUp1G6BFXF3ab1D4TdsfaghwZ88eXLu3LnKn6vPT7O2tu7cuflsbdSiPMgW+dviSVid/SGViOEadlBL5GmB3ZpkuC1nAABuFM8ScWGeKLs5TZYDAFA6dyw/flmQlEwO0mrDEaheamiqnTBhQnp6+t27d8lkcno12dnZyj1DIZNzOJk/1keXfV0lkkJrAkvTWTgPHmquXOjYEr5cIDXcSHocCh9mEfm0/L7B7mgYKAKePrgX7y+4ubNe1FCDp9PpdDqdxWJduXKlyj5gAIDKykosFgvnN5scjkjxhSPr7qTLXsNiSWEtNfga94NvouBStVB9YFCgNQP7qUzWwcZww9p9aR1O5R0cpvEbtakid+7IOX9d/DmT4Oai6Rrxp6/4Ns4omHfqSeNgKzKZHBERoVAo+GrYbLafn9/169cNGSKkEyc/CCJciLrd47JEXFuCh6BmzNMC96lMasg7upLdSySFPBm37ktNCtaSQe0exE14UMs1xVsPCV+mGCykZqO2z/uNGzfS6XSqGisrq+Li4ho34YaauIQvorE+FN2WyZYWW2pO8AkJCXATAai58mRiP5YaNMGjURgfWvvm10oPAKD1DRMkvZOXVdR4VsEXyMsqBC//NnBUzUBtC90sW7Zs3LhxvXv3/v7771euXOng4LBjx46ePXu2atV8Ni5sITI4siK+3M9ax82JHGkZE2ep6WxTmAdfWFiYl5dX5eD69esHDhzYtm1b5UuZTLZ/zpzhIV2tA9zVL/P19SUQCOXl5XQ6HY3WadMHZPoCWPizHwUGvmkvywHHcn/rbTXQwPfVN5ydNdHXveLybeakYdXPyko5KAJe+OaD4QMzdRoT/Js3b7BY7G+//UYkEi9fvozD4YYPHx4ZGenh4TF58mRn55r3F4GapuPvBeN8yY1feV4dApAKKcccx9RlofX35MmT9+/fazq7detWLBZLIpGqHN+9e7f6y1421rm5eSumT1cdyc/P79GjR1hY2K5du3r37q2cF9qjRw83Nzedht88Xb16tbCwkEqlRkVF0el0TZcJBIJz585JJBLly3bt2gUFBRkqxsbyscSVCBRFfHkjd1uul9Zk93Ipu1RSYoFvbiOdGaP6FyzfZj6qH5pc9a9VXsoherlKMnNlhWysrcYaBVRdbQvdEIlE5abs3t7eqampAAAzMzM/P79Hjx7BBG9anuSKt/bU8fqDXCmHgqFiUEYY9vLw4cOLFy9KJBKFQhEXFxcaGspk1vw9IyIiYtOmTVRqHVvi8m4/lnzNnTp9lOrI48ePjx8//urVq86dO1dWVr569erTp0979uwJDg4mEAh2dnZt2rQZNqyG2oYpevjw4cmTJ6vs2twYR48edXNzS0lJ6d27t4uLi6bL8vPz4+PjAQA+Pj4fPnywt7ePiooCAKDR6PHjx4eEhNR+lw0bNmRlZekkYG2QSKQ1a9aovq+gUSDEDp+YJxniTgIAnDp1ysXFRd9TiNEodJhF5C123Gi7yXq9keHhWzngXRwq/3pq1r9nlVPysgoM05yAxYozcmCCrxeNCd7Ly4vL5R47dmzChAne3t6rVq1CEASFQmVmZnI4HEOGCDUSX4rk8+Relrpun5eV6bv6fvXq1TVr1lQ/npOTU1xc7OnpOW/evE6dOo0bN075TVSHQkNDQ0O/2ciyoKDg6tWrpaWlS5cuBQCYm5ur72vcqlWr8+fP11Igj8dbuHAhgiBbtmyh0Wi6jbYWixYtunv3bo2nVBk9Nze3e/fu58+f3717t04myPTs2dPHxycxMbH2y/z9/aOjo+VyeadOnVJTU1UfLAcOHLh8+bL6dtUoFIpEIolEIoVCoTqYkpKyY8cOw2x2gCDIrFmzbt26pb7Vlth30D0z1vrE3wAAnz59olKpqpipVOr169erNx01XqB559+ztgOT3+CpBmZ9u5Ufv0zr3RWF/+bDSlZajrUwV5BJsoJiY8VmojQmeB8fn9GjR0+cOJFKpfbu3Xvu3LkdOnSg0Wjp6ek9evQwZIhQI30slboxsbptnwcAcGUVZliNra+gQfPgpVJpenq6QCAAAPzwww+vX79esGDBkCFDql9Jo9EoFIp6DtA3Fos1bdo0AEBUVJRcLgcAqIYQIggSERGhqRVBSaFQKLdCPnv2bH179B0dHfPy8tRzm/b4fP6lS5dsbKqOhbx+/frNmzf37NmjfOnt7b1+/frq02Ibw9fXV/uLVUMiAAADBw6sMnJi48aNFy5cmDx58nfffac6SKFQPD09Gx+nlsLCwvh8vvqRFC7hQj5tdWyH6hdPmDCBxWItWbJk0aJFug3DidQaAYrUymQvqp9uSzY6ckjHij9v8R+/pPb8pvFGmltI6uCNwmH5T14bKzYTVdtmCSdPnpw0aZKLi4u5uXlcXNzmzZtLSkrOnDkDR9GblpQSqbeuq+8AAK6UY4arrdm/XvPg379//+TJk6SkpEOHDjk6OlpbW+Px+IzLROEiAAAgAElEQVSMDFtb20ZHqoX6zINv166GJbcKCgpEIlHtb1RWjpVfDrTE5XJHjhwpk8kCAwNPnTql/RtV8Hg8hVLD7Al/f//ly5erH9Ftdm8MW1vbKv/u58+fl8vlxl1+o/qXCVeRYvup4vYd/DHVvrC9evUqLi5u9erVOk/wKIDqbtHnBedJ80vwKAzabFA459RVckgHNOm/FTtkRWycIwtjbsbeexKRy+FseO1pTPBPnz7du3fvvn37lP2XAQEB586dM2BgkM48yZUMctd9U2GFjEPHNrZf/82bN2fPngUAJCQk2NratmrVatq0ad999131NZKbOBKJpI/2WAaD8ezZM50Xa4qa4OJa5kS0oxn2bbHE37ZqDxEej+/Xr9/UqVOzs7OdnHS8uKwvrcPNkivNbPdYJUpoYMXlO7ybj+iDe8nLK7jX7pM7+cmKy7AW5hgGHWttIcnIJbSBI8C0pbGpkMFgnDhx4t27d4aMBtI5mQIkFYg72+u4ixoAwJVxzGpN8LXPgy8qKurSpcuAAQNSUlIYDMb48ePPnDmzf//+/fv3m1x2h1qsUAfCk1xJjadIJFJwcPCdO3d0flM7oqMLuc1ddoLOSzY6FAbNGNWPG3dXwePzn76piLtb8usRgEZhGHQAAMHNRZyWaewYTYnGBO/p6blu3bp58+YlJyc3rPMPagr+LpE6mmEZRN1P4+bKKmpP8DExMVXGY4pEoq9fv379+nX69Olubm44HO7KlSunTp1atGjRjz/+WHsfNgQ1QV0d8TczRJq+xvbv3//hw4f6uG+0bcz14ktCuaEn4hsAuVM7rJ11+Ykr4tQvFpOGAQTB2VkrTxE8WwvfpRo3PNOisYk+Ozv75MmTOTk57dq1w2KxROJ/PSLXr1+vMsAYarJSS6VtrfTSjseVcaoMssvJyXn27Fl4eLh6qhYIBKqqfFxcXEJCgrm5ORaLvXHjRlBQUFNpd4X7wUMNEmJPAICXlC8Jsquhkax79+4rV65Uzj/S7X3tiI5+Zv632VcH2ozUbcnGh0JZzhiTv3ATCoM2H90fYDAYs3+muZI7+JQfuwS74bWnMcEzGIzFixfXeAqu9WFCPpVKPZi1DaVssAppOR3HAAAUFxdv374dQZDHjx8nJiZGRUUph08LhcI1a9YUFBQ8ffo0ODgYAIBGoxMSEkxoMRMIqh0KgJ7OhCe54hoTvI+PD4FASE5OrnFgZiOFMnueyT/cDBM8ADgHW/PhfWUlpTiWNc7uvwkgGCYdQ6eJ/k4jtfcyYngmRONHP41Gi42NNWQokD58LJVFuep+8BcAgCeroGHpp0+f/uWXXxAEGTVq1KBBgxYtWvThwz8rSqJQKHNzcxaLNW/ePGWCh6DmJ9SBsOkZd36nmtc2iIyMvHv3rj4SvCvZs0zCbn47xCvRh/au8Tg5qH3l/ecwwWupjrrdp0+fjhw5kpmZOWbMGC8vr+LiYn0v1QTpEAJAWrlMVzV4kUiUn59fUVHRp08fmVw24EaXVrat+ZX8JUuWTJ061c7un6U3BgwYoPyBTCbPnDmzqTTC1w6B+8VCDdTRFpdZIc/jye1pNfyqd+/e/dSpU/Pnz9f5fTEoTD/r6IsFx39otUznhTdZtPDO+Qs3ImIJiqD7gcPNT21jr+Lj4zt16nTq1Kl79+59/fo1IyOjS5cuK1euNFhwUCPl8+QkLMq80SPsRCLRhQsXYmNjg4KChg0b1qdPnzcfX5sR6emf00tKSlatWqXK7upmz55tGtkdghoBh0aN9CKf/FDzeLe+ffsmJiZWVlbq49Y9LPvkirI+81vQuDOsrSXOya7yHpw7qhWNH/1sNnvEiBHTp0/PyMjo1asXAKBXr14HDx5cv369cl16qOn7WNbYDvjXr18vXrx48uTJc+bMQaPRN2/e/PLly9GjR7FUNA1LZzAYhlx1FYKapggXwqMccY2nrK2tvby89LSICBaFG2w75lzBEQS0oH2ZaT1DKh8mGTsK06AxwScmJqLR6A0bNqgvq6ncR+7Ro0cGiQ1qrE+lMk+LBg6hT01N7dWr1/Dhw+/du+fn53fy5MnTp0937NhRebZSzqVi60jtcD94qIVob40XSpHn+TVPiB8/fvylS5f0dOsQRphEIX5T0YISHjm4vTS7QPT3J2MHYgI0Vu8IBAIGg6nexFrjspdQ05RZIQtk1a+nKiMjY+XKldeuXZNKpREREQcPHvTx8bG2tq5yWaWMR8PWsc58U9gPvh5gFzzUUBg0GOJBupMpqnEs/dChQ5csWcLlcuu7NUPt8vPzra2tsVhstO24cwVH2psFolG6X+6iCUJTSGb9e1bE3SW29WhMOYhUyjmbwLv9RPkShUFbL5mBs7NGU8i1v9GEaPyFCAgIkEgk27dvVz949erV9+/fwxHRpiKHK3cyq0cT/ZEjR3x9fZ8/f3737t3s7OxLly716NGjenYHAPBkXCpGl59WEGTSejoTbnwVieU1NFnZ2dm1b99et5V4Ho/n5OS0e/duAICfmb8Zlr4v65eW01BP69NN/PGr8N3HBpcgeJXC3n2CdzfRak6sw97VDntXk/x9S7YeKli2jf/0jZyrlzEThqcxwVtYWOzevfvHH38MCQl59uzZxYsXIyMjBw0aNHfuXD+/5rbJQXOVzZU7mmk1zC03N3fx4sXz58/fsWNHWlpahw4daq95a9NED0Eth5cFztcKdzyl5qF2o0eP3rVrV+PvsmvXLuXeBLm5uQqF4tChQ8rjs12WlktLn5e3lM5TjDmNFhVWfvwyIpHW643SwpLyE1fKjlws/vk3oFDYLP+e1NEHTSGjKWTL72Psfl2Ob+VYdvgie8eRiriaN1k2LbU16UyePPn169fe3t7W1tZ8Pl+5p9y2bdsMFhzUGGI5Ui5S2FLqTvAHDx6Mioo6e/bs6tWrJ0+erE3hlTIeta4meghqURZ0ou1/WymU1VCNVnZXqZaIaBihULhw4ULlJ3Bubm7nzp2zs7MLCwsBACQMeTgr9lLhSRkia8wtTAi9f0+FQMiNv6fl9fzE10VrdxVv3M9//BJjbmYxZYTVgskE12+WEEATCVZzYq3mxBLbenDOxBet3cU5E6+H2A2njvbb9u3bq74kQqYlhyu3o2LQdXUtr1ixYvPmzT/99NOgQYPc3d21LLxSzqtzeY0G7AdvLIhMpvPFRKGWpg0D28Yc+zRP0tOZUOWUmZnZoEGDDh06tHXr1gaXn5GRQSQSb968KRKJ8vLy2rRpQ6FQbt68qVyRzIPqwyI6PCi9GW7Zr1H/GyYCTaMwJw0r2fYHObAtzpFV+8XC5E/sXcfpg8LNvN2wFuY4e5taLib6uBF93Eh+nsLkT+Wn4nh/PbVdORtjYa6+g62pqGNQxsOHD2NiYoKCgtq1axcdHX358mXDhAU1Xo4W7fO7d+/etm3bxYsXFy5cqH12BwBUyrh11uBNaB68+HMW1sbS2FFAJm+gG2nhX5wivrz6qVmzZu3fv7+srKzBhefl5QUGBjo5Ob179y43N9fBwSEqKurJkyeqC6JZ4+KLLogUwgbfwrSQA9pSQgOKtx6Sl1fUdp1CUXbwLH1QhPnIfiQ/j9qzuwq+tSN9cITT4Y0EV+ein3+ruHxbN0EbVm0Jfv369WFhYW/evGnbtm2XLl1yc3OHDBkyffp0gwUHNUZeZR0JfvPmzQsXLtyxY0f//v3rW3iljEfFNJ8+eKt5E8369zB2FJDJG+1NjnIlXvlcQ4oNCAgICAhoTA0+Ly/P3t4+MDDw2bNnqp/v37+vmozqSHRpZxaw/vMiiaLmCXvND3NiNAqPL9l+RJpbqOka0Yd0hUhCj+7dgA2l0BSy9aJpDntWM0YPaFykxqExwefk5KxcuXLVqlUpKSkHDx7cu3fv8+fPDxw48PvvvycltaA5l6ariC+30dwBv2HDhlWrVh08eHDKlCkNKLxSXncfPJwHD7VAYU6E+9k1L3qzdOnSAwcOsNnshpWsrLUHBwcnJSUpE3xAQEBZWVlKSorqmljHmbYE+4uFxxVIDa0IzQ+aRLSaNxGFwxRvPsB/+qbGayofJFG6dETh9LKpZhOnMcG/fv2aSCQuX75cvW9yypQprVq1evHihUFigwAAQC6XV1TU2gClQUGlnFVTgpdKpXv37l29evXZs2fHjh3bsKj4Mh4VQ639mur7wUNQsxfmRCjmK5Y9rOFvNiIiwt3dvcrcY+3l5+fb2dkpE7wy2ePx+IEDB06cOFF1DQqgRtpNTOX9fbc0oYH/A6YGx7KynDOB0rkDe+fR/P9tkhWx5RU81Vnhmw/8Ry9o4S10CxWNCd7FxUUul0ulVSchSKXSGhceh/QkPj4+Ojq6AW8s4itsKFX/fVNTU2fMmLFixYo9e/YMHDiwwVEJFQISBi55BEFV4dCouGGW97PE74qrfnii0ehNmzbt2bNHOfS9vsrLyxkMhre3d1FRUWpqauvWrQEAe/bsQRBE/Zu0Jd56mvO8uMKzb7ktpakVY0Y1H9nPbvMiRCgqXLs7d+Yq/tM3/KdveDcfFW/+nT6kN87B1tgxGofGBO/n59e1a9epU6eqqo9SqXTlypU0Gi0iIsJQ4UHA0tJSJBI14I3Vm+jZbPawYcPS09P//PPPqVOnNjgksUKEQWExKNMYQAdBBkbGoeYEUjc/51Y/1aVLlw4dOixdurQBxZaVlTGZTCwW26FDByaTaW5uDgAgkUivXr1S/qziQHSe4fzj8dz9fHkzWbClbigUzpFlv2uVw57VtPDOgsTXgsTXopQ089EDzEe2iGkFNdI4TY7NZtvZ2Z04ceLKlSu+vr4EAiE1NbW4uLh9+/ZjxoxRXtOuXbuffvrJUKFC9VPAl7Oo3+TgP/74g0AgXL58uZHLxwrkfDKsvkOQZtHu5INv+Q9zxN0cq06Z27VrV0BAwKRJk0JDQ+tVprLfHQCwatWqOjvyfWjtA+id16Yt+NF1rRVeq3HjzQZz0jBjh9BUaEzwCIKg0ejx48erjrRq1arKNXQ6XV9xQf9CoVANGKrGkyBoFKDgvhk1eubMmeXLlzd+cXihXEDC1L1cswnNg4cg3cKgwY9BtF+e84Ls8ATMN3+Gvr6+06dPnzFjxtu3b7HYeqwkreyDBwD07NlTm+tH208mYki/fFk5y2WxE6nqpzfUEmj89bK2tj58+LAhQ4F0qIgvr7KGHZfLTUtLi4qKanzhQrmAjK67Bj979uzG3wuCTFSvVsSLn4QxV8vODbaoMj1ry5Yt7u7uixcv3rJli5alIQjC5XLrW6caYjuGhCYdyN6+xv3XFrIVDaSutu+Pz549O378ePWVGVauXOnl5aXPqKD/NKwGX70D/s2bNz4+PkSiDhZjEij42tTgIaglQwGwL5Ix6CL7VoYostU3f3c4HO7AgQMDBw4cOHBgt27dtCmNw+HQaLQGrBzVx3pICu/N9oy1s12W4tH121sSMnW1zYPv0aPH0aNHuVyu7FtwcnPTxxYqLEnf/OPm5ua2adNGJ4UL5QJt+uDhPHiohUOjwMIg2prH3DdFVUfUR0REfP/999OmTdNybTtVB3wDzG+9Co8m/PJlBVfWkAm3kOnSWIN//vy5XC7/+vUri1XHMr9QLe5lidc8qdjfh+nBrEdnm7qG1eCrJ/jU1FQXF5eGxVCFQK5VDd7E9oOHID3o5kiYE0CdlFD2ex9GIOubCvTKlSvv3bs3dOjQW7du4fF11K2VQ+gbFgMahZnlsvhg9q/bv6793mWRJb6GDaChZkljDd7BwcHe3h5m98bI4Mhm3y73YOIOvjP0ZBW2QGFJ/uYfNz09vW3btjopXCiHk+AhSFsjvchrQs3WPeGWChXqx2k02p07d758+TJx4sTqK45UweFwqsyFqxcUQE12/KENxXPzlxV32dcaXA5kWjQmeH9/fwcHhz179hgymmbmQ6k0zImwvLPZ4xxxg5uqG1qDl1uSvumua0wTXxVChYCEJumkKAhqCQa4kTwtsLHxZTm8b1aQNTc3v3Tp0r1799asWVN7Caoh9A2GRmHG2E+JdfgurujslaIzjSkKMhUaEzwOh5swYcKsWbPs7Ow6fOvVq1eGDNF0fSqVeTBxjmYYIhb1ucyg+zSXChUM4jf/uDpM8HAePATVCwqAjd3Ng+zwUxLKMiu++SgICAg4cuTIli1bNm7cWEsJubm5jf/7RQGUD639KvdtT8ruHcvdVyxpyIJ6kAnR2DGcmZk5ffp0T0/PqKgoMvmbDlcLCwv9B9YcFPLlyl63Lg6EJ7li9wZ1wzesBs8RKRhqffAIghQUFOisBi/na9NED+fBQ5AKGgWWdTb79SVvTFzZ8QFMV/P/Pg169+598uTJsWPHcjic9evX1zhUvry83MfHRyeRMHGWi9usP5t/eHP68tmtljiTXHVSLNQEaUw5b968IRAISUlJNFrz2RXUwDgiRFmN7uJAuPBRMNHPcLXeMpGCQfhv8m1JSQmNRiMQqi6q1TBCuYCsxSA7OA8egtShUWB+II1JREf/yT4+wKKt1X/7m0VHRzMYjEGDBpWWlm7cuLF6JYrD4ehwYTEmzvI754W32Ve3f13bmdlzBCtWVyVDTYrGJnovLy9zc3MqtY4dw3RCIBDk5eWpXsrl8kOHDk2ePHnKlCn79++XSEx1b+My0T/t5EEs/JsiacO64Rteg1drotdh+zwAQCAXkLRY6AaCoOomtKWs6EKfcK3sSe43u8r27Nnzxo0b9+/fj42NzcjIqPIu3f4JK/WyHDCn1fJk7suFqVPzRNm6LRxqCjQmeE9Pz2HDhs2bN69he5XWy6VLlxwcHMRiMQBAJpOFhYVNmTIlMTExOTl53rx5HTt2NNFdR1VZlklCE7GogkoD7dAsVSBCGUIj/PePq9xcUlflixRCIqbuBXPgPHgIqlG0B+nnMPoPdzjLH1ZIFf/9jXTp0uXixYtlZWXDhg27du2bse7p6ek6/BNWaUV2W+2+PdJq0Mb0pYnl92GvfDOjMcFnZ2fHx8fv2LHD3Nyc9K1Hjx7pL6ADBw4kJSXdvn07NTU1KSkpPT1dLpcvW7ZMf3fUn3K1arSXBfZVYUOaIhpQg+eIEHMCWn11TN1+/RcrREQtRtHD/eAhSJPerYhH+jGzufLY+LJKyX9/4H5+fhcuXAgJCYmJiVm6dKlAIAAA8Hi8iooKV1e9dJZjUdgIy/6j7Se/rni2KX3ZHXa8Pu4CGYXGPngmk7l27doaT3l4eOgtHpCYmDhkyBDVjrR2dnYLFizYtGmT/u6oJ3IE8KQK+r/V6PG+lA1PuVGuJAyq9vfpQIX4v/sq/f3337paxg4AIJILtUnwEATVoq0V7lAUY/5dTvCxouVdzAa2IZFxKACAnZ3djh07+vTpM2HChEOHDp07dw6Lxbq5uaFQevzs6Mzo0ZnR41n5w6vF597z3o6wm8Ai6L7BADIwjQmeSqWOHTvWkKEoIQhSZe0zAoFQUlJi+EgaiSdRUHFoVT06zImw/y364ifBCM/6reLegBp8hVhhppbgX79+fePGjT/++KNehdRCpBAStGiihyCodjg0alcvRmKe+OenvLjPwpkdqaEOBAAABoPp378/m80eOXLkgAEDOnbs2KlTJ+2LfZgjxqNRwfb1Xnk+mNHNg+pzmx2/Jm2+Jd5mXquVFCwVfps3XXXsL/Tp06clS5aMHj366tWr6enpiYmJ+gvlypUr79+/j4qKunnzpqrjXy6XnzlzxhT3tuGKETPCN9+4p7ajXk4TGuDWFWKE/u+tZTLZpEmT6vsBUQsEIFJEQkDDBA9ButHZnnBusEWIPWHOHc6yhxVi+X9f6M+ePbt///7OnTtPnz5dy9LKRYp5dzmz75RzRIq6r66GgbMYwYrd7n2kvVng6rR5c99PuFUSlyX80oCiIKOrbWZ2fHz82LFjzc3NxWJxcHAwkUjs3bv3ihUrNDXdN5iVlZWrq+vYsWNlMpmywrp+/frNmzez2ezu3bt//Pjx8uXLur2jAVRvJw+yx8+5IxXIEDK2Hk1tDavBm//b9//06dOysrLff/+dRNLN13CxQoRD4VGg7v8FOA8egrREwqJm+1N7OBG2JPHCT5es7UoPsceTsCgAwOjRo0ePHq19UamlUg8m1p2J3fu6cmEwDYduSMM+CUMexho/jDX+Y2XKvdLr8UXne1sP8qb6tSa7N6A0yFg0Jng2mz1ixIhZs2Zt3LgxNjYWANCrV6+DBw9OmzZt9OjRuq1S9+7dOz09XSqVZmRkfP78+fPnz87OzgAADofj5OS0a9euHj16aFMOgiBNZ1RX9QRPxqJ8rXAv8iVhTrqZj64JV6www/9z699++23s2LE63PFFLBcRMVp9V4Dz4CGoXnytcAf7Mm9nihbd50jkyOYe5uHORGw9t3HP5sqdzbCz/GmRZ0vuZ4t39WY0eKcrAIAn1deT6pvMfZXCe7MzY4Mn1be/zXAHonODC4QMSeM/fGJiIhqN3rBhAxr93+/X5MmT169f/+jRI320meNwOHd3d3f3/74htmnTJiEhQfsSHjx4MHToUE1nBQKBAabUZ1bIeBKkrRVOvZ1cpZcL8cInQb0SfINq8P/cWi6Xx8fHv3z5sl5vr51QAUfYQZC+YNGgb2ti39bEuM/Crc95l9OE7a1xka2JLnRtk3QOV+5ohrEkoRcF01LZssZkdxU/M38/M/8A884pvDeb0peRMZTeVgODGWFYFLaJ99YpEPm2jLUznf/XMlfX1vhvTyAQMBhM9UUTKRS9PCaFQnHkyJHExEQmkzllyhT1NH/48GEOhzNv3rw6C+nevXstmyuHhIR07NhRN+FqkMGRTbleLpQhu3uZc0TfjHRTGulN3v6CVylBqHg9DojlShR2VAwA4OPHj+bm5m5ubjosXKx1gk9ISOjbt69eh/5CUHM10I0U6kA48jc/nSM7HV821pcytZ1Wn715PHlPZwIAoL7jeevkTvF2p3h3t4gslZT8nr3tcuFpGSKb6DjLHMdwo3hr021neI/K7gIEaZnZHdSS4AMCAiQSyfbt2+fPn686ePXq1ffv3wcHB+s8jkGDBiUkJHh6emZmZu7evfvSpUuRkZHKU3/99Vdubq42Cd7oHuWKfSyxXRwIU6+X29EwI72q/oGRsagONvj72aL+bbStBDegBs+TIDQ8CgCQlJSk838skVyk5Xd2uB88BDUGk4Se34mGAPAwW7z0QcXJ93w7KmZXLwYWDcwIGrvWi/hyG0oNq9nrLCqcJRNn+YvXAQDAC86TB2W3isUFHlRfFsHBnujUzixAf7euL4lCEld0drbLEmMHYjQaE7yFhcXu3bunTp16/vx5NpudlZWVkJBw+/btuXPn+vn56TaI+Pj469ev37p1Kzw8XCgUjhkzJiYm5sOHD1ZWVrq9kb59KpUF2RFGepEZRPSqRxXda2qKH9+WvO91pfYJvgF4YgUNjwYApKWltW/fXreFixVCLfvgIQhqPBQAYU6EGyOtOCLFjpe8XmdKpAokshVxiDvJnYmzIldtJizgy1lUPSZ4dYHmXQLNu7AlxQ9KbwnklYdydnpR2wIA+loPdWkCe9ikVibbEOxcyDpbAsTk1NY9M3nyZH9//127dn38+JHP57NYrLi4uP79++s8iGfPnvXo0SM8PBwAQCKRTp482a5du3Xr1u3cuVPn99Krj6XSoR4kAEDvVsTerWqu5nZzJMy/y+GIFebVGvBr1Jga/Nu3b6dOnVqv99ZJqBASm3avGwQ1PzQ8iobHbOlpDgCoECsW36/Y/aqySKAY6UnCYVAjvcgUHAoAgABQzFfYUOo5MK9xLPHW0awYAEAQo1uhKK9QnPfLlxVUDM0MZz7LeTEWjQMAENAELApXV0k69rHyb29aOwPftEmpbRT9L7/8smnTpkOHDqkf37BhQ3R0tM4Xs1Pv7CeTyVu3bh0+fPjMmTM9PT11eyP9USAgrVzmzqzjlxiHRvVyIR5PEcz219dGPlzJP93/ubm5uu2AB1qvUwtBkJ7QCeh9kQwAwLEUfiFfkVwsjk8X2tMwODSqfxuSDQVNMMB6mTVxJLo4El0AAKHMcBkiSyi+uPzTP1NpSBhKrMN3KIBqQ/HEo/U7jUilUJzXjdLLMPdqmmpI8Gw2Oy8vLzs7e9euXWPGjFE/JRAItm/f7uPjo9sEHxAQsGnTphs3bvTp00d5ZODAgQMGDBg9evSdO3d0eCO9yuHKmEQ0TYvRc3MCaYMvssd6k5mkur9oN6YGr48dqERybZexg/PgIUivxvtSAAACKfIgR4wgIKlAPOtW+TBP43//ZuAsAACxDjNjHWYqj1wpPHO95BJXWkHHmXtR/QAAGBQmlBlOwehxw9ISSZEVwVZ/5Td9NST4kydPzp07V/lz9R5ca2vrzp076zaIQYMG9enTp2/fvh4eHr/99lv37t0BAL/99luvXr1cXFzMzMzUB9U3WR/LZJ4WWrVBOdIwg9xIu19Xruyil/zHkyhoeDSfzxeLxUwmU7eFa1+Dh/PgIcgAyDhU39ZEAECUK3FKO6qlFtUGwxtkOwoAIFIIb5ZcEcgrAQA5wsyn5Q9sCCzVNeGWUe4UH+XPCkRxOv8QV8bBorDDWbHmuHp/jiEAYUuKrfA2Ovo/MEk1JPgJEyb0798/KytrwIABycnJVc46ODgQCDpuYEGhUHFxcRcuXHj8+DEO90+OtLS0fPjw4e7duy9fvqzzLKUPn0rrMeV0Vkdq77Mlk/woDrQ6hsM0oAZfKUFoeFTmF91X3wEAQoWQhoH1cghqiur8PDEuIpo0yGaU8mcpIvmb+1qO/LOJdpmUvSNjPRVDU76UI3JLvHW4Zb/3vLer0uYqKxX+9JB+NsOUF6AAqvbJb2xJMQ1r1sSn6etbDQmJTqfT6XQWi3XlyhU9bVBYHQqFGj58+PDhw9UP0mi0JUuWLFliGpMcXhVKxvlqO/ryZh0AACAASURBVPGUSUIPaEO6mi78roOOW6ikCkSBIHgMqqSkRB/TEMRyoZZfiuE8eAiCNMGh8B3p30ziDTbvJkH+W4vMHMfAofAB5p37S4YhAMgU0r1Zmx+V/dNpK0Wk4ZZRPlS1NmYUyo3iiUP9s8VOjjATrrinscZJJpNVe7ZCdUIASCmRBtvVo20jzInwv3uccGeie631/vrW4PlShIpDAwAqKirodLr2b9SS9qPo4Tx4CIK0R8fV8FmBAijLf2sU6zz+m1dVIik6mfd7lvCr6ghXyjHHMT2pbZUvU3hv/Gj6Xdms6dPBKoYQAAAFwF9jrOq1Pl2YE2FqO+rGZ9w/onTZAcGXIMpdpYuLi62trXVYspJAXqnXcTEQBEF1ssLbzG21Qv2IUC5QdfADADypvj0to4wRWhMCE7zO0LWb166CAmCiH+XUB/7zfEmQncadm+tbgxdI/0nwHA7H3Ny8XiFpo1LGo2BpOi8WgiCoMUgY8mDbemy71xI0xfGWLQcWDeYF0n55zq3fILpaVUoRKg4FACgtLbWwsNBdwf+ANXgIgiCTUFsNXi6Xv3r1qqSkpMrxkJAQkxjWbhL6tyEdeMdf+BdHuUZVdfWvwSvIODQAoLS01NfXVzdRquHLK8naJXg4Dx6CIMiINCZ4BEH69+9/48aN6qfu378fFhamz6haEDQKnBpoMewS+9oXYT9XHaxQIZAiFDwK6G2QnUDO13JrJjgPHoIgyIg0NtE/efLkxo0bmzZtKisrE32rW7duhgyx2aPhUWtC6Ssfcc+mCqqfrW8NvlKKUPQ2yE6sEGFROCwKDt2AIAhq6jQm+JKSEhaLtXDhQgaDQfgWnNmsc8H2+AN9GDteVh5K5jeyKJ5EYYZHAwC4XK7Oa/CVMp72OysnJCTUd4keCIIgSFc0Jvjg4GDlWqeGjKYl62iLP9KPeegdf8dLnvrx+tbg2QKFJRkNACguLtb5QjcCOZ+C0XYIfUxMDIfD0W0AEARBkJY0JngWi7Vx48aRI0empaXBephhuDOxl4ZaXPgoXPmo4mOptGGFsIUK5WLU+fn5dnZ2Og0Q8OWVFKy2NXgIgiDIiDQm+Ozs7G3btt28edPDw4NIJNLUPH782JAhtig2FMzVYZYZHPnEa2Wbn/PkSANr8Hw+H41G63zXADhHDoIgyFRoHC3FYDCWL19e4ymdbzEOqTMnoo8PYGZWyGbcLP/KkQ2xqt/uEWyh3JKE+fTpgz72EdB+jhwEQRBkXBoTPI1Gi42NNWQokDoXOvZwFPPI3/ylb8n8ARs7duuNFpRp88aKsccn/jqGX5Tl5eWl86gEcr72NXg4Dx6CIMiIqiZ4BEGys7OpVKo+FkGD6oVFxSwJMYv2IO+3bHvZ9SgahUxxrnClSJ1JMjTqm0b7a9euFRQUTJky5fHzVztkhI+vnohFoj/++EPnIfHlldqPoofz4CEIgoyoaoLncrkuLi5TpkxZsmRJu3btanzP9evXQ0ND9R8bBAAA7kzs1oGuWwF4VSj5KRF/vUzhZYELcyQAAMJdiFZkNADA39+/VKi4nSnCBHm4fxF+5Td2rp0mPFmFM6m1ngqHIAiCdKhqgicQCD/++GOnTp2srKx2795d43tgH7xR+NviLw21rBArdr6s/JstLeLLj78XtLfBAQCwKJDOkeHRKDsaZpKfHke5V8p4VKy2re5wP3gIgiAjqprgiUTiL7/8ovy5xj743NxcqbSBM7igxqMT0Cu6mAEAZApwNV0oliEAgL9LpFkV8rujrQgY/WbTSjmXWp958HA/eAiCIGPROE0uIyPj8OHD6kfkcvmOHTu8vLy+fPmi/8CgOmDRYIg7aZQ3eZQ3eW03+p9DLfWd3UE9a/AQBEGQEWkcRY/H46dPnw4AmDhxIgDg1atX06ZNe/v27Xfffefv72+4ACEtYFDAmqz3nX/liLxCWk7DwAQPQRBkAjQmeHt7+2PHjo0fP14oFKalpe3atatt27ZPnz7t1KmTIeNrroRyQZGkAABQIi48lLNDopCgAGqgzchwy35UrLZt4LpVIS0XKgQihajK8WM5ezOF/7TZdKAH0XGwyR2CIMgE1LYt2KhRowAAMTExBAJh06ZNc+fOxWLhNmKNIkOkSZzHUoX0QelNKSLFoXAAhZrhvLC9WWCJpOhA9vannAd9rYZYE2y9qH76C4Mr47ypSFI/IkHE5/KPkNBkS3zVDeicya4r3bc24C5wHjwEQZAR1ZGwlTl+ypQpfn5+MLs3GE/GvVp0VopI2ZJivoznTHZta+Y/2HY0CvzXa26Ft1naZuP14kuZwvSLhSc6mgWhUKjuFpHOpEYtSJdYfr9YXFAhK1c/+FWQxsBZMHDfLHXQ12qIr1lHd4p3Y26nDs6DhyAIMqKqOfvq1avbtm2rcpBAIAwePDgoKEj58tdff9U0RR6q4mNlyvmCozxZRSuymze1nQupTUd6ME3zOLW+1kMAAF2ZETnCzFJJ8davayxxVXeEc6N4O5Fa3WVf0yaAHFGmBd66r9WQKiUEmXfFoOq3CC4EQRBkQqomeAaD4evrW+VglSMUCtxPrA5cWUWW8Mv+rK1ihWiCw/cOJGdHogta64TamuzemuwOAAhmhEkQyTfnEORgzo6HZbe/d1mkzYB2KoaGQ+PoWCN0nMN58BAEQUZUNcGHhobCVeoaKU+UveXrKgaWOcpuUigzvDFF2REdqx/8yWNXY8o0GDgPHoIgyIi06lbn8XjXrl1DoVDdunVjsVj6jsmkfean7s3cHGUztJflAGPHAkEQBLVcNST4z58/z5o1KyMjIy0tDQCQlZXVuXPn/Px8AACNRjt9+nS/fv0MHaaJkCHSA9m/RrNiGllxhyAIgqBGqro6Co/HCw0NzcvLmzNnjvLI4sWLy8vLb9y4kZmZOXDgwMmTJwuFQoPHaRruld6wJzrC7A5BEAQZXdUa/OHDh+VyeWJionIGs0gkunLlynfffRcZGQkA2LNnj62t7c2bNwcPHmyEYJu2AlFuQtGfP7quMXYgTQWcBw9BEGREVRN8SkpKnz59VJ/LT548EQqFQ4cOVb6k0+mtWrX6+vWrQWM0BRKFeMvXVX2sB9sTnYwdS1MB58FDEAQZUdUmei6Xq17run37tpmZmWoGPABAoVCIRFVXM4XusOPbUDwjrQYZOxAIgiAIAqB6gnd1dU1K+m8R07i4uB49eqjWsONwOBkZGa6ujVpbrfnhyytvllwZajvW2IE0LQkJCQiCGDsKCIKgFqpqgh89evTbt28XLlyYnJy8aNGi1NTUIUP+WQRNJpPNnz+fQCBEREQYPM4m7VrRBX96ZxuCnbEDaVpiYmI4HI6xo4AgCGqhqvbB+/r67tixY968eVu2bAEAhIaGKpejP3jw4Nq1a/Pz8/ft22dhYVFDSS1VmZT9uOzuOo+dxg4EgiAIgv5Twzz477//fujQoS9evCCTyT169MBgMAAAHA43atSo6Oho9f54iCvj7MzY0N2yD9xEFYIgCGpSal7JjsViDRw4UP1IbGysQeIxJQXi3O1f1/mZdRxsM8rYsUAQBEHQN+AOsA2BAORq0bnbJVd7WkYNsR1j7HCaKDgPHoIgyIhggm+IxLJ7z8ofLm2zkUV0MHYsTRecBw9BEGREVUfRQ3X6UJl8tuDIZMcfYHaHIAiCmiyY4OtHjsiP5e4bZz/dleJh7FiaOjgPHoIgyIhggq+fB6W3rPG2geZdjB2ICYDz4CEIgowIJvh6ECtE8cXnh7HGGTsQCIIgCKoDTPD1cKskzoPi40RqbexAIAiCIKgOMMFrK1+Uc5sdP4QFF5yHIAiCTACcJqeVHFHm7oyfwy2irPG2xo7FZMB58BAEQUYEE7xWHIkum7z2GzsKEwPnwUMQBBkRbKKHIAiCoGYIJnhIX+A8eAiCICOCCR7SFzgPHoIgyIhggocgCIKgZggmeAiCIAhqhlrWKPorV64kJyfX911cLvf27dvW1tb6CKkZ4/F406dPJxAIxg7ElJSVlZFIJBKJZOxATIlYLOZyuVZWVsYOxMTk5eXZ29sbOwoTU1JSEhoaWq90UFpaqr94ateCEvzkyZNfvHhRVlZW3zdmZmY+fvzY2dlZH1E1YwqF4t27dxgMxtiBmJKCggIymUyn040diCnh8XgVFRUODnB3x/pJTU318vIydhQmJi8vTygUenp6av+W6OhoFxcXvUVUGxQc51ynBw8erFq16v79+8YOxMQwmcwvX74wGAxjB2JKJk2a1LVr14kTJxo7EFNy5cqVw4cPX7582diBmBg0Gi2Xy1EolLEDMSVDhw4dN27ckCFDjB2IVmAfPARBEAQ1QzDBQxAEQVAzBBM8BEEQBDVDMMFDEARBUDMEEzwEQRAENUMwwUMQBEFQMwQTPARBEAQ1QzDB1w2LxWKxLWhFIF3B4XDwudUXFovF4XDGjsLEwN+0hiESicYOwfSY1l8oXOimbgiClJeXM5lMYwdiYkpLSy0sLIwdhYnhcrkkEsmEPkGaArlczuPxzM3NjR2IiYF/oQ3A4XBoNJqpLNAJEzwEQRAENUOwiR6CIAiCmiGY4CEIgiCoGYIJHoIgCIKaIZjgIQiCIKgZggkegiAIgpohmOAhCIIgqBmCCR6CIAiCmiGY4CEIgiCoGYIJHoIgCIKaIZjgIQiCIKgZggkegiAIgpohuAWTRi9evLh7925paamPj8+oUaPUd1769OnT9evXy8rKunXrFhERYcQgmyY2mx0XF5eWltahQ4fBgwcTCARjR9RE5ebmXrx4MTs728XFJTo62s7OTnUKPsM6PXv27MqVKz///LPqiEwmu3LlysuXL1u3bj1gwABbW1sjhtfUfPny5datW5mZmSEhIYMHD1Y/9ejRo7/++otCofTp08fX19dYETZBL1++vHnzJo/HCwwMHDJkCBr9X5XYNLIAAtVk06ZNKBQqMDBwwIABdDrd1dW1oKBAeerOnTsUCsXDw6Nr164YDGbJkiXGDbWpyc7ObtOmjY2NTa9evahUanh4OJ/PN3ZQTdG9e/eoVGrr1q0HDx7s5OREo9Hu3r2rPAWfYZ3Ky8udnJwcHBxUR8Ri8YABA8hkckREhJ2dnZOT0+fPn40YYZNy69YtCoXi7e0dGBgIAJg4caLq1IYNG9BodOfOnX19fQkEQlxcnBHjbFI2b96MQqGcnZ2DgoIAAD169JBKpcpTppIFYIKvQW5uLh6PX7RokfJlXl6era3t+PHjEQRRKBSurq5DhgxRKBQIghw8eBAA8OHDB2OG28RMnDixdevWpaWlCIIkJyeTSKS9e/caO6imyMfHp1u3bmKxGEEQkUjUq1cvJycn5Sn4DOs0YsQIDAajnuCPHj2Kw+GSkpIQBOFyuV5eXiNGjDBegE2IQCBgMBhz5sxRvty3bx8AQPmgMjIyUCjUr7/+qjwVExPDYrFkMpnRYm0y2Gw2BoNZtmyZ8qP+2bNnAIATJ04gJpUFYIKvwaVLlwAAqio7giAzZ850dXVFEOThw4cAgKdPnyqPy+VyS0vLxYsXGyfQpkcgEFAolJ9//ll1ZOjQocHBwUYMqWkqKysDAJw+fVp15Ny5cwCAnJwc+AzrdOjQIRsbm2nTpqkn+J49e0ZGRqpe7ty5k0AgcDgcYwTYtBw5coRIJKoehVQqPXHixKdPnxAEWbt2LY1GU37LRBAkOTkZAHDjxg2jxdpkvHjxAgDw6NEj1RELC4tVq1YhJpUF4CC7Gvj4+Jw9e1a9A+/Dhw9MJlP5AwaD6dSpk/I4Go0OCgr68OGDcQJterKzs/l8fkhIiOpISEgIfD7VodHoM2fOqHfdKX+1zMzM4DOsXVpa2pw5c44ePWptba1+/MOHD1Uemlgs/vr1q8EDbHIeP34cEBBgZmaWlpZ2//59Lpc7duxYd3d3AMCHDx/8/f3xeLzyyrZt21KpVPjLBgBo27YtnU4/fvy4snfs4sWLpaWlXbt2BSaVBWCCr4Gbm9uIESNUL3/++ecHDx7Mnj0bAFBYWMhgMNSHWlhaWhYVFRkhyiapsLAQAGBpaak6YmlpyeVyhUKh8YJqiuh0+siRI1UP6tatW1u3bo2NjTUzM4PPsBZSqXTMmDFTp06NjIxUP65QKEpKSqo8NAAA/NsEABQUFOBwuLCwME9Pz4iICBaLtW3bNuWpwsJC9YcGALCwsIAPDQBAIBBu3Lhx9uxZa2tre3v7YcOGbdmyJTw8HJhUFoAJHgAAsrOzn/yrvLxcdTwlJSU8PHzlypXr168fN24cAEAoFKq+7Srh8fjKykpDR9xUKZOQ+iNS/szn840WU9PGZrNnzJjRt2/fyMjIPXv2APgMa7V06VKZTKY+cl5JIpHI5fLqDw3+bQIASkpK7t27FxISwuPxKisrFy1atGDBgvv37wP4gaaZRCL5448/yGTyvHnz5syZExwcfObMmezsbGBSDw0meAAAOH369LB/vXr1CgAgl8tXr17dsWNHIpH4+vXrJUuWKK+0tbXlcDjq7y0vL4ezcVSUj0L9EZWXl2OxWAsLC+MF1XRduHDB29v78ePHly9fPn/+vHIqJnyGmrx+/Xrbtm0zZ858+fLlkydPsrOzxWLxkydPMjIyiEQinU6v8tDAvw+zhTM3N2/Tps3GjRspFAqRSFyzZo2Tk5NypBH8QNPk4sWLx44dS0xM/OmnnxYtWvT48WMUCrVs2TJgUg8NJngAAFi0aFHBv5TdotOmTdu1a9elS5euXbvWtm1b1ZX29vYCgUDZiKqUkZFhb29vhKCbJOWj+PLli+pIRkaGnZ0dCoUyXlBN1LFjx0aNGjV//vx3794NGDBAdRw+Q00KCgoUCsX06dNDQ0NDQ0OPHTtWUlISGhq6c+dOAIC9vX2Vhwb+fZgtnJ2dnfrvDwqFYrFYpaWloNpDq6ioKCsrgw8NAPDw4UM3NzcXFxflSwwG07NnT2WzhyllAWOP8muKEhMTAQA3b96sforD4ZDJ5H379ilf5uTkoFCoS5cuGTbAJq1Lly4jR45U/iyTyTw8PFTzcyAVPp/PYDA0TZ+Fz7BGcrlcpGbx4sX29vYikUg5O3nZsmWOjo4SiUR58ZQpU9q1a2fUeJuKM2fOUKnUwsJC5cuioiIKhbJ582YEQW7fvg0ASE1NVZ46ceIEDocrKioyWqxNhrLBg81mq46Eh4d37doVMaksABN8Df73v/9hsdixY8fGqFm4cKHy7Pz5883MzI4fP37z5s3AwEBfX1/V6gcQgiCXL19Go9Fr1qx58ODBuHHjzMzMlBNyIHUJCQkAgD59+sR8SzmXCT5DbSxfvlx9mlxmZiaDwRg+fPj9+/c3bdqERqNPnTplxPCaDolE4u7u7uPjc/To0ePHj/v5+Tk4OFRUVCAIolAoAgIC/Pz8rl+/fvr0aQsLixkzZhg73iahpKSExWK1b9/+yJEjFy5cGD16NAqFSkhIUJ41lSwAE3wN1q5d270a5UI3CIIoFIpVq1Z5e3uzWKxRo0apf8WDlM6dOxccHMxkMsPDw1++fGnscJqiuLi46r9j3bt3LysrU14An2GdDh06NHz4cPUjycnJkZGRFhYWgYGBx48fN1ZgTVBJScmYMWMcHR3t7e3HjPl/e/ceFFX5xgH83RuLy225ROAFhVDEJQEHCsPQISEgLBMhxNvWON0AEUojaSbUGf9xzIkGYhooxkAIyMEMRIUcoXKYFLHZAWVbjMiJggFZBNlll/P740z7O7MLxwMLgWe+n7/O2T3v+z7PM8d99vKqKX/++afpqfv37+/evXvJkiWrVq3Kzs42Go3zGOeCcvfu3Z07d3p5ebm4uGzatOny5cumpx6XLiCgKGqefyQAAACA2YZNdgAAADyEBg8AAMBDaPAAAAA8hAYPAADAQ2jwAAAAPIQGDwAAwENo8AAAADyEBg8AAMBDaPAAAAA8hAYPAADAQ2jwAAAAPIQGDwAAwENo8AAAADyEBg8AAMBDaPAAAAA8hAYPAADAQ2jwAAAAPIQGDwAAwENo8AAAADyEBg8AAMBDaPAAAAA8hAYPAADAQ2jwAAAAPIQGDwAAwENo8AAAADwknu8AgFcaGhqKi4snfSogICAnJ+fq1at6vT4qKuo/DowpLy9vYmLiwIED3IcshLBphYWFWq320KFD8x2ItYqLi+vq6jIyMiIiIia9YN4zPXjwYFhYWEJCwiOv/OOPP0pLSw8fPsxx5vm9nQwGw8GDB0+cOCEW4/Wf5/AJHmaTUCgU/6u1tbWmpsZ0KhKJCCHvv//+m2++Ob9BXrt27aeffnrkZQ0NDbt27aKPZzFs5rQzGNLS0tLc3DwrkbCsMtcDW1tb9+3b5+Dg4OLiMtVU1mc644xo9fX1KpWKy5XvvPNOUFAQ95mtv52sSU0sFkul0pMnT1oTADwW8A4OZlNkZGRkZCR9nJ6eXl1d/fXXXzMvOHr0qE6nm4/Qpq27u7u2tpY+nsWwmdPO3ZAZmPEqMxioVquFQmFxcTH9ts/6GGYrsBm4cuVKd3d3XFwc9yHW305WppaVleXn5/f22287OTlZEwYscGjw8J+ys7Mzvab/+OOPhJClS5dWVlb29/fHx8dHRES0tLScP39+bGwsOTk5JCSEvlKv15eXl9+8edPBwSEpKenpp5+2nLmpqUkkEvn4+BQVFUVGRoaHh3MZRQj5/fffy8rKenp6nJ2do6Ki6Dcov/zyS3Nzs06nKy4u3rx5syns69evq1QqpVJpGt7S0nL79u29e/dyidNs2uXLlw8ODpaXl3d0dHh5eb3yyiurVq1iH0I/+M8//1RUVHR2dgYEBCiVSltbW+6FIoQ0NzfX19cPDQ0FBATs3bt30aJFloFNWhbLOtvY2JgNZC40aXa//vrrDz/8QAgpKSmJiIhYuXLlXGTKPaNJC2I22/DwcGVlpUKhCAsLM3sqLy9vz5499DHHW5r5p6CpqUkoFPr7+1dXV6tUKjpNqVRKCLl06ZKtra3pJwyNRtPc3KxUKi1TY6nGpKm5u7uHh4cXFxdnZWVNeocAT1AAcyMtLc3Dw8PsQaVSGR8fTx/v27fv+eefVygUr7/+uq+vr1gsTk1N9fX1VSqVHh4eUqn07t27FEX19/evW7fOzc1t+/btwcHBYrG4sbHRcjmlUpmUlLRixQo3N7ezZ8+yjEpOTt6+fTt93NbWtmjRosWLF2/bto1+WczPz6coqqSkZO3atWKxOD4+/tq1a6aw6+vrCSE3btwwrRsSErJ161aOcZpN29nZ6eXl5enpmZiYqFAoZDLZuXPn2IcolcqgoCCFQrFjx47o6GiRSGTKhWOhTpw4IRQKQ0ND4+LiZDLZc889ZzQazVaZqiyWdTYbyFxoquyqqqqCg4MFAkF8fHxDQ8McZco9o0kLQlFUQEBAbm4uRVFarXb9+vXBwcEDAwNmqzx48EAikahUKvqU4y3N/FOgVCq3bdsWGhqanJwcFRUlEokSEhLop+Lj45VKpWmt0tJSW1tby9RYqjFVahRFFRQUPPvss5a3B/AJGjzMFS4NXiqVdnZ2UhQ1MjIik8k8PT0HBwcpiuro6CCEnD59mqKojIyM5cuX9/X10aMyMzNdXFxMp8yZBQLBZ599Rp+yjGI2+LS0NE9Pz4cPH9Kn0dHRGzdupI+LiorkcrlZ2OPj4+7u7tnZ2fTjv/32GyHku+++4x4nc9qtW7f6+fnRbcNgMCQmJi5btmxsbIxlCP3lgakvHjlyxMbGxmAwcA/gySeffOutt+jjsrIye3v79vZ2s1VYymJWZ7OBTCzZVVRUiMViyyGzmynHjKYqCN3gWbo7RVF1dXWOjo6mrsnxljZr8ISQixcv0qdZWVlisViv11NTN3iz1FiqMVVqFEW1traKRKL79+9bJgW8gU12MJ9CQkLob2hlMllgYGBcXJxcLieErF692tnZeXR0lBBy5syZ9PR0Nzc3eshHH300MDBw9epVy9l8fX3T0tLoY46jjh071tHRQX/xq9frpVLpyMgIS8BisTgpKamqqoo+LS8v9/DwiI2NnVacNKPRWFtbu3//fmdnZ0KISCTKycnp6em5efMmW8kIUSgUL7zwAn28bt06vV5vMBi4ByAQCG7fvt3T00MISUlJGR4e9vf3n1ZZmHWe9exmMVOOGbEURKvVvvjiizdu3Lhw4QKdiJn29nZvb2+h8P8vpFxuaTNr1qyJjo6mjzdv3mwwGPR6PecisVWDJbWnnnrKaDR2dnZyXwgeO2jwMJ8cHBxMxyKRyOyUEKLVavv6+o4fP77sX4GBgYSQv//+23I2b29v+oD7KLlcXldXt3v37rCwMFdX10uXLj0y5pSUFI1G09bWRggpLy/fs2ePWCyeVpy0np6e8fHx1atXmx7x8/MjhHR1dbEH4OXlZToWCATTTbmgoODWrVve3t7PPPPMhx9+OOlLPHtZTHVmMePsmKzMlGNGLAX59NNPBQKB0Wj86quvJp22t7fXrPE/8pa2xNy4wHyvwAV7NVhSc3R0lEgkf/3117SWg8cLNtnBgiaVSoVC4aFDh2JiYpiPL1682PJiGxub6Y5KTU0tKytLT09PTk729/f/4osvGhsb2UNav369t7d3dXW1SCRqb28/e/bsdOOk2dvbE0KYH+kePnxICJHJZOwBTNonuAfw6quvxsTEXL58+cqVK6WlpZ988kljY+OGDRuY17CXxVRnFjPOjsnKTJlYMmIpSERExIULF3Jyco4ePfraa69ZvrOhfzXgntGkpmr8Zib9bom9GiypTUxMGI1Gejcf8BU+wcOCJpVKvb29e3t7A/9lb29fWlpqNBqtHzU+Pl5SUpKdnX3s2LGXXnrJx8fn3r17XKLasWNHVVVVeXl5eHg4/cF0BnG6ubm5uro2NTWZHqGPmZ96ueMYQF9fX2ZmZnd398svv3zq1CmNRiOXy8+dO8e8ZsZlmbvsmGZQapaM+TwPLwAAA61JREFU2AuyceNGqVR65MiRJ5544t1337Wc2dPTs7+/38qMWAwODpqOr1+/bnkBSzXYUxscHJyYmPDw8Ji74GHeocHDQvfee+99/vnnZ86cGR0dvXXr1s6dO8+fP+/u7m79KLFYLJFI2trahoeHx8fHv/zyy4qKir6+vqGhIUKIUCgcGRnRaDRjY2Nmk6ekpHR2dhYUFLzxxhvTjZM5bWZmZn5+fmVl5ejoaEtLS2ZmZmxsrGULZIlkuik7OTkVFRUdPnxYrVZrtdra2tqhoSGFQsFcxWAwsJTF0lThccxujjLlmBFLQUzs7Ozy8/Pr6+u/+eYbsyVCQkIeGe2MLVmy5OLFiz///PPExERNTc23335rmdrY2NhU1WBPTaVS2dnZrVmzZi4ih4Vivnf5AW9x2UUfExNjemrDhg0HDhwwnbq5uRUWFlIUZTAYPv74Y4lEQt+xoaGh9C5llpnZRzF30Z8+fVomk4lEIolEEhsbW1tb6+TkFBQURFHUvXv36O85a2pqzCanKGrt2rV2dnbDw8NcVmRiTqvT6TIyMkw/u8bExPT29rIPMYvk+++/J4TQW9M5BlBdXe3q6kpfI5FIUlNT6U3gzFVYymJZCuZA5uMs2U21i352M+WY0VQFMf01OVpCQoKHhwe9Jd7EYDDI5fKmpib6lOMtbbaLnpkm/fcwHzx4QFGURqPx9fWlowoMDKysrDTtomemxlKNqVKjKOr48eOxsbGWRQM+EVAUNXvvFgDmik6nu3PnjlwuZ268mpVRWq1Wo9GsWLGC3i1F/xNjpt8mBwYGnJ2dTTu8ZitO5rSjo6NqtXrp0qWm1+JHDrEyAJ1O19XVpdPpfHx8HB0dJ12FvSzcw+OYHZepLLOYVqlZMmIpyCPt379fJBKdOnVqWqM4MhgMd+7ccXBwmDRHZqGmqsZUqYWEhHzwwQeJiYlzETYsEGjwAAAzp1arN23a1NXV9RhtWFOpVFu2bFGr1fj/ZvgNv8EDAMzcypUrd+3aVVhYON+BTENubm5eXh66O++hwQMAWCU3N9fsH+FfyAwGQ3Jy8pYtW+Y7EJhz+IoeAACAh/AJHgAAgIfQ4AEAAHgIDR4AAICH0OABAAB4CA0eAACAh9DgAQAAeAgNHgAAgIfQ4AEAAHgIDR4AAICH0OABAAB4CA0eAACAh9DgAQAAeAgNHgAAgIfQ4AEAAHgIDR4AAICH0OABAAB4CA0eAACAh9DgAQAAeAgNHgAAgIfQ4AEAAHjof4+n8obC2oxzAAAAAElFTkSuQmCC" /><!-- --></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

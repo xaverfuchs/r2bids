@@ -4,3 +4,11 @@
 ^README\.Rmd$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^context$
+^Testing$
+^TODO$
+^example_bids$
+^scribble\.R$
+^develop_package\.R$
+^\.Rhistory$
+^\.DS_Store$

@@ -1,0 +1,231 @@
+---
+title: "BIDS conversion example with physiological data"
+author: "Dr. Xaver Fuchs"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{C_Example_with_physiology_data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup, message = FALSE}
+library(r2bids)
+library(dplyr)
+```
+
+This vignette shows how to store continuous physiological recordings in BIDS, using skin temperature recordings
+as an example. The same steps work for other recordings that are sampled at a constant rate, for example heart rate,
+skin conductance or respiration.
+
+We will go through these steps:
+
+1. Load and inspect the example data
+2. Add the start of the task
+3. Check the data
+4. Describe the recordings (metadata)
+5. Write the BIDS files
+6. Read the data back into R
+
+## How BIDS stores physiological data
+
+Physiological recordings are stored differently from behavioral data. For each recording there are two files:
+
+- `..._physio.tsv.gz`: the samples, one row per sample and one column per recorded signal. The file is compressed
+  and has **no header row**.
+- `..._physio.json`: the description of the file. Three fields are required:
+  - `SamplingFrequency`: the number of samples per second (in Hz).
+  - `StartTime`: the time of the first sample in seconds, relative to the start of the task. It is negative if the
+    recording started before the task.
+  - `Columns`: the names of the columns of the `.tsv.gz` file.
+
+The time of each sample is not stored in the data file. It follows from `StartTime` and `SamplingFrequency`:
+sample number *n* (counting from 0) was taken at `StartTime + n / SamplingFrequency` seconds. This is why BIDS needs
+the samples within one file to be evenly spaced.
+
+## Step 1: Load and inspect the example data
+
+The package contains skin temperature recordings of three participants (see `?B082Data`). Loading `B082Data` gives
+two data sets: `TemperatureData` with the recordings and `StartTimes` with the start of the experiment for each
+participant.
+
+```{r}
+data(B082Data)
+head(TemperatureData)
+StartTimes
+```
+
+The recordings are in long format: one row per sample and sensor. This is the usual format when data come from a
+recording device, and it is the format `write_physio_tsv()` expects.
+
+Before converting, it is worth looking at how the sensors were sampled. For each participant and sensor, we compute
+the number of samples, the start of the recording and the interval between samples:
+
+```{r}
+TemperatureData %>%
+  group_by(participant, bodypart) %>%
+  summarise(samples = n(),
+            first_sample = min(timestamp),
+            interval_s = median(diff(as.numeric(sort(timestamp)))),
+            .groups = "drop")
+```
+
+This shows two things that are typical for real recordings:
+
+- **Each sensor has its own start time.** The loggers were started by hand one after the other, so their samples do
+  not line up. We therefore store each sensor in its own file. BIDS uses the `recording-<label>` part of the file
+  name for this, for example `recording-lefthand`.
+- **The loggers took one sample every 5 seconds (0.2 Hz).** We do not need to specify this anywhere:
+  `write_physio_tsv()` computes the sampling frequency from the time stamps. It is stored separately for every file,
+  so recordings with different sampling rates (for example after changing the logger settings during a study) can be
+  stored in the same data set.
+
+## Step 2: Add the start of the task
+
+To compute `StartTime`, we need to know when the task started. The start times come from the program that ran the
+experiment (PsychoPy), so they are in a separate data set. We add them to the recordings with a join, so that every
+row carries the start time of its participant:
+
+```{r}
+physio_data <- left_join(TemperatureData, StartTimes, by = "participant")
+head(physio_data)
+```
+
+If you do not know when the task started, you can skip this step. `StartTime` is then set to 0, which means that
+the time is counted from the first sample of each recording.
+
+## Step 3: Check the data
+
+The file names are built from the labels of the participant, the session, the task and the recording. In BIDS,
+these labels may only contain letters and numbers.
+
+We first add two columns:
+
+- `session`: every subject needs a session folder for the Austrian NeuroCloud (ANC), even if there is only one
+  session. Our participants have one session each.
+- `recording`: the label of each sensor in the file name. We create it from `bodypart`, without the space.
+
+```{r}
+physio_data <- physio_data %>%
+  mutate(session = 1,
+         recording = recode(bodypart,
+                            "left hand" = "lefthand",
+                            "right hand" = "righthand",
+                            "neck" = "neck"))
+```
+
+Then we check the data with `check_task_data()`, as for behavioral data. The participant identifiers
+(for example "B082_VP03") contain an underscore, which is not allowed in BIDS labels. The function removes it and
+warns about it:
+
+```{r}
+physio_data <- check_task_data(physio_data, participant_col = "participant", session_col = "session")
+head(physio_data)
+```
+
+## Step 4: Describe the recordings (metadata)
+
+The metadata describes the recorded values. It is added to every `_physio.json` file. Besides the description and
+units of the temperature column, we add the name of the task, the type of recording (`"generic"` for all
+physiological recordings except eye tracking) and a description of the device. The BIDS validator recommends
+`TaskName` and `PhysioType`; the other fields are optional.
+
+```{r}
+meta_data_physio <- create_meta_data()
+
+meta_data_physio <- add_meta_data(meta_data_physio, "TaskName", "tactile")
+meta_data_physio <- add_meta_data(meta_data_physio, "PhysioType", "generic")
+
+meta_data_physio <- add_meta_data(meta_data_physio, "temp",
+                                  Description = "Skin temperature",
+                                  Units = "degC")
+
+meta_data_physio <- add_meta_data(meta_data_physio, "Manufacturer", "Maxim Integrated Products")
+meta_data_physio <- add_meta_data(meta_data_physio, "ManufacturersModelName", "iButton DS1922L")
+meta_data_physio <- add_meta_data(meta_data_physio, "Description",
+  paste("Skin temperature recorded with cableless loggers at a resolution of 0.0625 degC.",
+        "The loggers were attached during the instruction phase, before the experiment began."))
+```
+
+## Step 5: Write the BIDS files
+
+`write_physio_tsv()` works like `write_task_tsv()`: the file name variables decide which rows go into which file.
+Here, one file is written per participant, session and recording. The task is not a column in the data, so we give
+its label directly (`"tactile" = "task"`).
+
+```{r}
+bids_dir <- file.path(tempdir(), "example_bids_physio")
+
+write_physio_tsv(physio_data, bids_dir = bids_dir,
+                 value_cols = "temp",
+                 time_col = "timestamp",
+                 task_start_col = "starttime",
+                 meta_data = meta_data_physio,
+                 filename_variables = c("participant_id", "session", "tactile" = "task", "recording"))
+```
+
+For participant B082_VP03, we now have three pairs of files, one per sensor:
+
+```{r}
+list.files(file.path(bids_dir, "sub-B082VP03"), recursive = TRUE)
+```
+
+The JSON file of the left hand shows the sampling frequency, the start time and the description:
+
+```{r}
+json_file <- file.path(bids_dir, "sub-B082VP03", "ses-01", "beh",
+                       "sub-B082VP03_ses-01_task-tactile_recording-lefthand_physio.json")
+cat(readLines(json_file), sep = "\n")
+```
+
+The left-hand logger of this participant was started 1189 seconds (about 20 minutes) before the task began, so
+`StartTime` is -1189.
+
+Before uploading a data set, check it with the [BIDS validator](https://bids-standard.github.io/bids-validator/).
+A complete data set also needs the files at the top level, such as `dataset_description.json`, `README.md` and
+`participants.tsv` (see vignette A).
+
+## Step 6: Read the data back into R
+
+`read_bids()` reads physiological data with `data_type = "physio"`. To get the recording label as a column, we add
+the `recording-` prefix to the file name variables:
+
+```{r}
+imported <- read_bids(bids_dir, data_type = "physio",
+                      filename_prefixes = c("sub-", "ses-", "recording-"),
+                      filename_variables = c("participant", "session", "recording"))
+head(imported$physio_data)
+```
+
+The warning about the missing `participants.tsv` file is expected here, because we have only written the physiological
+data in this example.
+
+The column `time` is the time of each sample in seconds, relative to the start of the task. This makes it easy to
+compare the recordings of different participants, for example the left hand of all participants:
+
+```{r, fig.width = 7, fig.height = 4}
+left_hand <- imported$physio_data %>% filter(recording == "recording-lefthand")
+
+plot(NULL, xlim = range(left_hand$time) / 60, ylim = range(left_hand$temp, na.rm = TRUE),
+     xlab = "Time relative to the start of the task (minutes)", ylab = "Skin temperature (degC)",
+     main = "Left hand")
+abline(v = 0, lty = 2)
+participants <- unique(left_hand$participant)
+for (i in seq_along(participants)) {
+  one <- left_hand %>% filter(participant == participants[i])
+  lines(one$time / 60, one$temp, col = i)
+}
+legend("topleft", legend = participants, col = seq_along(participants), lty = 1, bty = "n")
+```
+
+```{r, include = FALSE}
+# clean up
+unlink(bids_dir, recursive = TRUE)
+```

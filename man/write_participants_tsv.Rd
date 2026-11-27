@@ -2,7 +2,7 @@
 % Please edit documentation in R/write_participants_tsv.R
 \name{write_participants_tsv}
 \alias{write_participants_tsv}
-\title{Create BIDS-compliant behavioral data files}
+\title{Create a BIDS-compliant participants file}
 \usage{
 write_participants_tsv(
   data,
@@ -24,7 +24,8 @@ write_participants_tsv(
 This function does not return anything but writes files to the output directory.
 }
 \description{
-This function  generates a participants file (\code{participants.tsv}) or another kind of tsv with information in tabular format.
+This function generates a participants file (\code{participants.tsv}) or another kind of tsv with information in tabular format.
+Repeated identical rows are written only once. Missing values are written as \code{n/a}, as required by BIDS.
 }
 \examples{
 example_participant_data <- data.frame(participant_id = c("sub-1", "sub-1", "sub-2", "sub-2"),
@@ -32,5 +33,5 @@ example_participant_data <- data.frame(participant_id = c("sub-1", "sub-1", "sub
                    sex = c('m', 'm', 'f', 'f'))
 write_participants_tsv(example_participant_data, bids_dir = "example_bids")
 #clean up
-unlink("example_bids/", recursive = T)
+unlink("example_bids/", recursive = TRUE)
 }

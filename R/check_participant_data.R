@@ -3,12 +3,15 @@
 #' @param data A data frame that contains the participant data to be bids-converted.
 #' @param participant_col Name of the column containing participant IDs (default is "participant_id").
 #' @param sex_col Name of the column containing sex information, if any (default is NULL, assuming there is no sex column).
+#' @param age_col Name of the column containing the age of the participants, if any (default is NULL, assuming there is no age column).
 #' @param ignore_cols Character vector with variable names to ignore. Sometimes the function will not rename the data in a desirable way (for example when special characters DO have a meaning in a factor). In this case you can ignore variables and rename/recode them manually instead.
 #'
 #' @description
 #' This function checks that certain requirements are met by the data set, including variable names in snake_case,
-#' and valid participant IDs description. The function can optionally also check for proper sex encoding ("m", "f", or "o"). It attempts to convert invalid data and
-#' outputs warnings or errors if issues arise.
+#' and valid participant IDs description. Participant labels may only contain letters and numbers; other characters
+#' (for example the underscore in "B082_VP01") are removed with a warning. The function can optionally also check for proper sex encoding ("m", "f", or "o"). It attempts to convert invalid data and
+#' outputs warnings or errors if issues arise. It also warns if a participant has different values in different rows
+#' (for example two different ages), because participants.tsv needs exactly one row per participant.
 #'
 #' @return A checked and possibly adjusted data frame with the appropriate formatting.
 #'
@@ -32,14 +35,13 @@ check_participant_data <- function(data, participant_col = "participant_id", sex
     message(paste("renamed variable:", participant_col, "-> participant_id"))
   }
 
+  # Labels may only contain letters and numbers; other characters are removed with a warning
   ids_stripped <- gsub("^sub-", "", data[["participant_id"]])
-  if (any(!grepl("^[a-zA-Z0-9]+$", ids_stripped))) {
-    stop("The participant identifier column must be alphanumeric (except for 'sub-' prefix).")
-  }
+  ids_cleaned <- clean_bids_label(ids_stripped, "participant")
 
-  if (any(data[["participant_id"]] == ids_stripped)) {
-    renamed_ids <- paste("sub-", ids_stripped, sep = "")
-    message(paste("renamed ids to", paste(head(unique(renamed_ids)), collapse = ", "), "..."))
+  if (any(data[["participant_id"]] != paste0("sub-", ids_cleaned))) {
+    renamed_ids <- paste("sub-", ids_cleaned, sep = "")
+    message(paste("renamed ids to", paste(utils::head(unique(renamed_ids)), collapse = ", "), "..."))
     data[["participant_id"]] <- renamed_ids
   }
 
@@ -87,6 +89,9 @@ check_participant_data <- function(data, participant_col = "participant_id", sex
       message(paste("renamed variable:", renamed_cols_df[i, "original"], "->", renamed_cols_df[i, "renamed"]))
     }
   }
+
+  message("\nStep 4: checking that each participant has only one set of values")
+  warn_conflicting_participants(data)
 
   return(data)
 }

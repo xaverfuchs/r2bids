@@ -13,7 +13,8 @@ print_data_structure(...)
 This function does not return anything but prints a summary of included variables to the console.
 }
 \description{
-This function creates a BIDS-compliant JSON meta_data file for the task data.
+This function prints the variables of one or more data sets with their type and their values
+(unique values for text and factors, the range for numbers). This shows what needs to be declared in the metadata.
 }
 \examples{
 example_task_data <- data.frame(participant_id = c("sub-001", "sub-002"), session = c("ses-01", "ses-01"), dv_var=c(0.564, 2.123))
