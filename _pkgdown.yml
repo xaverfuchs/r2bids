@@ -5,3 +5,37 @@ figures:
   dev: ragg::agg_png
   dpi: 96
 
+
+reference:
+- title: Check the data
+  contents:
+  - check_task_data
+  - check_participant_data
+  - print_data_structure
+  - to_snake_case
+- title: Describe the variables (metadata)
+  contents:
+  - create_meta_data
+  - add_meta_data
+  - check_meta_data
+- title: Write BIDS files
+  contents:
+  - write_task_tsv
+  - write_physio_tsv
+  - write_participants_tsv
+  - write_meta_data
+- title: Read BIDS files
+  contents:
+  - read_bids
+- title: Example data
+  contents:
+  - B006Data
+  - B082Data
+
+articles:
+- title: Examples
+  navbar: Examples
+  contents:
+  - A_Example_with_toy_data
+  - B_Example_with_real_data
+  - C_Example_with_physiology_data

@@ -1,75 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/404.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/LICENSE-text.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/LICENSE.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/articles/A_Example_with_toy_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/articles/B_Example_with_real_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/articles/index.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/authors.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/index.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/B006Data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/add_meta_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/check_input_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/check_meta_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/check_participant_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/check_task_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/create_meta_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/index.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/print_data_structure.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/read_bids.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/to_snake_case.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/write_bids.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/write_meta_data.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/write_metadata.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/write_participants_tsv.html</loc>
-  </url>
-  <url>
-    <loc>https://xaverfuchs.github.io/r2bids/reference/write_task_tsv.html</loc>
-  </url>
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>https://xaverfuchs.github.io/r2bids/404.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/LICENSE-text.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/LICENSE.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/articles/A_Example_with_toy_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/articles/B_Example_with_real_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/articles/C_Example_with_physiology_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/articles/index.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/authors.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/index.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/news/index.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/B006Data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/B082Data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/add_meta_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/check_input_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/check_meta_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/check_participant_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/check_task_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/create_meta_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/index.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/print_data_structure.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/read_bids.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/to_snake_case.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_bids.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_meta_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_metadata.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_participants_tsv.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_task_tsv.html</loc></url>
 </urlset>
+

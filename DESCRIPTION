@@ -1,10 +1,13 @@
 Package: r2bids
-Title: Convert R data frames with behavioral data to the Brain Imaging Data Structure (BIDS) format
-Version: 0.0.3
+Title: Convert Behavioral and Physiological Data Between R and the Brain Imaging Data Structure (BIDS)
+Version: 0.1.0
 Authors@R: 
     person(given="Xaver", family="Fuchs", email="xaver.fuchs@plus.ac.at", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-7690-8969"))
-Description: This package provides simple convenience functions to facilitate storing sets of behavioral data into the BIDS format.
+Description: Simple convenience functions to store behavioral data (in a trial structure),
+    physiological recordings (such as skin temperature) and participant information from R data frames
+    in the Brain Imaging Data Structure (BIDS) format, together with the metadata describing them.
+    The data are checked and adjusted to BIDS conventions on the way, and BIDS data can be read back into R.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -20,7 +23,8 @@ Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-URL: https://xaverfuchs.github.io/r2bids/
+URL: https://xaverfuchs.github.io/r2bids/, https://github.com/xaverfuchs/r2bids
+BugReports: https://github.com/xaverfuchs/r2bids/issues
 Depends: 
     R (>= 3.5.0)
 LazyData: true
