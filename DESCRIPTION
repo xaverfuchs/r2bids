@@ -1,6 +1,6 @@
 Package: r2bids
 Title: Convert Behavioral and Physiological Data Between R and the Brain Imaging Data Structure (BIDS)
-Version: 0.1.0.9000
+Version: 0.2.0
 Authors@R: 
     person(given="Xaver", family="Fuchs", email="xaver.fuchs@plus.ac.at", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-7690-8969"))
