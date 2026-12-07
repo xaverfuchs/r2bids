@@ -256,18 +256,18 @@ write_physio_tsv(physio_data, bids_dir = bids_dir,
                  meta_data = meta_data_physio,
                  filename_variables = c("participant_id", "session", "tactile" = "task", "recording"))
 #> Variable task does not exist in the data and will be imputed as tactile
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP03/ses-01/beh
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-lefthand_physio.tsv.gz
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-neck_physio.tsv.gz
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-righthand_physio.tsv.gz
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP04/ses-01/beh
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-lefthand_physio.tsv.gz
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-neck_physio.tsv.gz
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-righthand_physio.tsv.gz
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP05/ses-01/beh
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP05/ses-01/beh/sub-B082VP05_ses-01_task-tactile_recording-lefthand_physio.tsv.gz
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP05/ses-01/beh/sub-B082VP05_ses-01_task-tactile_recording-neck_physio.tsv.gz
-#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpHTkNPJ/example_bids_physio/sub-B082VP05/ses-01/beh/sub-B082VP05_ses-01_task-tactile_recording-righthand_physio.tsv.gz
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP03/ses-01/beh
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-lefthand_physio.tsv.gz
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-neck_physio.tsv.gz
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP03/ses-01/beh/sub-B082VP03_ses-01_task-tactile_recording-righthand_physio.tsv.gz
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP04/ses-01/beh
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-lefthand_physio.tsv.gz
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-neck_physio.tsv.gz
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP04/ses-01/beh/sub-B082VP04_ses-01_task-tactile_recording-righthand_physio.tsv.gz
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP05/ses-01/beh
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP05/ses-01/beh/sub-B082VP05_ses-01_task-tactile_recording-lefthand_physio.tsv.gz
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP05/ses-01/beh/sub-B082VP05_ses-01_task-tactile_recording-neck_physio.tsv.gz
+#> Physio data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpvbLu3k/example_bids_physio/sub-B082VP05/ses-01/beh/sub-B082VP05_ses-01_task-tactile_recording-righthand_physio.tsv.gz
 ```
 
 For participant B082_VP03, we now have three pairs of files, one per
@@ -328,18 +328,18 @@ name variables:
 
 imported <- read_bids(bids_dir, data_type = "physio",
                       filename_prefixes = c("sub-", "ses-", "recording-"),
-                      filename_variables = c("participant", "session", "recording"))
+                      filename_variables = c("participant_id", "session", "recording"))
 #> Task data loaded from all task files.
-#> Warning in read_bids(bids_dir, data_type = "physio", filename_prefixes =
-#> c("sub-", : No participants.tsv file found in the BIDS directory.
+#> Warning in read_participants(): No participants.tsv file found in the BIDS
+#> directory.
 head(imported$physio_data)
-#>    participant session          recording  time   temp
-#> 1 sub-B082VP03  ses-01 recording-lefthand -1189 20.796
-#> 2 sub-B082VP03  ses-01 recording-lefthand -1184 20.796
-#> 3 sub-B082VP03  ses-01 recording-lefthand -1179 20.796
-#> 4 sub-B082VP03  ses-01 recording-lefthand -1174 20.858
-#> 5 sub-B082VP03  ses-01 recording-lefthand -1169 20.921
-#> 6 sub-B082VP03  ses-01 recording-lefthand -1164 20.983
+#>   participant_id session          recording  time   temp
+#> 1   sub-B082VP03  ses-01 recording-lefthand -1189 20.796
+#> 2   sub-B082VP03  ses-01 recording-lefthand -1184 20.796
+#> 3   sub-B082VP03  ses-01 recording-lefthand -1179 20.796
+#> 4   sub-B082VP03  ses-01 recording-lefthand -1174 20.858
+#> 5   sub-B082VP03  ses-01 recording-lefthand -1169 20.921
+#> 6   sub-B082VP03  ses-01 recording-lefthand -1164 20.983
 ```
 
 The warning about the missing `participants.tsv` file is expected here,
@@ -357,9 +357,9 @@ plot(NULL, xlim = range(left_hand$time) / 60, ylim = range(left_hand$temp, na.rm
      xlab = "Time relative to the start of the task (minutes)", ylab = "Skin temperature (degC)",
      main = "Left hand")
 abline(v = 0, lty = 2)
-participants <- unique(left_hand$participant)
+participants <- unique(left_hand$participant_id)
 for (i in seq_along(participants)) {
-  one <- left_hand %>% filter(participant == participants[i])
+  one <- left_hand %>% filter(participant_id == participants[i])
   lines(one$time / 60, one$temp, col = i)
 }
 legend("topleft", legend = participants, col = seq_along(participants), lty = 1, bty = "n")

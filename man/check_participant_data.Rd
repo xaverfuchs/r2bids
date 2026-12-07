@@ -19,7 +19,7 @@ check_participant_data(
 
 \item{sex_col}{Name of the column containing sex information, if any (default is NULL, assuming there is no sex column).}
 
-\item{age_col}{Name of the column containing the age of the participants, if any (default is NULL, assuming there is no age column).}
+\item{age_col}{Name of the column containing the age of the participants, if any (default is NULL, assuming there is no age column). Ages above 89 are set to 89 with a warning, so that very old participants cannot be identified.}
 
 \item{ignore_cols}{Character vector with variable names to ignore. Sometimes the function will not rename the data in a desirable way (for example when special characters DO have a meaning in a factor). In this case you can ignore variables and rename/recode them manually instead.}
 }

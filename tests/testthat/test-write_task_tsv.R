@@ -21,14 +21,14 @@ test_that("include_variables keeps a filename variable in the file (bug 5)", {
   expect_equal(header, "task\trt")
 })
 
-test_that("a single path variable (no sessions) works (bug 6)", {
+test_that("a single path variable (no sessions) works, with a warning about the missing session folder (bug 6)", {
   dir <- new_bids_dir()
   data <- data.frame(participant_id = "sub-1", rt = 1)
-  suppressMessages(write_task_tsv(data, dir,
+  expect_warning(suppressMessages(write_task_tsv(data, dir,
     filename_prefixes = c("sub-", "task-"),
     filename_variables = c("participant_id", "a" = "task"),
     path_prefixes = "sub-",
-    path_variables = "participant_id"))
+    path_variables = "participant_id")), "no session folder")
 
   expect_equal(list.files(dir, recursive = TRUE), "sub-1/beh/sub-1_task-a_beh.tsv")
 })

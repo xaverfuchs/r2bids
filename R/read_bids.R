@@ -2,15 +2,18 @@
 #'
 #' @param bids_dir The root directory of the BIDS data set.
 #' @param data_type A string defining the data_type for the task files. In BIDS it is usually "events" or "beh" (the default) for "behavior".
-#'   Use "physio" to read physiological recordings written with [write_physio_tsv()].
+#'   Use "physio" to read physiological recordings written with [write_physio_tsv()], and "phenotype" to read
+#'   questionnaires written with [write_phenotype_tsv()].
 #' @param filename_prefixes A character string defining the variables that are contained in the data file name and that should then appear as columns in the data. Default is c("sub-", "ses-") assuming that the file name will at least contain the participant code and the session.
-#' @param filename_variables A character string defining how the variables defined in 'filename_prefixes' should be called in the data Default is c("participant", "session").
+#' @param filename_variables A character string defining how the variables defined in 'filename_prefixes' should be called in the data. Default is c("participant_id", "session"), the same names the check and write functions use.
 #' @param strip_prefixes Defines whether or not prefixes like "sub-" should be stripped or maintained. Default is FALSE which would maintain the prefixes.
-#' @param keywords A vector of keywords that appear in the file names of the task files to identify them. This can be used when there are multiple sessions or tasks that you want to read separately.
+#' @param keywords A vector of keywords that appear in the file names of the task (or questionnaire) files to identify them. This can be used when there are multiple sessions or tasks that you want to read separately.
 #'
 #' @return A list containing the participant data and the task data. With `data_type = "physio"`, the second element
 #'   is called `physio_data` and contains one row per sample, with a column `time` (seconds relative to the start of
-#'   the task, computed from `StartTime` and `SamplingFrequency`) and the recorded values.
+#'   the task, computed from `StartTime` and `SamplingFrequency`) and the recorded values. With
+#'   `data_type = "phenotype"`, the second element is called `phenotype` and is a list with one data frame per
+#'   questionnaire, named after the files (for example `phenotype$stai`).
 #' @export
 #'
 #' @description
@@ -19,12 +22,14 @@
 #' Missing values written as `n/a` (BIDS) or `NA` are read as `NA`. If files contain different columns,
 #' they are combined and the missing columns are filled with `NA`.
 #'
-#' Note that the participant column is called "participant" by default (see `filename_variables`).
+#' The participant column is called "participant_id" by default, as in the check and write functions, so that data
+#' written with this package are read back with the same column names. Use `filename_variables` to choose other names.
+#' (Up to version 0.1.0 the default was "participant".)
 #'
 #' Physiological recordings (`data_type = "physio"`) are read from the compressed `_physio.tsv.gz` files; the column
 #' names and the timing are taken from the `_physio.json` file next to each data file. To get the recording label as a
 #' column, add it to the file name variables, for example
-#' `filename_prefixes = c("sub-", "ses-", "recording-")` and `filename_variables = c("participant", "session", "recording")`.
+#' `filename_prefixes = c("sub-", "ses-", "recording-")` and `filename_variables = c("participant_id", "session", "recording")`.
 #'
 #' @examples
 #' example_task_data <- data.frame(participant_id = c("sub-1", "sub-1", "sub-2", "sub-2"),
@@ -59,7 +64,7 @@
 #' #clean up
 #' unlink("example_bids/", recursive = TRUE)
 
-read_bids <- function(bids_dir, data_type="beh", filename_prefixes=c("sub-", "ses-"), filename_variables=c("participant", "session"), strip_prefixes=F, keywords=NULL) {
+read_bids <- function(bids_dir, data_type="beh", filename_prefixes=c("sub-", "ses-"), filename_variables=c("participant_id", "session"), strip_prefixes=F, keywords=NULL) {
 
   # Settings for reading BIDS tsv files:
   # - "n/a" is missing (and "NA", which older versions of r2bids wrote)
@@ -89,6 +94,47 @@ read_bids <- function(bids_dir, data_type="beh", filename_prefixes=c("sub-", "se
 
     time <- sidecar$StartTime + (seq_len(nrow(physio_data)) - 1) / sidecar$SamplingFrequency
     return(data.frame(time = time, physio_data, check.names = FALSE))
+  }
+
+  # Read participants.tsv (used for all data types)
+  read_participants <- function() {
+    participants_file <- file.path(bids_dir, "participants.tsv")
+    if (!file.exists(participants_file)) {
+      warning("No participants.tsv file found in the BIDS directory.")
+      return(list()) # empty object
+    }
+    participants_data <- tryCatch({
+      read_tsv_file(participants_file)
+    }, error = function(e) {
+      stop(paste("Error: Failed to read participants.tsv file. Reason:", e$message))
+    })
+    message("Participants data loaded from: ", participants_file)
+    return(participants_data)
+  }
+
+  # Questionnaires: one file per questionnaire in the phenotype/ folder, returned as a list of data frames
+  if (data_type == "phenotype") {
+    phenotype_files <- list.files(file.path(bids_dir, "phenotype"), pattern = "\\.tsv$", full.names = TRUE)
+    for (i in keywords) {
+      phenotype_files <- phenotype_files[grep(i, basename(phenotype_files))]
+    }
+    if (length(phenotype_files) == 0) {
+      warning("No questionnaire files found in the phenotype/ folder.")
+    }
+
+    phenotype_data <- list()
+    for (file in phenotype_files) {
+      measurement_tool <- sub("\\.tsv$", "", basename(file))
+      phenotype_data[[measurement_tool]] <- read_tsv_file(file)
+    }
+    if (length(phenotype_files) > 0) {
+      message("Questionnaire data loaded: ", paste(names(phenotype_data), collapse = ", "))
+    }
+
+    return(list(
+      participants = read_participants(),
+      phenotype = phenotype_data
+    ))
   }
 
   # Physiological data are stored differently: compressed files without header,
@@ -175,19 +221,7 @@ read_bids <- function(bids_dir, data_type="beh", filename_prefixes=c("sub-", "se
   }
 
   # Read the participants.tsv file
-  participants_file <- file.path(bids_dir, "participants.tsv")
-  if (!file.exists(participants_file)) {
-    participants_data <- list() #empty object
-    warning("No participants.tsv file found in the BIDS directory.")
-  } else {
-    participants_data <- tryCatch({
-      read_tsv_file(participants_file)
-    }, error = function(e) {
-      stop(paste("Error: Failed to read participants.tsv file. Reason:", e$message))
-    })
-
-    message("Participants data loaded from: ", participants_file)
-  }
+  participants_data <- read_participants()
 
   # Return a list with participants data and the task data (or the physio data)
   if (is_physio) {

@@ -203,7 +203,8 @@ data_loaded$participants
 data_loaded$task_data
 ```
 
-We can see that it contains the same data as generated in Step 1.
+We can see that it contains the same data as generated in Step 1, with the same column names as the checked data
+(for example `participant_id`).
 
 ```{r, include = FALSE}
 # clean up

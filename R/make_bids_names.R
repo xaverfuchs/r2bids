@@ -33,6 +33,13 @@ make_bids_names <- function(data, filename_prefixes, filename_variables, path_pr
     stop("Error: The numbers of path prefixes and variables need to match")
   }
 
+  # BIDS allows data sets without session folders, but some repositories require one
+  if (!"ses-" %in% path_prefixes) {
+    warning(paste("There is no session folder (\"ses-\") in the folder structure. This is valid BIDS,",
+                  "but some repositories require a session folder, even if there is only one session."),
+            call. = FALSE)
+  }
+
   # Check that all variables are actually in the data and impute if they are not (for example for task)
   all_variables <- c(path_variables, filename_variables)
   for (i in 1:length(all_variables)) {

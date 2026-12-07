@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2bids</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -23,6 +23,7 @@
     <li><a class="dropdown-item" href="../articles/A_Example_with_toy_data.html">BIDS conversion example with toy data</a></li>
     <li><a class="dropdown-item" href="../articles/B_Example_with_real_data.html">BIDS conversion example with data from a tactile perception study (B006)</a></li>
     <li><a class="dropdown-item" href="../articles/C_Example_with_physiology_data.html">BIDS conversion example with physiological data</a></li>
+    <li><a class="dropdown-item" href="../articles/D_Example_with_ratings_and_questionnaires.html">BIDS conversion example with ratings and questionnaires</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -39,6 +40,31 @@
       <small>Source: <a href="https://github.com/xaverfuchs/r2bids/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="r2bids-development-version">r2bids (development version)<a class="anchor" aria-label="anchor" href="#r2bids-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-change-development-version">Breaking change<a class="anchor" aria-label="anchor" href="#breaking-change-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/read_bids.html">read_bids()</a></code> now names the participant column <code>participant_id</code> by default (before: <code>participant</code>), the same name the check and write functions use. Data written with the package are now read back with the same column names. To get the old name, use <code>read_bids(..., filename_variables = c("participant", "session"))</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>Questionnaires: <code><a href="../reference/write_phenotype_tsv.html">write_phenotype_tsv()</a></code> writes questionnaire data to the <code>phenotype/</code> folder (<code>&lt;measurement_tool&gt;.tsv</code> with one row per participant, and a JSON file with <code>MeasurementToolMetadata</code> and the column descriptions). Participants listed in <code>participants.tsv</code> without questionnaire data get <code>n/a</code> rows; participants missing from <code>participants.tsv</code> give a warning. Questionnaires given in several sessions are written to <code>&lt;measurement_tool&gt;_ses-&lt;label&gt;.tsv</code>.</li>
+<li>
+<code>read_bids(data_type = "phenotype")</code> reads all questionnaires back, as a list with one data frame per questionnaire.</li>
+<li>
+<code><a href="../reference/write_task_tsv.html">write_task_tsv()</a></code> and <code><a href="../reference/write_physio_tsv.html">write_physio_tsv()</a></code> warn when there is no session folder (<code>ses-</code>), because some repositories require one.</li>
+<li>
+<code><a href="../reference/write_dataset_description.html">write_dataset_description()</a></code> writes <code>dataset_description.json</code> (name, BIDS version, data set type, authors and any further BIDS fields such as <code>Funding</code>, <code>EthicsApprovals</code> or <code>License</code>).</li>
+<li>
+<code>write_meta_data(data_type = "participants")</code> adds standard annotations (Neurobagel) to <code>participant_id</code>, <code>age</code> and <code>sex</code>, which make a data set searchable by participant characteristics, for example in the Austrian NeuroCloud. <code><a href="../reference/write_phenotype_tsv.html">write_phenotype_tsv()</a></code> adds the annotation of <code>participant_id</code>. Both can be switched off with <code>annotations = FALSE</code>.</li>
+<li>
+<code><a href="../reference/write_phenotype_tsv.html">write_phenotype_tsv()</a></code> now always writes the JSON file of a questionnaire.</li>
+<li>
+<code><a href="../reference/check_participant_data.html">check_participant_data()</a></code> sets ages above 89 to 89, with a warning, so that very old participants cannot be identified.</li>
+<li>The example data <code>B082Data</code> now also contain ratings (<code>Ratings</code>), the items of the Hospital Anxiety and Depression Scale (<code>HADS</code>) and age and sex (<code>Demo</code>). New vignette “D_Example_with_ratings_and_questionnaires”.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="r2bids-010">r2bids 0.1.0<a class="anchor" aria-label="anchor" href="#r2bids-010"></a></h2>
 <div class="section level3">

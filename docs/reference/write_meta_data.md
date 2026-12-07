@@ -1,7 +1,9 @@
 # Write BIDS JSON Metadata
 
 This function creates a BIDS-compliant JSON metadata file for the task
-data.
+data or the participant data. For participant data, `participant_id`,
+`age` and `sex` are annotated with standard terms (see the argument
+`annotations`).
 
 ## Usage
 
@@ -10,7 +12,8 @@ write_meta_data(
   meta_data,
   bids_dir,
   task_name = NULL,
-  data_type = c("beh", "participants")
+  data_type = c("beh", "participants"),
+  annotations = TRUE
 )
 ```
 
@@ -36,6 +39,16 @@ write_meta_data(
 
   The data type to include in the JSON filename. Can be "beh" (the
   default), "participants" or any other prefix.
+
+- annotations:
+
+  Only for `data_type = "participants"`: if TRUE (the default),
+  annotations are added to the descriptions of `participant_id`, `age`
+  and `sex`, so that the data set can be searched by participant
+  characteristics (Neurobagel annotations, used for example by the
+  Austrian NeuroCloud). Descriptions, units and levels you give are
+  kept; existing annotations are not changed. `participant_id` is added
+  if it is not described.
 
 ## Value
 

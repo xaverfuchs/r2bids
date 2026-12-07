@@ -84,7 +84,8 @@ write_physio_tsv(
 
 - path_prefixes:
 
-  Prefixes of the folders. Default is c("sub-", "ses-").
+  Prefixes of the folders. Default is c("sub-", "ses-"). Without "ses-",
+  a warning reminds you that some repositories require a session folder.
 
 - path_variables:
 

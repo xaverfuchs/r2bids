@@ -42,7 +42,9 @@ check_participant_data(
 - age_col:
 
   Name of the column containing the age of the participants, if any
-  (default is NULL, assuming there is no age column).
+  (default is NULL, assuming there is no age column). Ages above 89 are
+  set to 89 with a warning, so that very old participants cannot be
+  identified.
 
 - ignore_cols:
 

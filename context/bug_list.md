@@ -29,7 +29,7 @@ Found by code review on 2026-11-19 and confirmed by running the code (R 4.3.3). 
 | 14 | `check_task_data` | Only numeric sessions allowed; BIDS allows labels like `ses-pre` | fixed |
 | 15 | `check_participant_data`, `write_participants_tsv` | Duplicate participants with different values are not caught: `participants.tsv` gets two rows for `sub-1` | fixed |
 | 16 | `read_bids` | A file without `ses-` in its name gets session `NA` silently | fixed |
-| 17 | `read_bids` | Names the column `participant`, rest of the package uses `participant_id`. Kept for backward compatibility; now documented | fixed |
+| 17 | `read_bids` | Names the column `participant`, rest of the package uses `participant_id`. Kept for backward compatibility; now documented. Default changed to `participant_id` after 0.1.0 | fixed |
 
 ## Documentation and housekeeping
 

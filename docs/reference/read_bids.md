@@ -7,15 +7,17 @@ values written as `n/a` (BIDS) or `NA` are read as `NA`. If files
 contain different columns, they are combined and the missing columns are
 filled with `NA`.
 
-Note that the participant column is called "participant" by default (see
-`filename_variables`).
+The participant column is called "participant_id" by default, as in the
+check and write functions, so that data written with this package are
+read back with the same column names. Use `filename_variables` to choose
+other names. (Up to version 0.1.0 the default was "participant".)
 
 Physiological recordings (`data_type = "physio"`) are read from the
 compressed `_physio.tsv.gz` files; the column names and the timing are
 taken from the `_physio.json` file next to each data file. To get the
 recording label as a column, add it to the file name variables, for
 example `filename_prefixes = c("sub-", "ses-", "recording-")` and
-`filename_variables = c("participant", "session", "recording")`.
+`filename_variables = c("participant_id", "session", "recording")`.
 
 ## Usage
 
@@ -24,7 +26,7 @@ read_bids(
   bids_dir,
   data_type = "beh",
   filename_prefixes = c("sub-", "ses-"),
-  filename_variables = c("participant", "session"),
+  filename_variables = c("participant_id", "session"),
   strip_prefixes = F,
   keywords = NULL
 )
@@ -41,7 +43,9 @@ read_bids(
   A string defining the data_type for the task files. In BIDS it is
   usually "events" or "beh" (the default) for "behavior". Use "physio"
   to read physiological recordings written with
-  [`write_physio_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.md).
+  [`write_physio_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.md),
+  and "phenotype" to read questionnaires written with
+  [`write_phenotype_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_phenotype_tsv.md).
 
 - filename_prefixes:
 
@@ -53,8 +57,9 @@ read_bids(
 - filename_variables:
 
   A character string defining how the variables defined in
-  'filename_prefixes' should be called in the data Default is
-  c("participant", "session").
+  'filename_prefixes' should be called in the data. Default is
+  c("participant_id", "session"), the same names the check and write
+  functions use.
 
 - strip_prefixes:
 
@@ -63,9 +68,9 @@ read_bids(
 
 - keywords:
 
-  A vector of keywords that appear in the file names of the task files
-  to identify them. This can be used when there are multiple sessions or
-  tasks that you want to read separately.
+  A vector of keywords that appear in the file names of the task (or
+  questionnaire) files to identify them. This can be used when there are
+  multiple sessions or tasks that you want to read separately.
 
 ## Value
 
@@ -73,7 +78,10 @@ A list containing the participant data and the task data. With
 `data_type = "physio"`, the second element is called `physio_data` and
 contains one row per sample, with a column `time` (seconds relative to
 the start of the task, computed from `StartTime` and
-`SamplingFrequency`) and the recorded values.
+`SamplingFrequency`) and the recorded values. With
+`data_type = "phenotype"`, the second element is called `phenotype` and
+is a list with one data frame per questionnaire, named after the files
+(for example `phenotype$stai`).
 
 ## Examples
 
@@ -103,11 +111,11 @@ read_bids(bids_dir = "example_bids")
 #> list()
 #> 
 #> $task_data
-#>   participant session response_time
-#> 1       sub-1   ses-1           100
-#> 2       sub-1   ses-2           200
-#> 3       sub-2   ses-1           150
-#> 4       sub-2   ses-2           180
+#>   participant_id session response_time
+#> 1          sub-1   ses-1           100
+#> 2          sub-1   ses-2           200
+#> 3          sub-2   ses-1           150
+#> 4          sub-2   ses-2           180
 #> 
 #clean up
 unlink("example_bids/", recursive = TRUE)
@@ -148,11 +156,11 @@ read_bids(bids_dir = "example_bids", keywords="decisiontask")
 #> list()
 #> 
 #> $task_data
-#>   participant session accuracy
-#> 1       sub-1   ses-1     0.60
-#> 2       sub-1   ses-2     0.95
-#> 3       sub-2   ses-1     0.98
-#> 4       sub-2   ses-2     0.67
+#>   participant_id session accuracy
+#> 1          sub-1   ses-1     0.60
+#> 2          sub-1   ses-2     0.95
+#> 3          sub-2   ses-1     0.98
+#> 4          sub-2   ses-2     0.67
 #> 
 
 #clean up

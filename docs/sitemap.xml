@@ -5,6 +5,7 @@
 <url><loc>https://xaverfuchs.github.io/r2bids/articles/A_Example_with_toy_data.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/articles/B_Example_with_real_data.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/articles/C_Example_with_physiology_data.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/articles/D_Example_with_ratings_and_questionnaires.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/articles/index.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/authors.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/index.html</loc></url>
@@ -22,9 +23,11 @@
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/read_bids.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/to_snake_case.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/write_bids.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_dataset_description.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/write_meta_data.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/write_metadata.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/write_participants_tsv.html</loc></url>
+<url><loc>https://xaverfuchs.github.io/r2bids/reference/write_phenotype_tsv.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.html</loc></url>
 <url><loc>https://xaverfuchs.github.io/r2bids/reference/write_task_tsv.html</loc></url>
 </urlset>

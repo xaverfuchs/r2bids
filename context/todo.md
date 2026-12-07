@@ -46,11 +46,38 @@ Tick items off with `[x]`. Newest decisions go in `goals_and_principles.md`.
 - [x] Tests (`tests/testthat/test-physio.R`) + vignette C
 - [ ] Xaver: evaluate vignette C and how the functions feel; refine
 - [x] Version bumped to `0.1.0`
-- [ ] Xaver: release 0.1.0: `devtools::check()`, `pkgdown::build_site()`, commit, push, tag `v0.1.0`, push tag
+- [x] Xaver: release 0.1.0 (tagged `v0.1.0`)
+
+## Version 0.2.0 (planned 2026-11-30, from the first real study conversion)
+
+Order: small to large. Each step with tests, documentation and NEWS entry.
+
+1. [x] Sessions: writers warn when there is no session folder in the path. Generic wording (not ANC-specific):
+   no session folder; some repositories require one. Warning only, no error.
+2. [x] `read_bids()` default name of the participant column changed to `participant_id` (breaking, in NEWS);
+   vignettes, README and tests updated.
+3. [x] Questionnaires in `phenotype/`: new function `write_phenotype_tsv()` (one file per questionnaire, one row per
+   participant, JSON with `MeasurementToolMetadata`); `read_bids()` reads `phenotype/` back (one data frame per
+   questionnaire); check that all participants are in `participants.tsv`; ANC conventions (`n/a` rows for missing
+   participants, `<tool>_ses-<label>.tsv` for repeated questionnaires).
+   Ratings at baseline and after each block are task data (`task-ratings`, `_beh.tsv`, one row per time point;
+   validated with the BIDS validator, no errors), not phenotype.
+   Done: writing, reading (`read_bids(data_type = "phenotype")`), tests; validator: no errors.
+   Done 2026-12-07: `participant_id` in the phenotype JSON gets the ANC annotation; the JSON is always written.
+4. [x] Participant metadata for the ANC: `check_participant_data()` caps ages above 89 (warning);
+   `write_meta_data(data_type = "participants")` adds the Neurobagel annotations for `participant_id`, `age`, `sex`.
+   Done 2026-12-07 (structure from the ANC handbook, see `bids_anc_requirements.md`); internal helper
+   `add_neurobagel_annotations()`; switch off with `annotations = FALSE`.
+5. [x] Top-level files: `write_dataset_description()` writes `dataset_description.json` (Name, BIDSVersion, DatasetType, Authors, Funding,
+   EthicsApprovals, ...). `README.md` and `CITATION.cff` stay with the ANC templates.
+6. [x] Vignette D: questionnaires and ratings with the B082 participants (ratings as `task-ratings`, one
+   questionnaire in `phenotype/`, `dataset_description.json`, check with the BIDS validator).
+   Example data in `B082Data.rda`: `Ratings`, `HADS` (14 items, no sum scores), `Demo`. Item descriptions are
+   paraphrases (HADS wording is copyrighted). Questionnaire TermURL: snomed:445991008. Validator: no errors.
+7. [ ] NEWS, README (Limitations), `context/`; version `0.2.0`.
 
 ## Later
-- [ ] Event-based format (`_events.tsv`, root `task-<name>_events.json`)
-- [ ] ANC root files: `dataset_description.json`, `README.md`, `CITATION.cff`
-- [ ] Neurobagel annotations in `participants.json`; age capped at 89
-- [ ] Enforce a `ses-` folder even with only one session (ANC)
-- [ ] Questionnaire data in `phenotype/`
+- [ ] Event files (`_events.tsv` with `onset`, `duration`; root `task-<name>_events.json`): not required by the ANC
+  (`_beh.tsv` is accepted). `write_task_tsv(data_type = "events")` already writes them; missing: check of
+  `onset`/`duration`, reading back, documentation.
+- [ ] HED annotations

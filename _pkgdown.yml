@@ -22,8 +22,10 @@ reference:
   contents:
   - write_task_tsv
   - write_physio_tsv
+  - write_phenotype_tsv
   - write_participants_tsv
   - write_meta_data
+  - write_dataset_description
 - title: Read BIDS files
   contents:
   - read_bids
@@ -39,3 +41,4 @@ articles:
   - A_Example_with_toy_data
   - B_Example_with_real_data
   - C_Example_with_physiology_data
+  - D_Example_with_ratings_and_questionnaires

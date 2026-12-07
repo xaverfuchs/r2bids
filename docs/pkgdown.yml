@@ -5,7 +5,8 @@ articles:
   A_Example_with_toy_data: A_Example_with_toy_data.html
   B_Example_with_real_data: B_Example_with_real_data.html
   C_Example_with_physiology_data: C_Example_with_physiology_data.html
-last_built: 2026-11-27T14:23Z
+  D_Example_with_ratings_and_questionnaires: D_Example_with_ratings_and_questionnaires.html
+last_built: 2026-12-07T13:30Z
 urls:
   reference: https://xaverfuchs.github.io/r2bids/reference
   article: https://xaverfuchs.github.io/r2bids/articles

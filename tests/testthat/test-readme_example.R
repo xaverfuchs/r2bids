@@ -42,7 +42,10 @@ test_that("README example writes and reads back the same data", {
 
   result <- suppressMessages(read_bids(dir))
   expect_equal(nrow(result$task_data), 6)
-  expect_equal(names(result$task_data), c("participant", "session", "response_time", "accuracy"))
+  expect_equal(names(result$task_data), c("participant_id", "session", "response_time", "accuracy"))
   expect_equal(sort(result$task_data$response_time), sort(task_data$ResponseTime))
   expect_equal(nrow(result$participants), 3)
+
+  # The participant column has the same name after writing and reading
+  expect_equal(sort(unique(result$task_data$participant_id)), sort(unique(task_checked$participant_id)))
 })

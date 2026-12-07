@@ -38,7 +38,8 @@
 #' @param filename_variables Variables providing the labels for the file names. Default is
 #'   c("participant_id", "session", "task", "recording"). As in [write_task_tsv()], a named vector can give a value
 #'   for variables that are not in the data, for example c("participant_id", "session", "tactile"="task", "recording").
-#' @param path_prefixes Prefixes of the folders. Default is c("sub-", "ses-").
+#' @param path_prefixes Prefixes of the folders. Default is c("sub-", "ses-"). Without "ses-", a warning reminds you
+#'   that some repositories require a session folder.
 #' @param path_variables Variables providing the folder labels. Default is c("participant_id", "session").
 #'
 #' @return This function does not return anything but writes files to the output directory.

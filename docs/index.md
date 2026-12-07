@@ -16,8 +16,11 @@ The package handles:
 - **Physiological recordings** sampled at a constant rate (for example
   skin temperature, heart rate or respiration), written as
   `_physio.tsv.gz` files.
+- **Questionnaires** (one row per participant), written to the
+  `phenotype/` folder.
 - **Participant information**, written as `participants.tsv`.
-- **Metadata** describing the variables, written as JSON files.
+- **Metadata** describing the variables and the data set, written as
+  JSON files.
 
 It checks and fixes common problems on the way (variable names,
 participant and session labels, missing values) and reads BIDS data back
@@ -55,11 +58,15 @@ The typical workflow has five steps:
     compares it with the data.
 3.  **Write** the files:
     [`write_task_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_task_tsv.md),
-    [`write_physio_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.md)
+    [`write_physio_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.md),
+    [`write_phenotype_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_phenotype_tsv.md)
     and
     [`write_participants_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_participants_tsv.md).
 4.  **Write** the metadata:
-    [`write_meta_data()`](https://xaverfuchs.github.io/r2bids/reference/write_meta_data.md).
+    [`write_meta_data()`](https://xaverfuchs.github.io/r2bids/reference/write_meta_data.md)
+    for the variables and
+    [`write_dataset_description()`](https://xaverfuchs.github.io/r2bids/reference/write_dataset_description.md)
+    for the data set as a whole.
 5.  **Read** the data back into R:
     [`read_bids()`](https://xaverfuchs.github.io/r2bids/reference/read_bids.md).
 
@@ -98,11 +105,11 @@ list.files(bids_dir, recursive = TRUE)
 
 # 5. Read the data back
 read_bids(bids_dir)$task_data
-#>   participant session response_time
-#> 1       sub-1  ses-01           350
-#> 2       sub-1  ses-02           415
-#> 3       sub-2  ses-01           400
-#> 4       sub-2  ses-02           372
+#>   participant_id session response_time
+#> 1          sub-1  ses-01           350
+#> 2          sub-1  ses-02           415
+#> 3          sub-2  ses-01           400
+#> 4          sub-2  ses-02           372
 ```
 
 ## Documentation
@@ -119,6 +126,10 @@ The vignettes walk through complete examples:
 - [C: Example with physiological
   data](https://xaverfuchs.github.io/r2bids/articles/C_Example_with_physiology_data.html):
   skin temperature recordings (included as `B082Data`).
+- [D: Example with ratings and
+  questionnaires](https://xaverfuchs.github.io/r2bids/articles/D_Example_with_ratings_and_questionnaires.html):
+  ratings given during an experiment, a questionnaire, and a complete
+  small data set.
 
 All functions are described on the [package
 website](https://xaverfuchs.github.io/r2bids/reference/) and in the R
@@ -129,18 +140,18 @@ The changes between versions are listed in the
 
 ## Limitations
 
-*r2bids* writes the data files and their metadata, but not yet a
-complete data set ready for upload. In particular:
+*r2bids* writes the data files, their metadata and
+`dataset_description.json`. Some parts of a data set are not covered:
 
-- The files at the top level of a data set, such as
-  `dataset_description.json`, `README.md` and `CITATION.cff`, have to be
-  written by hand. The ANC provides templates for them.
+- `README.md` and `CITATION.cff` at the top level of a data set have to
+  be written by hand. Repositories often provide templates for them (the
+  ANC does).
 - Behavioral data are written as `_beh.tsv` files. Event files
   (`_events.tsv`, with `onset` and `duration` columns) are not supported
   yet.
-- Questionnaire data (the `phenotype/` folder) are not supported yet.
-- The ANC requires annotations of `participants.json` for its search
-  service (Neurobagel). These have to be added by hand.
+- Standard annotations (Neurobagel) are added automatically for
+  `participant_id`, `age` and `sex`. Other participant columns, such as
+  a diagnosis, have to be annotated by hand.
 
 Before uploading, check the data set with the [BIDS
 validator](https://bids-standard.github.io/bids-validator/).

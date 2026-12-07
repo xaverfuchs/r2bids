@@ -8,7 +8,7 @@ read_bids(
   bids_dir,
   data_type = "beh",
   filename_prefixes = c("sub-", "ses-"),
-  filename_variables = c("participant", "session"),
+  filename_variables = c("participant_id", "session"),
   strip_prefixes = F,
   keywords = NULL
 )
@@ -17,20 +17,23 @@ read_bids(
 \item{bids_dir}{The root directory of the BIDS data set.}
 
 \item{data_type}{A string defining the data_type for the task files. In BIDS it is usually "events" or "beh" (the default) for "behavior".
-Use "physio" to read physiological recordings written with \code{\link[=write_physio_tsv]{write_physio_tsv()}}.}
+Use "physio" to read physiological recordings written with \code{\link[=write_physio_tsv]{write_physio_tsv()}}, and "phenotype" to read
+questionnaires written with \code{\link[=write_phenotype_tsv]{write_phenotype_tsv()}}.}
 
 \item{filename_prefixes}{A character string defining the variables that are contained in the data file name and that should then appear as columns in the data. Default is c("sub-", "ses-") assuming that the file name will at least contain the participant code and the session.}
 
-\item{filename_variables}{A character string defining how the variables defined in 'filename_prefixes' should be called in the data Default is c("participant", "session").}
+\item{filename_variables}{A character string defining how the variables defined in 'filename_prefixes' should be called in the data. Default is c("participant_id", "session"), the same names the check and write functions use.}
 
 \item{strip_prefixes}{Defines whether or not prefixes like "sub-" should be stripped or maintained. Default is FALSE which would maintain the prefixes.}
 
-\item{keywords}{A vector of keywords that appear in the file names of the task files to identify them. This can be used when there are multiple sessions or tasks that you want to read separately.}
+\item{keywords}{A vector of keywords that appear in the file names of the task (or questionnaire) files to identify them. This can be used when there are multiple sessions or tasks that you want to read separately.}
 }
 \value{
 A list containing the participant data and the task data. With \code{data_type = "physio"}, the second element
 is called \code{physio_data} and contains one row per sample, with a column \code{time} (seconds relative to the start of
-the task, computed from \code{StartTime} and \code{SamplingFrequency}) and the recorded values.
+the task, computed from \code{StartTime} and \code{SamplingFrequency}) and the recorded values. With
+\code{data_type = "phenotype"}, the second element is called \code{phenotype} and is a list with one data frame per
+questionnaire, named after the files (for example \code{phenotype$stai}).
 }
 \description{
 This function searches the BIDS directory for all task-related \code{.tsv} files and reads the data into R.
@@ -38,12 +41,14 @@ It handles cases where session folders are present as well as cases where there 
 Missing values written as \code{n/a} (BIDS) or \code{NA} are read as \code{NA}. If files contain different columns,
 they are combined and the missing columns are filled with \code{NA}.
 
-Note that the participant column is called "participant" by default (see \code{filename_variables}).
+The participant column is called "participant_id" by default, as in the check and write functions, so that data
+written with this package are read back with the same column names. Use \code{filename_variables} to choose other names.
+(Up to version 0.1.0 the default was "participant".)
 
 Physiological recordings (\code{data_type = "physio"}) are read from the compressed \verb{_physio.tsv.gz} files; the column
 names and the timing are taken from the \verb{_physio.json} file next to each data file. To get the recording label as a
 column, add it to the file name variables, for example
-\code{filename_prefixes = c("sub-", "ses-", "recording-")} and \code{filename_variables = c("participant", "session", "recording")}.
+\code{filename_prefixes = c("sub-", "ses-", "recording-")} and \code{filename_variables = c("participant_id", "session", "recording")}.
 }
 \examples{
 example_task_data <- data.frame(participant_id = c("sub-1", "sub-1", "sub-2", "sub-2"),

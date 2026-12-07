@@ -1,15 +1,24 @@
-# Skin temperature data from the experiment B082
+# Skin temperature, ratings and questionnaire data from the experiment B082
 
-Skin temperature recordings of three participants from the experiment
-B082. The file `B082Data.rda` contains two data sets, which are loaded
-together with `data(B082Data)`:
+Data of three participants from the experiment B082. The file
+`B082Data.rda` contains five data sets, which are loaded together with
+`data(B082Data)`:
 
-- `TemperatureData`: the temperature recordings, in long format (one row
-  per sample and sensor).
+- `TemperatureData`: the skin temperature recordings, in long format
+  (one row per sample and sensor).
 
 - `StartTimes`: the start time of the experiment for each participant,
   taken from the time stamps of the PsychoPy program that ran the
   experiment.
+
+- `Ratings`: ratings of ongoing hand pain and of hand (dis)ownership,
+  before the experiment and after each block, in long format (one row
+  per rating).
+
+- `HADS`: the items of the Hospital Anxiety and Depression Scale (HADS),
+  one row per participant.
+
+- `Demo`: age and sex of the participants.
 
 ## Format
 
@@ -41,6 +50,57 @@ together with `data(B082Data)`:
 
   Date and time of the start of the experiment (POSIXct)
 
+`Ratings`: a tibble with 60 rows and 5 variables:
+
+- participant:
+
+  Participant identifier
+
+- timepoint:
+
+  When the rating was given: "baseline" (before the experiment) or after
+  the block with the condition "uncrossed", "crossed", "bothleft" or
+  "bothright"
+
+- scale:
+
+  What was rated: "pain" or "disownership"
+
+- hand:
+
+  The rated hand: "LH" (left) or "RH" (right)
+
+- rating:
+
+  The rating from 0 to 10 (stored as text)
+
+`HADS`: a tibble with 3 rows and 15 variables:
+
+- participant:
+
+  Participant identifier
+
+- hads01_a_tense, ..., hads14_d_leisure:
+
+  The 14 HADS items, scored 0 to 3, in the original order. The letter
+  after the item number gives the subscale: "a" = anxiety, "d" =
+  depression. One participant did not fill in the questionnaire (all
+  values missing).
+
+`Demo`: a tibble with 3 rows and 3 variables:
+
+- participant:
+
+  Participant identifier
+
+- sex:
+
+  Sex of the participant ("female")
+
+- age:
+
+  Age in years
+
 ## Source
 
 Data collected in a behavioral neuroscience experiment by Xaver Fuchs.
@@ -61,7 +121,29 @@ The loggers were started by hand one after the other, so each logger has
 its own start time. The loggers recorded one sample every 5 seconds (0.2
 Hz).
 
+Before the experiment and before any tactile stimulation, participants
+rated their ongoing hand pain separately for each hand on an 11-point
+numerical rating scale (0 = no pain, 10 = worst imaginable pain), in
+response to the question "How severe is the pain in your hand?". They
+then rated hand (dis)ownership with the question "Do you experience your
+hand as strange or as not belonging to your body?" (0 = completely part
+of my body, 10 = completely like a foreign body). Both ratings were
+repeated after each block.
+
+The HADS (Zigmond & Snaith, 1983) has 14 items, seven for anxiety and
+seven for depression, each scored from 0 to 3. The values are scored so
+that higher values always mean more symptoms (items with reversed
+wording are already recoded), so the items of a subscale can simply be
+added up.
+
+## References
+
+Zigmond, A. S., & Snaith, R. P. (1983). The Hospital Anxiety and
+Depression Scale. Acta Psychiatrica Scandinavica, 67(6), 361-370.
+
 ## See also
 
-[`write_physio_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.md)
-and the vignette "C_Example_with_physiology_data".
+[`write_physio_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_physio_tsv.md),
+[`write_phenotype_tsv()`](https://xaverfuchs.github.io/r2bids/reference/write_phenotype_tsv.md)
+and the vignettes "C_Example_with_physiology_data" and
+"D_Example_with_ratings_and_questionnaires".

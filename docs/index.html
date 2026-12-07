@@ -16,8 +16,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Convert Behavioral and Physiological Data Between R and the Brain Imaging Data Structure (BIDS)">
-<meta name="description" content="Simple convenience functions to store behavioral data (in a trial structure), physiological recordings (such as skin temperature) and participant information from R data frames in the Brain Imaging Data Structure (BIDS) format, together with the metadata describing them. The data are checked and adjusted to BIDS conventions on the way, and BIDS data can be read back into R.">
-<meta property="og:description" content="Simple convenience functions to store behavioral data (in a trial structure), physiological recordings (such as skin temperature) and participant information from R data frames in the Brain Imaging Data Structure (BIDS) format, together with the metadata describing them. The data are checked and adjusted to BIDS conventions on the way, and BIDS data can be read back into R.">
+<meta name="description" content="Simple convenience functions to store behavioral data (in a trial structure), physiological recordings (such as skin temperature), questionnaires and participant information from R data frames in the Brain Imaging Data Structure (BIDS) format, together with the metadata describing them and the description of the data set. The data are checked and adjusted to BIDS conventions on the way, and BIDS data can be read back into R.">
+<meta property="og:description" content="Simple convenience functions to store behavioral data (in a trial structure), physiological recordings (such as skin temperature), questionnaires and participant information from R data frames in the Brain Imaging Data Structure (BIDS) format, together with the metadata describing them and the description of the data set. The data are checked and adjusted to BIDS conventions on the way, and BIDS data can be read back into R.">
 <meta property="og:image" content="https://xaverfuchs.github.io/r2bids/logo.png">
 </head>
 <body>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">r2bids</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +46,7 @@
     <li><a class="dropdown-item" href="articles/A_Example_with_toy_data.html">BIDS conversion example with toy data</a></li>
     <li><a class="dropdown-item" href="articles/B_Example_with_real_data.html">BIDS conversion example with data from a tactile perception study (B006)</a></li>
     <li><a class="dropdown-item" href="articles/C_Example_with_physiology_data.html">BIDS conversion example with physiological data</a></li>
+    <li><a class="dropdown-item" href="articles/D_Example_with_ratings_and_questionnaires.html">BIDS conversion example with ratings and questionnaires</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -78,9 +79,11 @@
 <li>
 <strong>Physiological recordings</strong> sampled at a constant rate (for example skin temperature, heart rate or respiration), written as <code>_physio.tsv.gz</code> files.</li>
 <li>
+<strong>Questionnaires</strong> (one row per participant), written to the <code>phenotype/</code> folder.</li>
+<li>
 <strong>Participant information</strong>, written as <code>participants.tsv</code>.</li>
 <li>
-<strong>Metadata</strong> describing the variables, written as JSON files.</li>
+<strong>Metadata</strong> describing the variables and the data set, written as JSON files.</li>
 </ul>
 <p>It checks and fixes common problems on the way (variable names, participant and session labels, missing values) and reads BIDS data back into R.</p>
 <div class="section level2">
@@ -102,9 +105,9 @@
 <li>
 <strong>Describe</strong> the variables: <code><a href="reference/create_meta_data.html">create_meta_data()</a></code> and <code><a href="reference/add_meta_data.html">add_meta_data()</a></code> build the metadata, <code><a href="reference/check_meta_data.html">check_meta_data()</a></code> compares it with the data.</li>
 <li>
-<strong>Write</strong> the files: <code><a href="reference/write_task_tsv.html">write_task_tsv()</a></code>, <code><a href="reference/write_physio_tsv.html">write_physio_tsv()</a></code> and <code><a href="reference/write_participants_tsv.html">write_participants_tsv()</a></code>.</li>
+<strong>Write</strong> the files: <code><a href="reference/write_task_tsv.html">write_task_tsv()</a></code>, <code><a href="reference/write_physio_tsv.html">write_physio_tsv()</a></code>, <code><a href="reference/write_phenotype_tsv.html">write_phenotype_tsv()</a></code> and <code><a href="reference/write_participants_tsv.html">write_participants_tsv()</a></code>.</li>
 <li>
-<strong>Write</strong> the metadata: <code><a href="reference/write_meta_data.html">write_meta_data()</a></code>.</li>
+<strong>Write</strong> the metadata: <code><a href="reference/write_meta_data.html">write_meta_data()</a></code> for the variables and <code><a href="reference/write_dataset_description.html">write_dataset_description()</a></code> for the data set as a whole.</li>
 <li>
 <strong>Read</strong> the data back into R: <code><a href="reference/read_bids.html">read_bids()</a></code>.</li>
 </ol>
@@ -141,11 +144,11 @@
 <span></span>
 <span><span class="co"># 5. Read the data back</span></span>
 <span><span class="fu"><a href="reference/read_bids.html">read_bids</a></span><span class="op">(</span><span class="va">bids_dir</span><span class="op">)</span><span class="op">$</span><span class="va">task_data</span></span>
-<span><span class="co">#&gt;   participant session response_time</span></span>
-<span><span class="co">#&gt; 1       sub-1  ses-01           350</span></span>
-<span><span class="co">#&gt; 2       sub-1  ses-02           415</span></span>
-<span><span class="co">#&gt; 3       sub-2  ses-01           400</span></span>
-<span><span class="co">#&gt; 4       sub-2  ses-02           372</span></span></code></pre></div>
+<span><span class="co">#&gt;   participant_id session response_time</span></span>
+<span><span class="co">#&gt; 1          sub-1  ses-01           350</span></span>
+<span><span class="co">#&gt; 2          sub-1  ses-02           415</span></span>
+<span><span class="co">#&gt; 3          sub-2  ses-01           400</span></span>
+<span><span class="co">#&gt; 4          sub-2  ses-02           372</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
@@ -158,18 +161,20 @@
 <a href="https://xaverfuchs.github.io/r2bids/articles/B_Example_with_real_data.html">B: Example with real data</a>: the same workflow with data from a tactile perception study (included in the package as <code>B006Data</code>).</li>
 <li>
 <a href="https://xaverfuchs.github.io/r2bids/articles/C_Example_with_physiology_data.html">C: Example with physiological data</a>: skin temperature recordings (included as <code>B082Data</code>).</li>
+<li>
+<a href="https://xaverfuchs.github.io/r2bids/articles/D_Example_with_ratings_and_questionnaires.html">D: Example with ratings and questionnaires</a>: ratings given during an experiment, a questionnaire, and a complete small data set.</li>
 </ul>
 <p>All functions are described on the <a href="https://xaverfuchs.github.io/r2bids/reference/">package website</a> and in the R help (for example <code><a href="reference/write_physio_tsv.html">?write_physio_tsv</a></code>). The changes between versions are listed in the <a href="https://xaverfuchs.github.io/r2bids/news/">changelog</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
 </h2>
-<p><em>r2bids</em> writes the data files and their metadata, but not yet a complete data set ready for upload. In particular:</p>
+<p><em>r2bids</em> writes the data files, their metadata and <code>dataset_description.json</code>. Some parts of a data set are not covered:</p>
 <ul>
-<li>The files at the top level of a data set, such as <code>dataset_description.json</code>, <code>README.md</code> and <code>CITATION.cff</code>, have to be written by hand. The ANC provides templates for them.</li>
+<li>
+<code>README.md</code> and <code>CITATION.cff</code> at the top level of a data set have to be written by hand. Repositories often provide templates for them (the ANC does).</li>
 <li>Behavioral data are written as <code>_beh.tsv</code> files. Event files (<code>_events.tsv</code>, with <code>onset</code> and <code>duration</code> columns) are not supported yet.</li>
-<li>Questionnaire data (the <code>phenotype/</code> folder) are not supported yet.</li>
-<li>The ANC requires annotations of <code>participants.json</code> for its search service (Neurobagel). These have to be added by hand.</li>
+<li>Standard annotations (Neurobagel) are added automatically for <code>participant_id</code>, <code>age</code> and <code>sex</code>. Other participant columns, such as a diagnosis, have to be annotated by hand.</li>
 </ul>
 <p>Before uploading, check the data set with the <a href="https://bids-standard.github.io/bids-validator/" class="external-link">BIDS validator</a>.</p>
 </div>

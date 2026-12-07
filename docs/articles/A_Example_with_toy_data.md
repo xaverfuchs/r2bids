@@ -173,22 +173,22 @@ write_task_tsv(data = task_data_checked, bids_dir = output_dir,
                filename_prefixes = c("sub-", "ses-", "task-"),
                filename_variables = c("participant_id", "session", "reaction" = "task"))
 #> Variable task does not exist in the data and will be imputed as reaction
-#> Main BIDS directory successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-1/ses-01/beh
-#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-1/ses-01/beh/sub-1_ses-01_task-reaction_beh.tsv
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-2/ses-01/beh
-#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-2/ses-01/beh/sub-2_ses-01_task-reaction_beh.tsv
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-3/ses-01/beh
-#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-3/ses-01/beh/sub-3_ses-01_task-reaction_beh.tsv
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-1/ses-02/beh
-#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-1/ses-02/beh/sub-1_ses-02_task-reaction_beh.tsv
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-2/ses-02/beh
-#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-2/ses-02/beh/sub-2_ses-02_task-reaction_beh.tsv
-#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-3/ses-02/beh
-#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/sub-3/ses-02/beh/sub-3_ses-02_task-reaction_beh.tsv
+#> Main BIDS directory successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-1/ses-01/beh
+#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-1/ses-01/beh/sub-1_ses-01_task-reaction_beh.tsv
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-2/ses-01/beh
+#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-2/ses-01/beh/sub-2_ses-01_task-reaction_beh.tsv
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-3/ses-01/beh
+#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-3/ses-01/beh/sub-3_ses-01_task-reaction_beh.tsv
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-1/ses-02/beh
+#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-1/ses-02/beh/sub-1_ses-02_task-reaction_beh.tsv
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-2/ses-02/beh
+#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-2/ses-02/beh/sub-2_ses-02_task-reaction_beh.tsv
+#> Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-3/ses-02/beh
+#> Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/sub-3/ses-02/beh/sub-3_ses-02_task-reaction_beh.tsv
 
 write_participants_tsv(data = participant_data_checked, bids_dir = output_dir)
-#> Participants data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/participants.tsv
+#> Participants data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/participants.tsv
 ```
 
 You should find a directory now containing the desired files.
@@ -296,9 +296,9 @@ of the task data; only then does the JSON file apply to these files.
 ``` r
 
 write_meta_data(meta_data = meta_data_task, bids_dir = output_dir, task_name = task_name, data_type = "beh")
-#> Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/task-reaction_beh.json
+#> Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/task-reaction_beh.json
 write_meta_data(meta_data = meta_data_participants, bids_dir = output_dir, data_type = "participants")
-#> Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/participants.json
+#> Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/participants.json
 ```
 
 Two JSON files should have been added to the directory.
@@ -312,7 +312,7 @@ Once the files are created, you can load them again with the function
 
 data_loaded <- read_bids(bids_dir = output_dir)
 #> Task data loaded from all task files.
-#> Participants data loaded from: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpSrkDg8/example_bids/participants.tsv
+#> Participants data loaded from: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmptoBSpJ/example_bids/participants.tsv
 ```
 
 The output is a list with the participant data and the task data.
@@ -329,13 +329,15 @@ data_loaded$participants
 ``` r
 
 data_loaded$task_data
-#>   participant session response_time accuracy
-#> 1       sub-1  ses-01           350        1
-#> 2       sub-1  ses-02           415        1
-#> 3       sub-2  ses-01           400        0
-#> 4       sub-2  ses-02           372        1
-#> 5       sub-3  ses-01           375        1
-#> 6       sub-3  ses-02           401        1
+#>   participant_id session response_time accuracy
+#> 1          sub-1  ses-01           350        1
+#> 2          sub-1  ses-02           415        1
+#> 3          sub-2  ses-01           400        0
+#> 4          sub-2  ses-02           372        1
+#> 5          sub-3  ses-01           375        1
+#> 6          sub-3  ses-02           401        1
 ```
 
-We can see that it contains the same data as generated in Step 1.
+We can see that it contains the same data as generated in Step 1, with
+the same column names as the checked data (for example
+`participant_id`).

@@ -12,12 +12,12 @@ Source:
 
 Fuchs X (2026). *r2bids: Convert Behavioral and Physiological Data
 Between R and the Brain Imaging Data Structure (BIDS)*. R package
-version 0.1.0, <https://xaverfuchs.github.io/r2bids/>.
+version 0.1.0.9000, <https://xaverfuchs.github.io/r2bids/>.
 
     @Manual{,
       title = {r2bids: Convert Behavioral and Physiological Data Between R and the Brain Imaging Data Structure (BIDS)},
       author = {Xaver Fuchs},
       year = {2026},
-      note = {R package version 0.1.0},
+      note = {R package version 0.1.0.9000},
       url = {https://xaverfuchs.github.io/r2bids/},
     }

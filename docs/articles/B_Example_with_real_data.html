@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2bids</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,7 @@
     <li><a class="dropdown-item" href="../articles/A_Example_with_toy_data.html">BIDS conversion example with toy data</a></li>
     <li><a class="dropdown-item" href="../articles/B_Example_with_real_data.html">BIDS conversion example with data from a tactile perception study (B006)</a></li>
     <li><a class="dropdown-item" href="../articles/C_Example_with_physiology_data.html">BIDS conversion example with physiological data</a></li>
+    <li><a class="dropdown-item" href="../articles/D_Example_with_ratings_and_questionnaires.html">BIDS conversion example with ratings and questionnaires</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +69,7 @@
                         <h4 data-toc-skip class="author">Dr. Xaver
 Fuchs</h4>
             
-            <h4 data-toc-skip class="date">November 27, 2026</h4>
+            <h4 data-toc-skip class="date">December 07, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/xaverfuchs/r2bids/blob/HEAD/vignettes/B_Example_with_real_data.Rmd" class="external-link"><code>vignettes/B_Example_with_real_data.Rmd</code></a></small>
       <div class="d-none name"><code>B_Example_with_real_data.Rmd</code></div>
@@ -375,76 +376,76 @@ Identification task).</p>
 <span>               path_prefixes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sub-"</span>, <span class="st">"ses-"</span><span class="op">)</span>,</span>
 <span>               path_variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"participant_id"</span>, <span class="st">"session"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Variable task does not exist in the data and will be imputed as LID</span></span>
-<span><span class="co">#&gt; Main BIDS directory successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-8/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-8/ses-01/beh/sub-8_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-8/ses-01/beh/sub-8_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-9/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-9/ses-01/beh/sub-9_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-9/ses-01/beh/sub-9_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-10/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-10/ses-01/beh/sub-10_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-10/ses-01/beh/sub-10_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-11/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-11/ses-01/beh/sub-11_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-11/ses-01/beh/sub-11_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-12/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-12/ses-01/beh/sub-12_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-12/ses-01/beh/sub-12_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-13/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-13/ses-01/beh/sub-13_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-13/ses-01/beh/sub-13_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-14/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-14/ses-01/beh/sub-14_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-14/ses-01/beh/sub-14_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-15/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-15/ses-01/beh/sub-15_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-15/ses-01/beh/sub-15_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-16/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-16/ses-01/beh/sub-16_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-16/ses-01/beh/sub-16_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-17/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-17/ses-01/beh/sub-17_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-17/ses-01/beh/sub-17_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-18/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-18/ses-01/beh/sub-18_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-18/ses-01/beh/sub-18_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-19/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-19/ses-01/beh/sub-19_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-19/ses-01/beh/sub-19_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-20/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-20/ses-01/beh/sub-20_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-20/ses-01/beh/sub-20_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-21/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-21/ses-01/beh/sub-21_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-21/ses-01/beh/sub-21_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-22/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-22/ses-01/beh/sub-22_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-22/ses-01/beh/sub-22_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-23/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-23/ses-01/beh/sub-23_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-23/ses-01/beh/sub-23_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-24/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-24/ses-01/beh/sub-24_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-24/ses-01/beh/sub-24_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-25/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-25/ses-01/beh/sub-25_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-25/ses-01/beh/sub-25_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-26/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-26/ses-01/beh/sub-26_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-26/ses-01/beh/sub-26_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-27/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-27/ses-01/beh/sub-27_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-27/ses-01/beh/sub-27_ses-01_task-LID_run-2_beh.tsv</span></span>
-<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-28/ses-01/beh</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-28/ses-01/beh/sub-28_ses-01_task-LID_run-1_beh.tsv</span></span>
-<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/sub-28/ses-01/beh/sub-28_ses-01_task-LID_run-2_beh.tsv</span></span></code></pre></div>
+<span><span class="co">#&gt; Main BIDS directory successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-8/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-8/ses-01/beh/sub-8_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-8/ses-01/beh/sub-8_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-9/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-9/ses-01/beh/sub-9_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-9/ses-01/beh/sub-9_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-10/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-10/ses-01/beh/sub-10_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-10/ses-01/beh/sub-10_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-11/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-11/ses-01/beh/sub-11_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-11/ses-01/beh/sub-11_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-12/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-12/ses-01/beh/sub-12_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-12/ses-01/beh/sub-12_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-13/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-13/ses-01/beh/sub-13_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-13/ses-01/beh/sub-13_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-14/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-14/ses-01/beh/sub-14_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-14/ses-01/beh/sub-14_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-15/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-15/ses-01/beh/sub-15_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-15/ses-01/beh/sub-15_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-16/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-16/ses-01/beh/sub-16_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-16/ses-01/beh/sub-16_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-17/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-17/ses-01/beh/sub-17_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-17/ses-01/beh/sub-17_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-18/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-18/ses-01/beh/sub-18_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-18/ses-01/beh/sub-18_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-19/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-19/ses-01/beh/sub-19_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-19/ses-01/beh/sub-19_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-20/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-20/ses-01/beh/sub-20_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-20/ses-01/beh/sub-20_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-21/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-21/ses-01/beh/sub-21_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-21/ses-01/beh/sub-21_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-22/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-22/ses-01/beh/sub-22_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-22/ses-01/beh/sub-22_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-23/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-23/ses-01/beh/sub-23_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-23/ses-01/beh/sub-23_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-24/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-24/ses-01/beh/sub-24_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-24/ses-01/beh/sub-24_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-25/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-25/ses-01/beh/sub-25_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-25/ses-01/beh/sub-25_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-26/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-26/ses-01/beh/sub-26_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-26/ses-01/beh/sub-26_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-27/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-27/ses-01/beh/sub-27_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-27/ses-01/beh/sub-27_ses-01_task-LID_run-2_beh.tsv</span></span>
+<span><span class="co">#&gt; Folder successfully created: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-28/ses-01/beh</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-28/ses-01/beh/sub-28_ses-01_task-LID_run-1_beh.tsv</span></span>
+<span><span class="co">#&gt; Task data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/sub-28/ses-01/beh/sub-28_ses-01_task-LID_run-2_beh.tsv</span></span></code></pre></div>
 <p>Now we will write the participants.tsv. The participant data still
 has one row per trial, but repeated identical rows are written only
 once, so the file gets one row per participant.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/write_participants_tsv.html">write_participants_tsv</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">participant_data_checked</span>, bids_dir <span class="op">=</span> <span class="va">output_dir</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Participants data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/participants.tsv</span></span></code></pre></div>
+<span><span class="co">#&gt; Participants data saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/participants.tsv</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="step-4-define-and-write-json-metadata">Step 4: Define and write JSON metadata<a class="anchor" aria-label="anchor" href="#step-4-define-and-write-json-metadata"></a>
@@ -601,12 +602,12 @@ of the task data (“LID”), so that the JSON file applies to them.</p>
 <span>                bids_dir <span class="op">=</span> <span class="va">output_dir</span>,</span>
 <span>                task_name <span class="op">=</span> <span class="st">"LID"</span>,</span>
 <span>                data_type <span class="op">=</span> <span class="st">"beh"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/task-LID_beh.json</span></span>
+<span><span class="co">#&gt; Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/task-LID_beh.json</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/write_meta_data.html">write_meta_data</a></span><span class="op">(</span>meta_data <span class="op">=</span> <span class="va">meta_data_participants</span>,</span>
 <span>                bids_dir <span class="op">=</span> <span class="va">output_dir</span>,</span>
 <span>                data_type <span class="op">=</span> <span class="st">"participants"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/participants.json</span></span></code></pre></div>
+<span><span class="co">#&gt; Metadata JSON saved: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/participants.json</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="step-5-read-and-inspect-the-generated-files">Step 5: Read and inspect the generated files<a class="anchor" aria-label="anchor" href="#step-5-read-and-inspect-the-generated-files"></a>
@@ -621,7 +622,7 @@ read_bids().</p>
 <span>                         filename_variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"participant_id"</span>,</span>
 <span>                                                <span class="st">"session"</span>, <span class="st">"task"</span>, <span class="st">"run"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Task data loaded from all task files.</span></span>
-<span><span class="co">#&gt; Participants data loaded from: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//Rtmp1t0qot/example_bids2/participants.tsv</span></span></code></pre></div>
+<span><span class="co">#&gt; Participants data loaded from: /var/folders/rj/bktt7_6d4hd_wvjsf55tnmns25fbb8/T//RtmpKQo920/example_bids2/participants.tsv</span></span></code></pre></div>
 <p>The output is a list with the participant data and the task data.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_loaded</span><span class="op">$</span><span class="va">participants</span></span>

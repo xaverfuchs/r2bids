@@ -8,7 +8,8 @@ write_meta_data(
   meta_data,
   bids_dir,
   task_name = NULL,
-  data_type = c("beh", "participants")
+  data_type = c("beh", "participants"),
+  annotations = TRUE
 )
 }
 \arguments{
@@ -19,12 +20,19 @@ write_meta_data(
 \item{task_name}{The name of the task to include in the task JSON filename. Default is NULL, which will not add a "task-task_name" prefix. It must be exactly the task label used in the data file names (for example "RTTask" for files named "..._task-RTTask_beh.tsv"); otherwise the JSON file does not apply to these files.}
 
 \item{data_type}{The data type to include in the JSON filename. Can be "beh" (the default), "participants" or any other prefix.}
+
+\item{annotations}{Only for \code{data_type = "participants"}: if TRUE (the default), annotations are added to the
+descriptions of \code{participant_id}, \code{age} and \code{sex}, so that the data set can be searched by participant
+characteristics (Neurobagel annotations, used for example by the Austrian NeuroCloud). Descriptions, units and
+levels you give are kept; existing annotations are not changed. \code{participant_id} is added if it is not described.}
 }
 \value{
 This function does not return anything but writes a JSON file to the output directory.
 }
 \description{
-This function creates a BIDS-compliant JSON metadata file for the task data.
+This function creates a BIDS-compliant JSON metadata file for the task data or the participant data.
+For participant data, \code{participant_id}, \code{age} and \code{sex} are annotated with standard terms
+(see the argument \code{annotations}).
 }
 \examples{
 meta_data <- list(response_time = list(Description = "Response time in milliseconds", Units = "ms"))

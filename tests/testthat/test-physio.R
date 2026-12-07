@@ -125,17 +125,17 @@ test_that("read_bids reads physio data back, with time relative to the task star
 
   result <- suppressWarnings(suppressMessages(read_bids(dir, data_type = "physio",
     filename_prefixes = c("sub-", "ses-", "recording-"),
-    filename_variables = c("participant", "session", "recording"))))
+    filename_variables = c("participant_id", "session", "recording"))))
   physio <- result$physio_data
 
-  expect_equal(names(physio), c("participant", "session", "recording", "time", "temp"))
+  expect_equal(names(physio), c("participant_id", "session", "recording", "time", "temp"))
   expect_equal(nrow(physio), 12)
 
-  left <- physio[physio$participant == "sub-1" & physio$recording == "recording-lefthand", ]
+  left <- physio[physio$participant_id == "sub-1" & physio$recording == "recording-lefthand", ]
   expect_equal(left$time, c(-60, -59, -58, -57))
   expect_equal(left$temp, c(30, 30.0625, NA, 30.125))
 
-  slow <- physio[physio$participant == "sub-2", ]
+  slow <- physio[physio$participant_id == "sub-2", ]
   expect_equal(slow$time, c(-60, -55, -50, -45))
 })
 

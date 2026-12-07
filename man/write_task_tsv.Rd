@@ -27,7 +27,7 @@ write_task_tsv(
 
 \item{filename_variables}{Character vector containing names of the variables in the data set that provide the information added to the filename_prefixes. Default is c("participant_id", "session", "task", "run"). Note that the lengths of filename_prefixes and filename_variables need to match. filename_variables can also define information that is NOT in the data set. In this case, a named vector can be provided. You can for example use c("participant_id", "session", "RTTask"="task", "run") if there is no variable "task" in the data set and then the task will be called "RTTask".}
 
-\item{path_prefixes}{Character vector containing the prefixes for the filepath structure. Default is c("sub-", "ses-") resulting in a folder structure with subject/participants on the top level and folders for the sessions on the secondary level.}
+\item{path_prefixes}{Character vector containing the prefixes for the filepath structure. Default is c("sub-", "ses-") resulting in a folder structure with subject/participants on the top level and folders for the sessions on the secondary level. Without "ses-", a warning reminds you that some repositories require a session folder.}
 
 \item{path_variables}{Analogous to filename_variables this is the character vector containing names of the variables used for path_prefixes. Default is c("participant_id", "session").}
 

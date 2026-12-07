@@ -1,3 +1,33 @@
+# r2bids (development version)
+
+## Breaking change
+
+* `read_bids()` now names the participant column `participant_id` by default (before: `participant`), the same name
+  the check and write functions use. Data written with the package are now read back with the same column names.
+  To get the old name, use `read_bids(..., filename_variables = c("participant", "session"))`.
+
+## New features
+
+* Questionnaires: `write_phenotype_tsv()` writes questionnaire data to the `phenotype/` folder
+  (`<measurement_tool>.tsv` with one row per participant, and a JSON file with `MeasurementToolMetadata` and the
+  column descriptions). Participants listed in `participants.tsv` without questionnaire data get `n/a` rows;
+  participants missing from `participants.tsv` give a warning. Questionnaires given in several sessions are written
+  to `<measurement_tool>_ses-<label>.tsv`.
+* `read_bids(data_type = "phenotype")` reads all questionnaires back, as a list with one data frame per questionnaire.
+* `write_task_tsv()` and `write_physio_tsv()` warn when there is no session folder (`ses-`), because some
+  repositories require one.
+* `write_dataset_description()` writes `dataset_description.json` (name, BIDS version, data set type, authors and
+  any further BIDS fields such as `Funding`, `EthicsApprovals` or `License`).
+* `write_meta_data(data_type = "participants")` adds standard annotations (Neurobagel) to `participant_id`, `age`
+  and `sex`, which make a data set searchable by participant characteristics, for example in the Austrian
+  NeuroCloud. `write_phenotype_tsv()` adds the annotation of `participant_id`. Both can be switched off with
+  `annotations = FALSE`.
+* `write_phenotype_tsv()` now always writes the JSON file of a questionnaire.
+* `check_participant_data()` sets ages above 89 to 89, with a warning, so that very old participants cannot be
+  identified.
+* The example data `B082Data` now also contain ratings (`Ratings`), the items of the Hospital Anxiety and
+  Depression Scale (`HADS`) and age and sex (`Demo`). New vignette "D_Example_with_ratings_and_questionnaires".
+
 # r2bids 0.1.0
 
 ## New features

@@ -45,7 +45,8 @@ c("sub-", "ses-", "task-", "recording-"). See \code{\link[=write_task_tsv]{write
 c("participant_id", "session", "task", "recording"). As in \code{\link[=write_task_tsv]{write_task_tsv()}}, a named vector can give a value
 for variables that are not in the data, for example c("participant_id", "session", "tactile"="task", "recording").}
 
-\item{path_prefixes}{Prefixes of the folders. Default is c("sub-", "ses-").}
+\item{path_prefixes}{Prefixes of the folders. Default is c("sub-", "ses-"). Without "ses-", a warning reminds you
+that some repositories require a session folder.}
 
 \item{path_variables}{Variables providing the folder labels. Default is c("participant_id", "session").}
 }

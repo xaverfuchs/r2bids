@@ -3,7 +3,7 @@
 #' @param data A data frame that contains the participant data to be bids-converted.
 #' @param participant_col Name of the column containing participant IDs (default is "participant_id").
 #' @param sex_col Name of the column containing sex information, if any (default is NULL, assuming there is no sex column).
-#' @param age_col Name of the column containing the age of the participants, if any (default is NULL, assuming there is no age column).
+#' @param age_col Name of the column containing the age of the participants, if any (default is NULL, assuming there is no age column). Ages above 89 are set to 89 with a warning, so that very old participants cannot be identified.
 #' @param ignore_cols Character vector with variable names to ignore. Sometimes the function will not rename the data in a desirable way (for example when special characters DO have a meaning in a factor). In this case you can ignore variables and rename/recode them manually instead.
 #'
 #' @description
@@ -66,9 +66,17 @@ check_participant_data <- function(data, participant_col = "participant_id", sex
   if (!is.null(age_col)) {
     if (!(age_col %in% colnames(data))) {
       warning("Warning: The specified age column does not exist.")
-    } else if (age_col != "age") {
-      names(data)[names(data) == age_col] <- "age"
-      message(paste("renamed variable:", age_col, "-> age"))
+    } else {
+      if (age_col != "age") {
+        names(data)[names(data) == age_col] <- "age"
+        message(paste("renamed variable:", age_col, "-> age"))
+      }
+      # Ages above 89 are recorded as 89, so that very old participants cannot be identified (BIDS recommendation)
+      if (is.numeric(data$age) && any(data$age > 89, na.rm = TRUE)) {
+        warning(paste("Ages above 89 were set to 89 to prevent identification of participants",
+                      "(changed:", sum(data$age > 89, na.rm = TRUE), "rows)."), call. = FALSE)
+        data$age[!is.na(data$age) & data$age > 89] <- 89
+      }
     }
   } else {
     warning("Age column not provided.")

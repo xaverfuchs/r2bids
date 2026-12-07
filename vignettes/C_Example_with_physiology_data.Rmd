@@ -200,7 +200,7 @@ the `recording-` prefix to the file name variables:
 ```{r}
 imported <- read_bids(bids_dir, data_type = "physio",
                       filename_prefixes = c("sub-", "ses-", "recording-"),
-                      filename_variables = c("participant", "session", "recording"))
+                      filename_variables = c("participant_id", "session", "recording"))
 head(imported$physio_data)
 ```
 
@@ -217,9 +217,9 @@ plot(NULL, xlim = range(left_hand$time) / 60, ylim = range(left_hand$temp, na.rm
      xlab = "Time relative to the start of the task (minutes)", ylab = "Skin temperature (degC)",
      main = "Left hand")
 abline(v = 0, lty = 2)
-participants <- unique(left_hand$participant)
+participants <- unique(left_hand$participant_id)
 for (i in seq_along(participants)) {
-  one <- left_hand %>% filter(participant == participants[i])
+  one <- left_hand %>% filter(participant_id == participants[i])
   lines(one$time / 60, one$temp, col = i)
 }
 legend("topleft", legend = participants, col = seq_along(participants), lty = 1, bty = "n")
